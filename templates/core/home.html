@@ -15,14 +15,14 @@
           <i class="bi bi-award me-1"></i>{% trans "Institution publique de recherche" %}
         </span>
         <h1 class="display-4 fw-bold mb-3 lh-sm">
-          {% blocktrans %}La recherche environnementale<br>au service de la <span class="text-ireg-secondary">Guinee</span>.{% endblocktrans %}
+          {% blocktrans %}La recherche environnementale<br>au service de la <span class="text-ireg-secondary">Guinée</span>.{% endblocktrans %}
         </h1>
         <p class="lead mb-4 opacity-90">
-          {% blocktrans %}L'IREG contribue a la mise en oeuvre de la politique nationale de recherche scientifique dans le domaine de l'environnement : biodiversite, climat, dechets, herbier national et amenagement du territoire.{% endblocktrans %}
+          {% blocktrans %}L'IREG contribue à la mise en œuvre de la politique nationale de recherche scientifique dans le domaine de l'environnement : biodiversité, climat, déchets, herbier national et aménagement du territoire.{% endblocktrans %}
         </p>
         <div class="d-flex flex-wrap gap-2">
           <a href="{% url 'institution:index' %}" class="btn btn-light btn-lg">
-            <i class="bi bi-info-circle me-2"></i>{% trans "Decouvrir l'IREG" %}
+            <i class="bi bi-info-circle me-2"></i>{% trans "Découvrir l'IREG" %}
           </a>
           <a href="{% url 'publications:index' %}" class="btn btn-outline-light btn-lg">
             <i class="bi bi-journal-text me-2"></i>{% trans "Voir les publications" %}
@@ -51,13 +51,13 @@
       <div class="col-6 col-md-3">
         <div class="ireg-stat h-100">
           <div class="ireg-stat-value">{{ stats.departements }}</div>
-          <div class="ireg-stat-label">{% trans "Departements de recherche" %}</div>
+          <div class="ireg-stat-label">{% trans "Départements de recherche" %}</div>
         </div>
       </div>
       <div class="col-6 col-md-3">
         <div class="ireg-stat h-100">
           <div class="ireg-stat-value">{{ stats.articles_2025 }}</div>
-          <div class="ireg-stat-label">{% trans "Articles publies en 2025" %}</div>
+          <div class="ireg-stat-label">{% trans "Articles publiés en 2025" %}</div>
         </div>
       </div>
       <div class="col-6 col-md-3">
@@ -78,7 +78,7 @@
         <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Notre mission" %}</span>
         <h2 class="fw-bold mt-2 mb-3">{% trans "Une infrastructure scientifique nationale au service de l'environnement" %}</h2>
         <p class="text-muted mb-4">
-          {% blocktrans %}Cree par le decret D/2024/0134 du 5 juillet 2024, l'IREG est issu de la fusion du CERE, du CREGED, du Programme MAB et de l'Herbier National de Guinee. Il porte cinq departements et dix laboratoires couvrant l'ensemble des enjeux environnementaux du pays.{% endblocktrans %}
+          {% blocktrans %}Créé par le décret D/2024/0134 du 5 juillet 2024, l'IREG est issu de la fusion du CERE, du CREGED, du Programme MAB et de l'Herbier National de Guinée. Il porte cinq départements et dix laboratoires couvrant l'ensemble des enjeux environnementaux du pays.{% endblocktrans %}
         </p>
         <a href="{% url 'institution:index' %}" class="btn btn-ireg-primary mb-4">
           {% trans "En savoir plus" %} <i class="bi bi-arrow-right ms-1"></i>
@@ -93,14 +93,14 @@
             <div class="ireg-value-card">
               <div class="ireg-value-icon"><i class="bi bi-shield-check"></i></div>
               <h5 class="fw-bold">{% trans "Rigueur scientifique" %}</h5>
-              <p class="small text-muted mb-0">{% trans "Excellence, methode et publications indexees." %}</p>
+              <p class="small text-muted mb-0">{% trans "Excellence, méthode et publications indexées." %}</p>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="ireg-value-card">
               <div class="ireg-value-icon"><i class="bi bi-heart"></i></div>
               <h5 class="fw-bold">{% trans "Ethique" %}</h5>
-              <p class="small text-muted mb-0">{% trans "Integrite et responsabilite dans chaque projet." %}</p>
+              <p class="small text-muted mb-0">{% trans "Intégrité et responsabilité dans chaque projet." %}</p>
             </div>
           </div>
           <div class="col-sm-6">
@@ -129,10 +129,10 @@
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
       <div>
         <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Vie de l'institut" %}</span>
-        <h2 class="fw-bold mt-1 mb-0">{% trans "Dernieres actualites" %}</h2>
+        <h2 class="fw-bold mt-1 mb-0">{% trans "Dernières actualités" %}</h2>
       </div>
       <a href="{% url 'news:index' %}" class="btn btn-outline-ireg-primary btn-sm">
-        {% trans "Toutes les actualites" %} <i class="bi bi-arrow-right"></i>
+        {% trans "Toutes les actualités" %} <i class="bi bi-arrow-right"></i>
       </a>
     </div>
 
@@ -159,7 +159,7 @@
       </div>
       {% empty %}
       <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucune actualite publiee pour le moment." %}</p>
+        <p>{% trans "Aucune actualité publiée pour le moment." %}</p>
       </div>
       {% endfor %}
     </div>
@@ -211,7 +211,7 @@
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
       <div>
         <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Diffusion scientifique" %}</span>
-        <h2 class="fw-bold mt-1 mb-0">{% trans "Dernieres publications" %}</h2>
+        <h2 class="fw-bold mt-1 mb-0">{% trans "Dernières publications" %}</h2>
       </div>
       <a href="{% url 'publications:index' %}" class="btn btn-outline-ireg-primary btn-sm">
         {% trans "Toutes les publications" %} <i class="bi bi-arrow-right"></i>
@@ -235,7 +235,7 @@
       </div>
       {% empty %}
       <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucune publication indexee pour le moment." %}</p>
+        <p>{% trans "Aucune publication indexée pour le moment." %}</p>
       </div>
       {% endfor %}
     </div>
@@ -248,7 +248,7 @@
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
       <div>
         <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Agenda" %}</span>
-        <h2 class="fw-bold mt-1 mb-0">{% trans "Prochains evenements" %}</h2>
+        <h2 class="fw-bold mt-1 mb-0">{% trans "Prochains événements" %}</h2>
       </div>
       <a href="{% url 'events:index' %}" class="btn btn-outline-ireg-primary btn-sm">
         {% trans "Calendrier complet" %} <i class="bi bi-arrow-right"></i>
@@ -269,7 +269,7 @@
           <div class="p-4">
             <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ event.get_event_type_display }}</span>
             <h5 class="fw-bold mb-2"><a href="{{ event.get_absolute_url }}" class="text-decoration-none text-reset">{{ event.title }}</a></h5>
-            <p class="text-muted small mb-3">{{ event.location|default:"A preciser" }}</p>
+            <p class="text-muted small mb-3">{{ event.location|default:"À préciser" }}</p>
             <div class="text-muted small">
               <i class="bi bi-calendar-event me-1"></i>{{ event.start_at|date:"d M Y" }}
             </div>
@@ -278,7 +278,7 @@
       </div>
       {% empty %}
       <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucun evenement a venir." %}</p>
+        <p>{% trans "Aucun événement à venir." %}</p>
       </div>
       {% endfor %}
     </div>
@@ -305,7 +305,7 @@
       </div>
       {% empty %}
       <div class="col-12 text-center text-muted">
-        <p>{% trans "Aucun partenaire enregistre." %}</p>
+        <p>{% trans "Aucun partenaire enregistré." %}</p>
       </div>
       {% endfor %}
     </div>

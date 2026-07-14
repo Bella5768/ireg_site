@@ -12,7 +12,7 @@
           </div>
         </div>
         <p class="small opacity-75 mb-0">
-          {% trans "Institution publique de recherche scientifique creee par le decret" %}
+          {% trans "Institution publique de recherche scientifique créée par le décret" %}
           <span class="text-nowrap">{{ SITE.decret }}</span>.
         </p>
       </div>
@@ -21,7 +21,7 @@
         <h6 class="text-uppercase small fw-bold mb-3 opacity-75">{% trans "Institution" %}</h6>
         <ul class="list-unstyled small">
           <li><a href="{% url 'institution:index' %}">{% trans "A propos" %}</a></li>
-          <li><a href="{% url 'departments:index' %}">{% trans "Departements" %}</a></li>
+          <li><a href="{% url 'departments:index' %}">{% trans "Départements" %}</a></li>
           <li><a href="{% url 'partners:index' %}">{% trans "Partenaires" %}</a></li>
         </ul>
       </div>
@@ -31,14 +31,14 @@
         <ul class="list-unstyled small">
           <li><a href="{% url 'publications:index' %}">{% trans "Publications" %}</a></li>
           <li><a href="{% url 'projects:index' %}">{% trans "Projets" %}</a></li>
-          <li><a href="{% url 'library:index' %}">{% trans "Bibliotheque" %}</a></li>
+          <li><a href="{% url 'library:index' %}">{% trans "Bibliothèque" %}</a></li>
         </ul>
       </div>
 
       <div class="col-lg-4">
         <h6 class="text-uppercase small fw-bold mb-3 opacity-75">{% trans "Contact" %}</h6>
         <ul class="list-unstyled small mb-3">
-          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-ireg-secondary"></i>Conakry, {% trans "Republique de Guinee" %}</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-ireg-secondary"></i>Conakry, {% trans "République de Guinée" %}</li>
           <li class="mb-2"><i class="bi bi-envelope me-2 text-ireg-secondary"></i><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></li>
           <li><i class="bi bi-clock me-2 text-ireg-secondary"></i>{% trans "Lun - Ven : 08h - 16h" %}</li>
         </ul>
@@ -54,7 +54,7 @@
 
   <div class="ireg-footer-bottom py-3">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
-      <span>&copy; {% now "Y" %} {{ SITE.long_name }}. {% trans "Tous droits reserves." %}</span>
+      <span>&copy; {% now "Y" %} {{ SITE.long_name }}. {% trans "Tous droits réservés." %}</span>
       <span class="opacity-75">{{ SITE.devise }}</span>
     </div>
   </div>

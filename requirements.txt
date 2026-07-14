@@ -1,0 +1,46 @@
+# ============================================================
+# IREG - Plateforme Web Institutionnelle
+# Requirements Python / Django
+# ============================================================
+
+# --- Core framework (compatible Python 3.11 - 3.14) ---
+Django>=5.1,<6.1
+python-dotenv>=1.0.1
+
+# --- Base de donnees ---
+# PostgreSQL (prod). Commentez si vous utilisez SQLite en dev.
+psycopg[binary]>=3.2.3
+
+# --- API REST + doc ---
+djangorestframework>=3.15.2
+djangorestframework-simplejwt>=5.3.1
+drf-spectacular>=0.27.2
+django-filter>=24.3
+django-cors-headers>=4.4.0
+
+# --- Auth & securite ---
+django-otp>=1.5.0           # 2FA TOTP (Admin / Super Admin)
+qrcode>=7.4.2               # QR code enrolement TOTP
+django-axes>=6.5.0          # blocage apres 5 tentatives (RGAUTH05)
+django-ratelimit>=4.1.0     # rate limiting endpoints publics
+
+# --- I18n / multilingue FR-EN ---
+django-modeltranslation>=0.19.10
+
+# --- Medias & documents ---
+Pillow>=11.0.0              # traitement images (wheels Python 3.14)
+# python-magic non requis en Phase 1 (validation MIME cote Django form)
+
+# --- Editeur riche & sanitisation HTML ---
+bleach>=6.1.0
+
+# --- Utilitaires ---
+django-extensions>=3.2.3
+requests>=2.32.0           # verification hCaptcha cote serveur (RGCON02)
+
+# --- Dev only ---
+django-debug-toolbar>=4.4.6
+
+# --- Production ---
+gunicorn>=21.2.0
+whitenoise>=6.6.0

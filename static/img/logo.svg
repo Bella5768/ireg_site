@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Logo IREG">
+  <!-- Cercle exterieur vert fonce -->
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#0E7F3F" stroke-width="6"/>
+
+  <!-- Cercle interieur blanc avec liseret -->
+  <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#0E7F3F" stroke-width="2"/>
+
+  <!-- Feuille verte (symbole environnement) -->
+  <path d="M 60 130 C 60 90, 90 65, 135 60 C 138 95, 118 128, 78 138 C 72 138, 65 135, 60 130 Z"
+        fill="#7EBE44"/>
+  <!-- Nervure de la feuille -->
+  <path d="M 65 130 Q 100 105, 135 62" stroke="#0E7F3F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Loupe : cercle + manche (recherche) -->
+  <circle cx="120" cy="88" r="18" fill="none" stroke="#231F20" stroke-width="4"/>
+  <line x1="133" y1="101" x2="150" y2="118" stroke="#231F20" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Sigle IREG -->
+  <text x="100" y="178" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-weight="700" font-size="20" fill="#0E7F3F" letter-spacing="2">IREG</text>
+</svg>

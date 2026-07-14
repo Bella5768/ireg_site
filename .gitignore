@@ -1,0 +1,52 @@
+# --- Python / Django ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Environnement virtuel ---
+venv/
+env/
+.venv/
+ENV/
+
+# --- Secrets & config locale ---
+.env
+.env.local
+*.local
+
+# --- Base de donnees ---
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# --- Media utilisateur (uploads) ---
+media/
+
+# --- Fichiers statiques collectes ---
+staticfiles/
+static_collected/
+
+# --- Logs ---
+logs/
+*.log
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Traductions compilees ---
+*.mo
+
+# --- Coverage / tests ---
+.coverage
+htmlcov/
+.pytest_cache/

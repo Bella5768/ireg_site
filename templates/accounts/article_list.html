@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Gestion des articles" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="fw-bold mb-1">{% trans "Articles" %}</h1>
+        <p class="text-muted mb-0">{% trans "Gerer les actualites (workflow editorial)" %}</p>
+      </div>
+      <a href="{% url 'manage:article_create' %}" class="btn btn-ireg-primary">
+        <i class="bi bi-plus-lg me-1"></i>{% trans "Nouvel article" %}
+      </a>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="ireg-card p-3 mb-4">
+      <form method="get" class="d-flex gap-2 align-items-center">
+        <label class="small fw-semibold mb-0">{% trans "Statut" %}</label>
+        <select name="status" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+          <option value="">{% trans "Tous" %}</option>
+          <option value="draft" {% if current_status == 'draft' %}selected{% endif %}>{% trans "Brouillon" %}</option>
+          <option value="review" {% if current_status == 'review' %}selected{% endif %}>{% trans "En revision" %}</option>
+          <option value="published" {% if current_status == 'published' %}selected{% endif %}>{% trans "Publie" %}</option>
+          <option value="archived" {% if current_status == 'archived' %}selected{% endif %}>{% trans "Archive" %}</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="ireg-card p-0">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-3">{% trans "Titre" %}</th>
+            <th>{% trans "Categorie" %}</th>
+            <th>{% trans "Statut" %}</th>
+            <th>{% trans "Auteur" %}</th>
+            <th>{% trans "Cree le" %}</th>
+            <th class="text-end pe-3">{% trans "Actions" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for article in articles %}
+          <tr>
+            <td class="ps-3 fw-semibold">{{ article.title|truncatechars:60 }}</td>
+            <td><span class="badge bg-ireg-secondary-subtle text-ireg-primary">{{ article.get_category_display }}</span></td>
+            <td>
+              {% if article.status == 'published' %}<span class="badge bg-success">{{ article.get_status_display }}</span>
+              {% elif article.status == 'review' %}<span class="badge bg-info">{{ article.get_status_display }}</span>
+              {% elif article.status == 'draft' %}<span class="badge bg-warning text-dark">{{ article.get_status_display }}</span>
+              {% else %}<span class="badge bg-secondary">{{ article.get_status_display }}</span>{% endif %}
+            </td>
+            <td class="small">{{ article.display_author }}</td>
+            <td class="small text-muted">{{ article.created_at|date:"d M Y" }}</td>
+            <td class="text-end pe-3">
+              <a href="{% url 'manage:article_edit' article.pk %}" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-pencil"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">{% trans "Aucun article." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}404 - {% trans "Page introuvable" %} | {{ SITE.name }}{% endblock %}
+
+{% block content %}
+<section class="py-6 text-center">
+  <div class="container py-5">
+    <div class="display-1 fw-bold text-ireg-primary">404</div>
+    <h1 class="h3 fw-bold mt-3">{% trans "Page introuvable" %}</h1>
+    <p class="text-muted mb-4">{% trans "La page demandee n'existe pas ou a ete deplacee." %}</p>
+    <a href="{% url 'core:home' %}" class="btn btn-ireg-primary">
+      <i class="bi bi-house me-1"></i> {% trans "Retour a l'accueil" %}
+    </a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,114 @@
+﻿{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Projets" %} | {{ SITE.name }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+{% block content %}
+<section class="ireg-hero-sm position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+      <i class="bi bi-geo-alt me-1"></i>{% trans "Recherche terrain" %}
+    </span>
+    <h1 class="display-5 fw-bold mb-3">{% trans "Projets de recherche" %}</h1>
+    <p class="lead opacity-90 mb-0">
+      {% trans "Projets en cours dans toute la Guinee." %}
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <div class="ireg-card p-4">
+          <h5 class="fw-bold mb-3">{% trans "Filtrer" %}</h5>
+          <form method="get">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Statut" %}</label>
+              <select name="status" class="form-select form-select-sm">
+                <option value="">{% trans "Tous" %}</option>
+                <option value="en_cours">{% trans "En cours" %}</option>
+                <option value="termine">{% trans "Termine" %}</option>
+                <option value="preparation">{% trans "En preparation" %}</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Departement" %}</label>
+              <select name="department" class="form-select form-select-sm">
+                <option value="">{% trans "Tous" %}</option>
+                <option value="1">DEP01</option>
+                <option value="2">DEP02</option>
+                <option value="3">DEP03</option>
+                <option value="4">DEP04</option>
+                <option value="5">DEP05</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-ireg-primary btn-sm w-100">
+              {% trans "Filtrer" %}
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="ireg-card p-4 mb-4">
+          <h5 class="fw-bold mb-3">{% trans "Carte des projets" %}</h5>
+          <div id="projects-map" style="height: 350px; border-radius: 8px;"></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5 class="fw-bold mb-0">{{ projects.count }} {% trans "projet(s)" %}</h5>
+        </div>
+        <div class="row g-4">
+          {% for project in projects %}
+          <div class="col-md-6">
+            <div class="ireg-card h-100 p-4">
+              <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ project.get_status_display }}</span>
+              <h5 class="fw-bold mb-2"><a href="{{ project.get_absolute_url }}" class="text-decoration-none text-reset">{{ project.title }}</a></h5>
+              <p class="text-muted small mb-3">{{ project.description|truncatewords:15 }}</p>
+              <div class="d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="bi bi-building me-1"></i>{{ project.department.code }}</span>
+                <span><i class="bi bi-geo-alt me-1"></i>{{ project.location_description|default:"Guinee" }}</span>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-center text-muted py-4">
+            <p>{% trans "Aucun projet enregistre." %}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script id="projects-markers" type="application/json">{{ markers_json|safe }}</script>
+<script>
+(function () {
+  var markers = JSON.parse(document.getElementById('projects-markers').textContent || '[]');
+  var map = L.map('projects-map').setView([9.9456, -9.6966], 6);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+  if (markers.length) {
+    var group = L.featureGroup();
+    markers.forEach(function (m) {
+      var marker = L.marker([m.lat, m.lng]).bindPopup(
+        '<strong>' + m.title + '</strong><br>' +
+        '<span class="text-muted">' + m.status + ' — ' + m.location + '</span><br>' +
+        '<a href="' + m.url + '">Voir le projet</a>'
+      );
+      group.addLayer(marker);
+    });
+    group.addTo(map);
+    map.fitBounds(group.getBounds().pad(0.2));
+  }
+})();
+</script>
+{% endblock %}

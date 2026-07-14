@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mediatheque" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="fw-bold mb-1">{% trans "Mediatheque" %}</h1>
+        <p class="text-muted mb-0">{% trans "Images, documents et videos" %}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'manage:dashboard' %}" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i>{% trans "Dashboard" %}
+        </a>
+        <a href="{% url 'manage_media:upload' %}" class="btn btn-ireg-primary">
+          <i class="bi bi-cloud-upload me-1"></i>{% trans "Ajouter un media" %}
+        </a>
+      </div>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="ireg-card p-3 mb-4">
+      <form method="get" class="d-flex gap-2 align-items-center">
+        <label class="small fw-semibold mb-0">{% trans "Type" %}</label>
+        <select name="type" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+          <option value="">{% trans "Tous" %}</option>
+          <option value="image" {% if current_type == 'image' %}selected{% endif %}>{% trans "Images" %}</option>
+          <option value="document" {% if current_type == 'document' %}selected{% endif %}>{% trans "Documents" %}</option>
+          <option value="video_embed" {% if current_type == 'video_embed' %}selected{% endif %}>{% trans "Videos" %}</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="row g-4">
+      {% for media in medias %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="ireg-card h-100 overflow-hidden">
+          <div style="height: 160px; background: #e9ecef; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            {% if media.media_type == 'image' and media.file %}
+              <img src="{{ media.file.url }}" alt="{{ media.alt_text }}" style="width: 100%; height: 100%; object-fit: cover;">
+            {% elif media.media_type == 'video_embed' %}
+              <i class="bi bi-play-circle display-4 text-muted"></i>
+            {% else %}
+              <i class="bi bi-file-earmark-text display-4 text-muted"></i>
+            {% endif %}
+          </div>
+          <div class="p-3">
+            <div class="fw-semibold small text-truncate">{{ media.title|default:media.original_filename|default:media.embed_url }}</div>
+            <div class="text-muted small mb-2">
+              <span class="badge bg-ireg-secondary-subtle text-ireg-primary">{{ media.get_media_type_display }}</span>
+              {% if media.width %}<span>{{ media.width }}x{{ media.height }}</span>{% endif %}
+            </div>
+            <div class="d-flex gap-1">
+              {% if media.file %}
+              <a href="{{ media.file.url }}" target="_blank" class="btn btn-sm btn-outline-secondary flex-grow-1">
+                <i class="bi bi-eye"></i>
+              </a>
+              {% endif %}
+              <form method="post" action="{% url 'manage_media:delete' media.pk %}" onsubmit="return confirm('{% trans "Supprimer ce media ?" %}');" class="flex-grow-1">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted py-5">
+        <i class="bi bi-images display-4 d-block mb-2"></i>
+        <p>{% trans "Aucun media." %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

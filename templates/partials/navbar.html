@@ -1,0 +1,70 @@
+{% load i18n %}
+<nav class="navbar navbar-expand-xl ireg-navbar sticky-top" aria-label="Navigation principale">
+  <div class="container">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'core:home' %}">
+      <img src="{% load static %}{% static 'img/logo.svg' %}" alt="{{ SITE.name }}" width="46" height="46">
+      <div class="lh-sm">
+        <div class="fw-bold text-ireg-primary">{{ SITE.name }}</div>
+        <div class="small text-muted d-none d-md-block" style="font-size: .72rem;">{{ SITE.long_name }}</div>
+      </div>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNav" aria-controls="mainNav"
+            aria-expanded="false" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'index' and request.resolver_match.app_name == 'institution' %}active{% endif %}" href="{% url 'institution:index' %}">{% trans "A propos" %}</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {% trans "Recherche" %}
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'departments:index' %}"><i class="bi bi-building me-2 text-ireg-primary"></i>{% trans "Departements" %}</a></li>
+            <li><a class="dropdown-item" href="{% url 'publications:index' %}"><i class="bi bi-journal-text me-2 text-ireg-primary"></i>{% trans "Publications" %}</a></li>
+            <li><a class="dropdown-item" href="{% url 'projects:index' %}"><i class="bi bi-geo-alt me-2 text-ireg-primary"></i>{% trans "Projets" %}</a></li>
+            <li><a class="dropdown-item" href="{% url 'library:index' %}"><i class="bi bi-collection me-2 text-ireg-primary"></i>{% trans "Bibliotheque" %}</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'index' and request.resolver_match.app_name == 'news' %}active{% endif %}" href="{% url 'news:index' %}">{% trans "Actualites" %}</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'index' and request.resolver_match.app_name == 'events' %}active{% endif %}" href="{% url 'events:index' %}">{% trans "Agenda" %}</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'index' and request.resolver_match.app_name == 'partners' %}active{% endif %}" href="{% url 'partners:index' %}">{% trans "Partenaires" %}</a></li>
+
+        <li class="nav-item mt-2 mt-xl-0">
+          <a class="btn btn-ireg-primary btn-sm ms-xl-2" href="{% url 'contact:index' %}">
+            <i class="bi bi-envelope me-1"></i>{% trans "Contact" %}
+          </a>
+        </li>
+
+        {# --- Selecteur de langue (§7.1) --- #}
+        <li class="nav-item dropdown ms-xl-2 mt-2 mt-xl-0">
+          <button class="btn btn-outline-secondary btn-sm dropdown-toggle w-100 w-xl-auto" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-translate"></i> {{ LANGUAGE_CODE|upper }}
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            {% get_current_language as CUR %}
+            {% for code, name in LANGUAGES %}
+              <li>
+                <form action="{% url 'set_language' %}" method="post" class="px-2 py-1">
+                  {% csrf_token %}
+                  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <input type="hidden" name="language" value="{{ code }}">
+                  <button type="submit" class="dropdown-item px-2 {% if code == CUR %}fw-bold text-ireg-primary{% endif %}">
+                    {{ name }}
+                  </button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

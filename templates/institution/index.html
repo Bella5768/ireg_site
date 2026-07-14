@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "A propos" %} | {{ SITE.name }}{% endblock %}
+
+{% block content %}
+
+{# MF02 - Hero A propos #}
+<section class="ireg-hero-sm position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+      <i class="bi bi-info-circle me-1"></i>{% trans "Institution" %}
+    </span>
+    <h1 class="display-5 fw-bold mb-3">{% trans "A propos de l'IREG" %}</h1>
+    <p class="lead opacity-90 mb-0">
+      {% trans "Institut de Recherche en Environnement de Guinee - Excellence scientifique au service de l'environnement." %}
+    </p>
+  </div>
+</section>
+
+{# MF02 - Historique (frise) #}
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Notre histoire" %}</span>
+      <h2 class="fw-bold mt-1">{% trans "Historique" %}</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      {% for entry in history %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="ireg-history-card">
+          <div class="ireg-history-year">{{ entry.year }}</div>
+          <div class="ireg-history-icon">
+            <i class="bi {{ entry.icon|default:'bi-calendar-event' }}"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{{ entry.title }}</h5>
+          <p class="text-muted small mb-0">{{ entry.description }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted">
+        <p>{% trans "Aucune entree historique enregistree." %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# MF02 - Gouvernance (Direction Generale) #}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Direction" %}</span>
+      <h2 class="fw-bold mt-1">{% trans "Direction Generale" %}</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      {% for member in direction %}
+      <div class="col-md-6 col-lg-3">
+        <div class="ireg-governance-card text-center">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}" alt="{{ member.full_name }}" class="ireg-governance-photo">
+          {% else %}
+            <div class="ireg-governance-photo-placeholder">
+              <i class="bi bi-person-circle display-4 text-muted"></i>
+            </div>
+          {% endif %}
+          <h5 class="fw-bold mt-3 mb-1">{{ member.full_name }}</h5>
+          <div class="text-ireg-primary small fw-semibold mb-2">{{ member.role }}</div>
+          {% if member.matricule %}
+            <div class="text-muted small">Matricule : {{ member.matricule }}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted">
+        <p>{% trans "Aucun membre de la direction enregistre." %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# MF02 - Conseils (CA + CS) #}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <i class="bi bi-people text-ireg-primary fs-4"></i>
+          <h3 class="fw-bold mb-0">{% trans "Conseil d'Administration" %}</h3>
+        </div>
+        <div class="row g-3">
+          {% for member in ca %}
+          <div class="col-md-6">
+            <div class="ireg-governance-list-item">
+              <div class="fw-bold">{{ member.full_name }}</div>
+              <div class="text-muted small">{{ member.role }}</div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-muted small">{% trans "Aucun membre enregistre." %}</div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <i class="bi bi-book text-ireg-primary fs-4"></i>
+          <h3 class="fw-bold mb-0">{% trans "Conseil Scientifique" %}</h3>
+        </div>
+        <div class="row g-3">
+          {% for member in cs %}
+          <div class="col-md-6">
+            <div class="ireg-governance-list-item">
+              <div class="fw-bold">{{ member.full_name }}</div>
+              <div class="text-muted small">{{ member.role }}</div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-muted small">{% trans "Aucun membre enregistre." %}</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# MF02 - Decrets et documents #}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <i class="bi bi-file-earmark-text text-ireg-primary fs-4"></i>
+          <h3 class="fw-bold mb-0">{% trans "Decrets et textes reglementaires" %}</h3>
+        </div>
+        <div class="list-group">
+          {% for decret in decrets %}
+          {% if decret.pdf %}
+          <a href="{{ decret.pdf.url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-bold">{{ decret.reference }}</div>
+              <div class="small text-muted">{{ decret.title }}</div>
+            </div>
+            <i class="bi bi-download text-ireg-primary"></i>
+          </a>
+          {% else %}
+          <div class="list-group-item">
+            <div class="fw-bold">{{ decret.reference }}</div>
+            <div class="small text-muted">{{ decret.title }}</div>
+            <div class="small text-muted fst-italic">{% trans "Fichier non disponible" %}</div>
+          </div>
+          {% endif %}
+          {% empty %}
+          <div class="text-muted small">{% trans "Aucun decret enregistre." %}</div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <i class="bi bi-folder text-ireg-primary fs-4"></i>
+          <h3 class="fw-bold mb-0">{% trans "Documents institutionnels" %}</h3>
+        </div>
+        <div class="list-group">
+          {% for doc in documents %}
+          {% if doc.pdf %}
+          <a href="{{ doc.pdf.url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-bold">{{ doc.title }}</div>
+              <div class="small text-muted">{{ doc.get_doc_type_display }} - {{ doc.year }}</div>
+            </div>
+            <i class="bi bi-download text-ireg-primary"></i>
+          </a>
+          {% else %}
+          <div class="list-group-item">
+            <div class="fw-bold">{{ doc.title }}</div>
+            <div class="small text-muted">{{ doc.get_doc_type_display }} - {{ doc.year }}</div>
+            <div class="small text-muted fst-italic">{% trans "Fichier non disponible" %}</div>
+          </div>
+          {% endif %}
+          {% empty %}
+          <div class="text-muted small">{% trans "Aucun document enregistre." %}</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

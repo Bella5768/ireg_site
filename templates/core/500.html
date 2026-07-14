@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}500 - {% trans "Erreur serveur" %} | {{ SITE.name }}{% endblock %}
+
+{% block content %}
+<section class="py-6 text-center">
+  <div class="container py-5">
+    <div class="display-1 fw-bold text-ireg-primary">500</div>
+    <h1 class="h3 fw-bold mt-3">{% trans "Erreur interne du serveur" %}</h1>
+    <p class="text-muted mb-4">{% trans "Une erreur inattendue s'est produite. L'equipe technique a ete notifiee." %}</p>
+    <a href="{% url 'core:home' %}" class="btn btn-ireg-primary">
+      <i class="bi bi-house me-1"></i> {% trans "Retour a l'accueil" %}
+    </a>
+  </div>
+</section>
+{% endblock %}

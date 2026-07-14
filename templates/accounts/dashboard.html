@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Dashboard" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="fw-bold mb-1">{% trans "Dashboard" %}</h1>
+        <p class="text-muted mb-0">{% trans "Bienvenue sur le back-office IREG" %}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'manage:article_list' %}" class="btn btn-ireg-primary">
+          <i class="bi bi-file-text me-1"></i>{% trans "Articles" %}
+        </a>
+        <a href="{% url 'manage_media:index' %}" class="btn btn-ireg-primary">
+          <i class="bi bi-images me-1"></i>{% trans "Mediatheque" %}
+        </a>
+        <a href="/admin/" class="btn btn-outline-secondary">
+          <i class="bi bi-gear me-1"></i>{% trans "Admin Django" %}
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="ireg-card p-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="ireg-stat-icon bg-warning-subtle text-warning">
+              <i class="bi bi-pencil-square"></i>
+            </div>
+            <div>
+              <div class="fw-bold display-6">{{ stats.articles_draft }}</div>
+              <div class="text-muted small">{% trans "Articles en brouillon" %}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="ireg-card p-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="ireg-stat-icon bg-info-subtle text-info">
+              <i class="bi bi-eye"></i>
+            </div>
+            <div>
+              <div class="fw-bold display-6">{{ stats.articles_revision }}</div>
+              <div class="text-muted small">{% trans "Articles en revision" %}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="ireg-card p-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="ireg-stat-icon bg-danger-subtle text-danger">
+              <i class="bi bi-envelope"></i>
+            </div>
+            <div>
+              <div class="fw-bold display-6">{{ stats.contact_unread }}</div>
+              <div class="text-muted small">{% trans "Messages non lus" %}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="ireg-card p-4">
+          <h5 class="fw-bold mb-3">{% trans "Articles recents" %}</h5>
+          <div class="list-group list-group-flush">
+            {% for article in recent_articles %}
+            <a href="{% url 'manage:article_edit' article.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">{{ article.title }}</div>
+                <div class="text-muted small">{{ article.get_status_display }}</div>
+              </div>
+              <span class="badge bg-ireg-secondary-subtle text-ireg-primary">{{ article.created_at|date:"d M" }}</span>
+            </a>
+            {% empty %}
+            <div class="text-muted small">{% trans "Aucun article." %}</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ireg-card p-4">
+          <h5 class="fw-bold mb-3">{% trans "Messages de contact" %}</h5>
+          <div class="list-group list-group-flush">
+            {% for contact in recent_contacts %}
+            <a href="/admin/contact/contactrequest/{{ contact.id }}/change/" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">{{ contact.full_name }}</div>
+                <div class="text-muted small">{{ contact.get_request_type_display }}</div>
+              </div>
+              <span class="badge bg-ireg-secondary-subtle text-ireg-primary">{{ contact.created_at|date:"d M" }}</span>
+            </a>
+            {% empty %}
+            <div class="text-muted small">{% trans "Aucun message." %}</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

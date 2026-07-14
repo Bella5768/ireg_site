@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Ajouter un media" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="fw-bold mb-1">{% trans "Ajouter un media" %}</h1>
+        <p class="text-muted mb-0">{% trans "Image, document ou video embed" %}</p>
+      </div>
+      <a href="{% url 'manage_media:index' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>{% trans "Retour" %}
+      </a>
+    </div>
+
+    {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="ireg-card p-4">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Type de media" %} *</label>
+              {{ form.media_type }}
+              {{ form.media_type.errors }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Fichier" %}</label>
+              {{ form.file }}
+              {{ form.file.errors }}
+              <div class="form-text">{% trans "Pour une image ou un document." %}</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "URL video (embed)" %}</label>
+              {{ form.embed_url }}
+              {{ form.embed_url.errors }}
+              <div class="form-text">{% trans "Pour une video YouTube/Vimeo." %}</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Titre" %}</label>
+              {{ form.title }}
+              {{ form.title.errors }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Texte alternatif (accessibilite)" %}</label>
+              {{ form.alt_text }}
+              {{ form.alt_text.errors }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Description" %}</label>
+              {{ form.description }}
+              {{ form.description.errors }}
+            </div>
+            <button type="submit" class="btn btn-ireg-primary w-100">
+              <i class="bi bi-cloud-upload me-1"></i>{% trans "Enregistrer" %}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

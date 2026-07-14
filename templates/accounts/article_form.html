@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if is_create %}{% trans "Nouvel article" %}{% else %}{% trans "Modifier l'article" %}{% endif %} | {{ SITE.name }}{% endblock %}
+{% block extra_head %}
+<style>
+  .tiptap-toolbar { display: flex; flex-wrap: wrap; gap: .25rem; padding: .5rem; border: 1px solid #dee2e6; border-bottom: 0; border-radius: .375rem .375rem 0 0; background: #f8f9fa; }
+  .tiptap-toolbar button { border: 1px solid transparent; background: #fff; border-radius: .25rem; padding: .25rem .5rem; font-size: .875rem; cursor: pointer; }
+  .tiptap-toolbar button.is-active { background: var(--bs-primary, #0E7F3F); color: #fff; }
+  .tiptap-editor { border: 1px solid #dee2e6; border-radius: 0 0 .375rem .375rem; padding: 1rem; min-height: 300px; background: #fff; }
+  .tiptap-editor:focus-within { border-color: #86b7fe; box-shadow: 0 0 0 .25rem rgba(13,110,253,.25); }
+  .tiptap-editor p { margin-bottom: .5rem; }
+</style>
+{% endblock %}
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="fw-bold mb-1">{% if is_create %}{% trans "Nouvel article" %}{% else %}{% trans "Modifier l'article" %}{% endif %}</h1>
+        <p class="text-muted mb-0">{% trans "Editeur riche TipTap" %}</p>
+      </div>
+      <a href="{% url 'manage:article_list' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>{% trans "Retour" %}
+      </a>
+    </div>
+
+    {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="ireg-card p-4">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Titre" %} *</label>
+              {{ form.title }}
+              {{ form.title.errors }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Extrait" %}</label>
+              {{ form.excerpt }}
+              {{ form.excerpt.errors }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{% trans "Contenu" %} *</label>
+              <div id="tiptap-toolbar" class="tiptap-toolbar">
+                <button type="button" data-cmd="bold"><strong>B</strong></button>
+                <button type="button" data-cmd="italic"><em>I</em></button>
+                <button type="button" data-cmd="underline"><u>U</u></button>
+                <button type="button" data-cmd="strike"><s>S</s></button>
+                <button type="button" data-cmd="h2">H2</button>
+                <button type="button" data-cmd="h3">H3</button>
+                <button type="button" data-cmd="bulletList">&bull; {% trans "Liste" %}</button>
+                <button type="button" data-cmd="orderedList">1. {% trans "Liste" %}</button>
+                <button type="button" data-cmd="blockquote">&ldquo; {% trans "Citation" %}</button>
+                <button type="button" data-cmd="link">{% trans "Lien" %}</button>
+                <button type="button" data-cmd="undo">&#8630;</button>
+                <button type="button" data-cmd="redo">&#8631;</button>
+              </div>
+              <div id="tiptap-editor" class="tiptap-editor"></div>
+              {{ form.content }}
+              {{ form.content.errors }}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="ireg-card p-4 mb-4">
+            <h6 class="fw-bold mb-3">{% trans "Publication" %}</h6>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Statut" %}</label>
+              {{ form.status }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Categorie" %}</label>
+              {{ form.category }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Planifie pour" %}</label>
+              {{ form.scheduled_at }}
+            </div>
+            <button type="submit" class="btn btn-ireg-primary w-100">
+              <i class="bi bi-check-lg me-1"></i>{% trans "Enregistrer" %}
+            </button>
+          </div>
+          <div class="ireg-card p-4 mb-4">
+            <h6 class="fw-bold mb-3">{% trans "Image a la une" %}</h6>
+            {% if article.image %}
+            <img src="{{ article.image.url }}" alt="" class="img-fluid rounded mb-2">
+            {% endif %}
+            {{ form.image }}
+            {{ form.image.errors }}
+          </div>
+          <div class="ireg-card p-4">
+            <h6 class="fw-bold mb-3">{% trans "SEO" %}</h6>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Meta title" %}</label>
+              {{ form.meta_title }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Meta description" %}</label>
+              {{ form.meta_description }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script type="module">
+  import { Editor } from 'https://esm.sh/@tiptap/core@2.6.6';
+  import StarterKit from 'https://esm.sh/@tiptap/starter-kit@2.6.6';
+  import Underline from 'https://esm.sh/@tiptap/extension-underline@2.6.6';
+  import Link from 'https://esm.sh/@tiptap/extension-link@2.6.6';
+
+  const hidden = document.getElementById('id_content');
+  const editor = new Editor({
+    element: document.getElementById('tiptap-editor'),
+    extensions: [
+      StarterKit,
+      Underline,
+      Link.configure({ openOnClick: false, HTMLAttributes: { rel: 'noopener noreferrer', target: '_blank' } }),
+    ],
+    content: hidden.value || '',
+    onUpdate: ({ editor }) => { hidden.value = editor.getHTML(); },
+  });
+  hidden.value = editor.getHTML();
+
+  const actions = {
+    bold: () => editor.chain().focus().toggleBold().run(),
+    italic: () => editor.chain().focus().toggleItalic().run(),
+    underline: () => editor.chain().focus().toggleUnderline().run(),
+    strike: () => editor.chain().focus().toggleStrike().run(),
+    h2: () => editor.chain().focus().toggleHeading({ level: 2 }).run(),
+    h3: () => editor.chain().focus().toggleHeading({ level: 3 }).run(),
+    bulletList: () => editor.chain().focus().toggleBulletList().run(),
+    orderedList: () => editor.chain().focus().toggleOrderedList().run(),
+    blockquote: () => editor.chain().focus().toggleBlockquote().run(),
+    undo: () => editor.chain().focus().undo().run(),
+    redo: () => editor.chain().focus().redo().run(),
+    link: () => {
+      const url = window.prompt('URL du lien :', 'https://');
+      if (url === null) return;
+      if (url === '') { editor.chain().focus().unsetLink().run(); return; }
+      editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
+    },
+  };
+
+  document.querySelectorAll('#tiptap-toolbar button').forEach((btn) => {
+    btn.addEventListener('click', () => { const fn = actions[btn.dataset.cmd]; if (fn) fn(); });
+  });
+
+  const marks = ['bold', 'italic', 'underline', 'strike', 'blockquote'];
+  editor.on('selectionUpdate', () => {
+    document.querySelectorAll('#tiptap-toolbar button').forEach((btn) => {
+      const cmd = btn.dataset.cmd;
+      if (marks.includes(cmd)) btn.classList.toggle('is-active', editor.isActive(cmd));
+    });
+  });
+</script>
+{% endblock %}

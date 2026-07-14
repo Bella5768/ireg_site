@@ -1,0 +1,58 @@
+﻿{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ department.name }} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="ireg-hero-sm position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+      <i class="bi bi-building me-1"></i>{{ department.code }}
+    </span>
+    <h1 class="display-5 fw-bold mb-3">{{ department.name }}</h1>
+    <p class="lead opacity-90 mb-0">{{ department.domain }}</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <h3 class="fw-bold mb-3">{% trans "Presentation" %}</h3>
+        <p class="text-muted">{{ department.description }}</p>
+
+        <h3 class="fw-bold mb-3 mt-5">{% trans "Laboratoires" %}</h3>
+        <div class="row g-3">
+          {% for lab in department.laboratories.all %}
+          <div class="col-md-6">
+            <div class="ireg-card p-3">
+              <h5 class="fw-bold mb-1"><a href="{{ lab.get_absolute_url }}" class="text-decoration-none text-reset">{{ lab.code }} - {{ lab.name }}</a></h5>
+              <p class="text-muted small mb-0">{{ lab.description|truncatewords:10 }}</p>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-muted small">{% trans "Aucun laboratoire." %}</div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="ireg-card p-4">
+          <h5 class="fw-bold mb-3">{% trans "Chef de departement" %}</h5>
+          {% if department.head %}
+            <div class="d-flex align-items-center gap-3">
+              <div class="ireg-governance-photo-placeholder" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                <i class="bi bi-person-circle"></i>
+              </div>
+              <div>
+                <div class="fw-bold">{{ department.head.get_full_name }}</div>
+                <div class="text-muted small">{{ department.head.email }}</div>
+              </div>
+            </div>
+          {% else %}
+            <p class="text-muted small">{% trans "Non renseigne" %}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+﻿{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Actualites" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="ireg-hero-sm position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+      <i class="bi bi-newspaper me-1"></i>{% trans "Vie de l'institut" %}
+    </span>
+    <h1 class="display-5 fw-bold mb-3">{% trans "Actualites" %}</h1>
+    <p class="lead opacity-90 mb-0">
+      {% trans "Dernieres nouvelles de l'IREG." %}
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% for article in articles %}
+      <div class="col-md-6 col-lg-4">
+        <article class="ireg-card h-100">
+          <div class="ireg-card-image bg-secondary-subtle d-flex align-items-center justify-content-center">
+            {% if article.image %}
+              <img src="{{ article.image.url }}" alt="{{ article.title }}" class="w-100 h-100 object-fit-cover">
+            {% else %}
+              <i class="bi bi-image display-6 text-muted"></i>
+            {% endif %}
+          </div>
+          <div class="p-4">
+            <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ article.get_category_display }}</span>
+            <h5 class="fw-bold mb-2"><a href="{{ article.get_absolute_url }}" class="text-decoration-none text-reset">{{ article.title }}</a></h5>
+            <p class="text-muted small mb-3">{{ article.excerpt|truncatewords:20 }}</p>
+            <div class="text-muted small">
+              <i class="bi bi-calendar-event me-1"></i>{{ article.published_at|date:"d M Y" }}
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted py-4">
+        <p>{% trans "Aucune actualite publiee." %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

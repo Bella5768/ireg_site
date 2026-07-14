@@ -1,0 +1,81 @@
+﻿{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Bibliotheque" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="ireg-hero-sm position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+      <i class="bi bi-folder me-1"></i>{% trans "Ressources" %}
+    </span>
+    <h1 class="display-5 fw-bold mb-3">{% trans "Bibliotheque numerique" %}</h1>
+    <p class="lead opacity-90 mb-0">
+      {% trans "Rapports, publications et documents institutionnels." %}
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3 mb-4">
+        <div class="ireg-card p-4">
+          <h5 class="fw-bold mb-3">{% trans "Filtrer" %}</h5>
+          <form method="get">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Type" %}</label>
+              <select name="doc_type" class="form-select form-select-sm">
+                <option value="">{% trans "Tous" %}</option>
+                <option value="pdf">PDF</option>
+                <option value="docx">DOCX</option>
+                <option value="xlsx">XLSX</option>
+                <option value="ppt">PPT</option>
+                <option value="zip">ZIP</option>
+                <option value="image">Image</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{% trans "Categorie" %}</label>
+              <select name="category" class="form-select form-select-sm">
+                <option value="">{% trans "Toutes" %}</option>
+                <option value="rapport">{% trans "Rapport" %}</option>
+                <option value="publication">{% trans "Publication" %}</option>
+                <option value="decret">{% trans "Decret" %}</option>
+                <option value="donnees">{% trans "Donnees" %}</option>
+                <option value="presentation">{% trans "Presentation" %}</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-ireg-primary btn-sm w-100">
+              {% trans "Filtrer" %}
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5 class="fw-bold mb-0">{{ documents.count }} {% trans "document(s)" %}</h5>
+        </div>
+        <div class="row g-4">
+          {% for doc in documents %}
+          <div class="col-md-6">
+            <div class="ireg-card h-100 p-4">
+              <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ doc.get_doc_type_display }}</span>
+              <h5 class="fw-bold mb-2"><a href="{{ doc.get_absolute_url }}" class="text-decoration-none text-reset">{{ doc.title }}</a></h5>
+              <p class="text-muted small mb-3">{{ doc.description|truncatewords:10 }}</p>
+              <div class="d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="bi bi-person me-1"></i>{{ doc.author|default:"-" }}</span>
+                <span><i class="bi bi-download me-1"></i>{{ doc.download_count }}</span>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-center text-muted py-4">
+            <p>{% trans "Aucun document disponible." %}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

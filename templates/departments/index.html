@@ -1,0 +1,54 @@
+﻿{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Departements" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="ireg-hero-sm position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+      <i class="bi bi-building me-1"></i>{% trans "Structure" %}
+    </span>
+    <h1 class="display-5 fw-bold mb-3">{% trans "Departements de recherche" %}</h1>
+    <p class="lead opacity-90 mb-0">
+      {% trans "Cinq departements scientifiques couvrant les domaines cles de l'environnement." %}
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% for dept in departments %}
+      <div class="col-md-6 col-lg-4">
+        <div class="ireg-card h-100">
+          <div class="p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="ireg-dept-icon">
+                <i class="bi bi-flower1"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold mb-0">{{ dept.code }}</h5>
+                <div class="text-ireg-primary small fw-semibold">{{ dept.name }}</div>
+              </div>
+            </div>
+            <p class="text-muted small mb-3">{{ dept.domain }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted small">
+                <i class="bi bi-building me-1"></i>{{ dept.laboratories.count }} {% trans "labos" %}
+              </span>
+              <a href="{{ dept.get_absolute_url }}" class="btn btn-sm btn-ireg-primary">
+                {% trans "Voir" %} <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted py-4">
+        <p>{% trans "Aucun departement enregistre." %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

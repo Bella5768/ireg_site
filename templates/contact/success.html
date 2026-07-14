@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Message envoye" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center">
+        <div class="mb-4">
+          <i class="bi bi-check-circle text-ireg-primary" style="font-size: 4rem;"></i>
+        </div>
+        <h1 class="fw-bold mb-3">{% trans "Message envoye !" %}</h1>
+        <p class="text-muted mb-4">{% trans "Nous vous repondrons dans les plus brefs delais." %}</p>
+        <a href="{% url 'core:home' %}" class="btn btn-ireg-primary">
+          {% trans "Retour a l'accueil" %}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

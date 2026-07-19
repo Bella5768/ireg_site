@@ -3,8 +3,8 @@
 # Requirements Python / Django
 # ============================================================
 
-# --- Core framework (compatible Python 3.11 - 3.14) ---
-Django>=5.1,<6.1
+# --- Core framework (compatible Python 3.11 - 3.13) ---
+Django>=5.1,<5.2
 python-dotenv>=1.0.1
 
 # --- Base de donnees ---
@@ -28,7 +28,7 @@ django-ratelimit>=4.1.0     # rate limiting endpoints publics
 django-modeltranslation>=0.19.10
 
 # --- Medias & documents ---
-Pillow>=11.0.0              # traitement images (wheels Python 3.14)
+Pillow>=10.0.0,<11.0      # traitement images
 # python-magic non requis en Phase 1 (validation MIME cote Django form)
 
 # --- Editeur riche & sanitisation HTML ---

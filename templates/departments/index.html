@@ -1,51 +1,56 @@
 ﻿{% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% trans "Departements" %} | {{ SITE.name }}{% endblock %}
+{% block title %}{% trans "Départements" %} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class="ireg-hero-sm position-relative overflow-hidden">
-  <div class="ireg-hero-overlay"></div>
-  <div class="container position-relative py-5 text-white">
-    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-      <i class="bi bi-building me-1"></i>{% trans "Structure" %}
-    </span>
-    <h1 class="display-5 fw-bold mb-3">{% trans "Departements de recherche" %}</h1>
-    <p class="lead opacity-90 mb-0">
-      {% trans "Cinq departements scientifiques couvrant les domaines cles de l'environnement." %}
-    </p>
-  </div>
-</section>
+{% include "partials/page_header.html" with ph_icon="bi-building" ph_eyebrow=_("Structure") ph_title=_("Départements de recherche") ph_subtitle=_("Cinq départements scientifiques couvrant les domaines clés de l'environnement.") ph_crumb=_("Départements") %}
 
-<section class="py-5">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
     <div class="row g-4">
       {% for dept in departments %}
-      <div class="col-md-6 col-lg-4">
-        <div class="ireg-card h-100">
-          <div class="p-4">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="ireg-dept-icon">
-                <i class="bi bi-flower1"></i>
-              </div>
-              <div>
-                <h5 class="fw-bold mb-0">{{ dept.code }}</h5>
-                <div class="text-ireg-primary small fw-semibold">{{ dept.name }}</div>
-              </div>
-            </div>
-            <p class="text-muted small mb-3">{{ dept.domain }}</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="text-muted small">
-                <i class="bi bi-building me-1"></i>{{ dept.laboratories.count }} {% trans "labos" %}
-              </span>
-              <a href="{{ dept.get_absolute_url }}" class="btn btn-sm btn-ireg-primary">
-                {% trans "Voir" %} <i class="bi bi-arrow-right ms-1"></i>
-              </a>
+      <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="{{ forloop.counter0 }}00">
+        <article class="ireg-card ireg-dept-card h-100">
+          <div class="ireg-dept-banner d-flex align-items-center justify-content-center position-relative overflow-hidden">
+            {% if dept.image %}
+            <img src="{{ dept.image.url }}" alt="{{ dept.name }}" class="ireg-dept-banner-img w-100 h-100 object-fit-cover">
+            <div class="ireg-dept-banner-shade"></div>
+            {% endif %}
+            <div class="ireg-dept-banner-icon" style="{% if dept.color %}box-shadow: 0 8px 24px {{ dept.color }}55, inset 0 1px 0 rgba(255,255,255,.35);{% endif %}">
+              <i class="bi {% if dept.icon %}{{ dept.icon }}{% else %}{% cycle 'bi-flower1' 'bi-water' 'bi-tree-fill' 'bi-globe-europe-africa' 'bi-sun' 'bi-brightness-high' %}{% endif %}"></i>
             </div>
           </div>
-        </div>
+          <div class="p-4 d-flex flex-column h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="ireg-dept-code-badge">{{ dept.code }}</div>
+              <div>
+                <h5 class="fw-bold mb-0"><a href="{{ dept.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ dept.name }}</a></h5>
+                <div class="text-ireg-primary small fw-semibold">{{ dept.domain }}</div>
+              </div>
+            </div>
+            <p class="text-muted small mb-4 flex-grow-1">{{ dept.description|default:_("Description en cours de rédaction.")|truncatewords:24 }}</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="ireg-chip" title="{% trans 'Laboratoires' %}"><i class="bi bi-building"></i>{{ dept.laboratories.count }} {% trans "labo" %}{{ dept.laboratories.count|pluralize:"s" }}</span>
+              {% with members=dept.members_count|default:0 %}
+              <span class="ireg-chip" title="{% trans 'Membres' %}"><i class="bi bi-people"></i>{{ members }} {% trans "membre" %}{{ members|pluralize:"s" }}</span>
+              {% endwith %}
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+              <a href="{{ dept.get_absolute_url }}" class="btn btn-sm btn-ireg-primary">
+                {% trans "Découvrir" %} <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              {% if dept.head %}
+              <div class="d-flex align-items-center gap-2">
+                <div class="ireg-governance-photo-placeholder" style="width:28px;height:28px;font-size:.9rem;"><i class="bi bi-person"></i></div>
+                <span class="small text-muted">{{ dept.head.get_full_name }}</span>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </article>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucun departement enregistre." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-building"></i>{% trans "Aucun département enregistré." %}</div>
       </div>
       {% endfor %}
     </div>

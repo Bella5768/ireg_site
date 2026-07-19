@@ -1,21 +1,41 @@
 {% extends "base.html" %}
 {% load static i18n %}
 
-{% block title %}{% trans "A propos" %} | {{ SITE.name }}{% endblock %}
+{% block title %}{% trans "À propos" %} | {{ SITE.name }}{% endblock %}
 
 {% block content %}
 
 {# MF02 - Hero A propos #}
-<section class="ireg-hero-sm position-relative overflow-hidden">
-  <div class="ireg-hero-overlay"></div>
-  <div class="container position-relative py-5 text-white">
-    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-      <i class="bi bi-info-circle me-1"></i>{% trans "Institution" %}
-    </span>
-    <h1 class="display-5 fw-bold mb-3">{% trans "A propos de l'IREG" %}</h1>
-    <p class="lead opacity-90 mb-0">
-      {% trans "Institut de Recherche en Environnement de Guinee - Excellence scientifique au service de l'environnement." %}
-    </p>
+{% include "partials/page_header.html" with ph_icon="bi-info-circle" ph_eyebrow=_("Institution") ph_title=_("À propos de l'IREG") ph_subtitle=_("Institut de Recherche en Environnement de Guinée - Excellence scientifique au service de l'environnement.") ph_crumb=_("À propos") %}
+
+{# MF02 - Mot du Directeur General #}
+<section class="py-5 ireg-director-section">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5" data-reveal>
+        <div class="position-relative d-inline-block">
+          <div class="ireg-director-photo">
+            <img src="{% static 'img/logo.jpeg' %}" alt="{% trans 'Directeur Général de l\'IREG' %}" class="img-fluid rounded-4 shadow" style="max-height: 420px; object-fit: cover;">
+          </div>
+          <div class="ireg-director-badge">
+            <i class="bi bi-quote"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-reveal data-reveal-delay="100">
+        <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Mot du Directeur" %}</span>
+        <h2 class="fw-bold mt-2 mb-3">{% trans "Dr. Mamadou Bhoye Diallo" %}</h2>
+        <div class="text-ireg-primary fw-semibold mb-4">{% trans "Directeur Général de l'IREG" %}</div>
+        <blockquote class="blockquote ireg-prose mb-0">
+          <p>{% trans "L'IREG place la recherche scientifique au cœur du développement durable en Guinée. Notre ambition est de produire des connaissances d'excellence au service de la préservation de l'environnement et du progrès des communautés." %}</p>
+        </blockquote>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <span class="ireg-chip"><i class="bi bi-mortarboard"></i>{% trans "Chercheur" %}</span>
+          <span class="ireg-chip"><i class="bi bi-globe-africa"></i>{% trans "Environnement" %}</span>
+          <span class="ireg-chip"><i class="bi bi-award"></i>{% trans "Innovation" %}</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -24,12 +44,12 @@
   <div class="container">
     <div class="text-center mb-5">
       <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Notre histoire" %}</span>
-      <h2 class="fw-bold mt-1">{% trans "Historique" %}</h2>
+      <h2 class="fw-bold mt-1 ireg-section-title">{% trans "Historique" %}</h2>
     </div>
 
     <div class="row justify-content-center">
       {% for entry in history %}
-      <div class="col-md-6 col-lg-4 mb-4">
+      <div class="col-md-6 col-lg-4 mb-4" data-reveal>
         <div class="ireg-history-card">
           <div class="ireg-history-year">{{ entry.year }}</div>
           <div class="ireg-history-icon">
@@ -40,8 +60,8 @@
         </div>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted">
-        <p>{% trans "Aucune entree historique enregistree." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-clock-history"></i>{% trans "Aucune entrée historique enregistrée." %}</div>
       </div>
       {% endfor %}
     </div>
@@ -49,16 +69,33 @@
 </section>
 
 {# MF02 - Gouvernance (Direction Generale) #}
-<section class="py-5 bg-light">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
     <div class="text-center mb-5">
       <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Direction" %}</span>
-      <h2 class="fw-bold mt-1">{% trans "Direction Generale" %}</h2>
+      <h2 class="fw-bold mt-1 ireg-section-title">{% trans "Direction Générale" %}</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center mb-4">
+      <div class="col-lg-8" data-reveal>
+        <div class="ireg-card p-4 d-flex flex-column flex-md-row align-items-center gap-4">
+          <div class="ireg-director-photo flex-shrink-0" style="max-width: 180px;">
+            <img src="{% static 'img/logo.jpeg' %}" alt="{% trans 'Directeur Général de l\'IREG' %}" class="img-fluid rounded-4" style="max-height: 220px;">
+          </div>
+          <div class="text-center text-md-start">
+            <div class="text-uppercase small fw-semibold mb-1" style="letter-spacing:.1em; color: var(--ireg-primary);">{% trans "Directeur Général" %}</div>
+            <h3 class="fw-bold mb-2">{% trans "Dr. Mamadou Bhoye Diallo" %}</h3>
+            <div class="text-muted small mb-3"><i class="bi bi-person-badge me-1"></i>Matricule : DG-001</div>
+            <p class="text-muted mb-0">{% trans "À la tête de l'Institut de Recherche en Environnement de Guinée, le Directeur Général supervise la mise en œuvre de la politique scientifique et le développement des partenariats stratégiques." %}</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="row g-4 justify-content-center">
       {% for member in direction %}
-      <div class="col-md-6 col-lg-3">
+      {% if 'Directeur' not in member.role %}
+      <div class="col-md-6 col-lg-3" data-reveal>
         <div class="ireg-governance-card text-center">
           {% if member.photo %}
             <img src="{{ member.photo.url }}" alt="{{ member.full_name }}" class="ireg-governance-photo">
@@ -74,10 +111,7 @@
           {% endif %}
         </div>
       </div>
-      {% empty %}
-      <div class="col-12 text-center text-muted">
-        <p>{% trans "Aucun membre de la direction enregistre." %}</p>
-      </div>
+      {% endif %}
       {% endfor %}
     </div>
   </div>
@@ -101,7 +135,7 @@
             </div>
           </div>
           {% empty %}
-          <div class="col-12 text-muted small">{% trans "Aucun membre enregistre." %}</div>
+          <div class="col-12 text-muted small">{% trans "Aucun membre enregistré." %}</div>
           {% endfor %}
         </div>
       </div>
@@ -119,7 +153,7 @@
             </div>
           </div>
           {% empty %}
-          <div class="col-12 text-muted small">{% trans "Aucun membre enregistre." %}</div>
+          <div class="col-12 text-muted small">{% trans "Aucun membre enregistré." %}</div>
           {% endfor %}
         </div>
       </div>
@@ -128,13 +162,13 @@
 </section>
 
 {# MF02 - Decrets et documents #}
-<section class="py-5 bg-light">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
     <div class="row g-5">
       <div class="col-lg-6">
         <div class="d-flex align-items-center gap-2 mb-4">
           <i class="bi bi-file-earmark-text text-ireg-primary fs-4"></i>
-          <h3 class="fw-bold mb-0">{% trans "Decrets et textes reglementaires" %}</h3>
+          <h3 class="fw-bold mb-0">{% trans "Décrets et textes réglementaires" %}</h3>
         </div>
         <div class="list-group">
           {% for decret in decrets %}
@@ -154,7 +188,7 @@
           </div>
           {% endif %}
           {% empty %}
-          <div class="text-muted small">{% trans "Aucun decret enregistre." %}</div>
+          <div class="text-muted small">{% trans "Aucun décret enregistré." %}</div>
           {% endfor %}
         </div>
       </div>
@@ -181,7 +215,7 @@
           </div>
           {% endif %}
           {% empty %}
-          <div class="text-muted small">{% trans "Aucun document enregistre." %}</div>
+          <div class="text-muted small">{% trans "Aucun document enregistré." %}</div>
           {% endfor %}
         </div>
       </div>

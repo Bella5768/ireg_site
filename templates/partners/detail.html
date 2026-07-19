@@ -2,7 +2,42 @@
 {% load i18n %}
 {% block title %}{{ partner.name }} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class='py-5'><div class='container'><h1 class='fw-bold mb-4'>{{ partner.name }}</h1>
-<p>{{ partner.description }}</p>
-</div></section>
+<section class="ireg-hero-sm ireg-page-header position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <nav class="ireg-breadcrumb" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'partners:index' %}">{% trans "Partenaires" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ partner.name|truncatechars:40 }}</li>
+      </ol>
+    </nav>
+    <div class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.14em; color:#a6e07a;">{{ partner.get_category_display }}</div>
+    <h1 class="display-6 fw-bold mb-3">{{ partner.name }}</h1>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-8 text-center">
+        {% if partner.logo %}
+        <div class="ireg-card p-4 d-inline-block mb-4">
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="img-fluid" style="max-height: 120px;">
+        </div>
+        {% endif %}
+        <div class="ireg-prose text-start">{{ partner.description|linebreaks }}</div>
+        <hr class="my-5">
+        <a href="{% url 'partners:index' %}" class="btn btn-outline-ireg-primary me-2">
+          <i class="bi bi-arrow-left me-1"></i>{% trans "Retour aux partenaires" %}
+        </a>
+        {% if partner.website %}
+        <a href="{{ partner.website }}" target="_blank" rel="noopener" class="btn btn-ireg-primary">
+          {% trans "Visiter le site" %} <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

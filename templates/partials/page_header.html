@@ -1,0 +1,31 @@
+{% load i18n %}
+{% comment %}
+  En-tete de page reutilisable.
+  Variables attendues (definies via {% include ... with %}) :
+    - ph_icon      : classe bootstrap-icon (ex: "bi-building")
+    - ph_eyebrow   : petit libelle au-dessus du titre
+    - ph_title     : titre principal
+    - ph_subtitle  : sous-titre / description
+    - ph_crumb     : libelle du fil d'ariane courant (page active)
+{% endcomment %}
+<section class="ireg-hero-sm ireg-page-header position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <nav class="ireg-breadcrumb" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ ph_crumb|default:ph_title }}</li>
+      </ol>
+    </nav>
+    {% if ph_icon %}
+    <span class="ireg-page-icon"><i class="bi {{ ph_icon }}"></i></span>
+    {% endif %}
+    {% if ph_eyebrow %}
+    <div class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.14em; color:#a6e07a;">{{ ph_eyebrow }}</div>
+    {% endif %}
+    <h1 class="display-5 fw-bold mb-3">{{ ph_title }}</h1>
+    {% if ph_subtitle %}
+    <p class="lead opacity-90 mb-0" style="max-width: 680px;">{{ ph_subtitle }}</p>
+    {% endif %}
+  </div>
+</section>

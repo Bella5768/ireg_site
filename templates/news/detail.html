@@ -2,7 +2,43 @@
 {% load i18n %}
 {% block title %}{{ article.title }} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class='py-5'><div class='container'><h1 class='fw-bold mb-4'>{{ article.title }}</h1>
-<p>{{ article.content }}</p>
-</div></section>
+<section class="ireg-hero-sm ireg-page-header position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <nav class="ireg-breadcrumb" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'news:index' %}">{% trans "Actualités" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ article.title|truncatechars:40 }}</li>
+      </ol>
+    </nav>
+    {% if article.get_category_display %}
+    <div class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.14em; color:#a6e07a;">{{ article.get_category_display }}</div>
+    {% endif %}
+    <h1 class="display-6 fw-bold mb-3">{{ article.title }}</h1>
+    <div class="ireg-meta text-white opacity-90">
+      <i class="bi bi-calendar-event"></i>{{ article.published_at|date:"d F Y" }}
+      {% if article.author %}<span class="mx-2">·</span><i class="bi bi-person"></i>{{ article.author }}{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        {% if article.image %}
+        <img src="{{ article.image.url }}" alt="{{ article.title }}" class="ireg-feature-media mb-4">
+        {% endif %}
+        <article class="ireg-prose">
+          {{ article.content|linebreaks }}
+        </article>
+        <hr class="my-5">
+        <a href="{% url 'news:index' %}" class="btn btn-outline-ireg-primary">
+          <i class="bi bi-arrow-left me-1"></i>{% trans "Retour aux actualités" %}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

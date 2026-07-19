@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static i18n humanize %}
 
-{% block title %}{{ SITE.name }} - {% trans "Institut de Recherche en Environnement de Guinee" %}{% endblock %}
+{% block title %}{{ SITE.name }} - {% trans "Institut de Recherche en Environnement de Guinée" %}{% endblock %}
 
 {% block content %}
 
@@ -39,30 +39,34 @@
 </section>
 
 {# MF01 - 4 indicateurs cles #}
-<section class="py-5 bg-light">
+<section class="ireg-stats-band py-5">
   <div class="container">
     <div class="row g-3 g-md-4 text-center">
-      <div class="col-6 col-md-3">
+      <div class="col-6 col-md-3" data-reveal data-reveal-delay="0">
         <div class="ireg-stat h-100">
-          <div class="ireg-stat-value">{{ stats.cadres|intcomma }}</div>
+          <div class="ireg-stat-icon-badge"><i class="bi bi-people-fill"></i></div>
+          <div class="ireg-stat-value" data-count="{{ stats.cadres|default:0 }}">0</div>
           <div class="ireg-stat-label">{% trans "Cadres et chercheurs" %}</div>
         </div>
       </div>
-      <div class="col-6 col-md-3">
+      <div class="col-6 col-md-3" data-reveal data-reveal-delay="100">
         <div class="ireg-stat h-100">
-          <div class="ireg-stat-value">{{ stats.departements }}</div>
+          <div class="ireg-stat-icon-badge"><i class="bi bi-diagram-3-fill"></i></div>
+          <div class="ireg-stat-value" data-count="{{ stats.departements|default:0 }}">0</div>
           <div class="ireg-stat-label">{% trans "Départements de recherche" %}</div>
         </div>
       </div>
-      <div class="col-6 col-md-3">
+      <div class="col-6 col-md-3" data-reveal data-reveal-delay="200">
         <div class="ireg-stat h-100">
-          <div class="ireg-stat-value">{{ stats.articles_2025 }}</div>
+          <div class="ireg-stat-icon-badge"><i class="bi bi-journal-richtext"></i></div>
+          <div class="ireg-stat-value" data-count="{{ stats.articles_2025|default:0 }}">0</div>
           <div class="ireg-stat-label">{% trans "Articles publiés en 2025" %}</div>
         </div>
       </div>
-      <div class="col-6 col-md-3">
+      <div class="col-6 col-md-3" data-reveal data-reveal-delay="300">
         <div class="ireg-stat h-100">
-          <div class="ireg-stat-value">{{ stats.partenariats }}</div>
+          <div class="ireg-stat-icon-badge"><i class="bi bi-globe-africa"></i></div>
+          <div class="ireg-stat-value" data-count="{{ stats.partenariats|default:0 }}">0</div>
           <div class="ireg-stat-label">{% trans "Partenariats actifs" %}</div>
         </div>
       </div>
@@ -80,41 +84,43 @@
         <p class="text-muted mb-4">
           {% blocktrans %}Créé par le décret D/2024/0134 du 5 juillet 2024, l'IREG est issu de la fusion du CERE, du CREGED, du Programme MAB et de l'Herbier National de Guinée. Il porte cinq départements et dix laboratoires couvrant l'ensemble des enjeux environnementaux du pays.{% endblocktrans %}
         </p>
-        <a href="{% url 'institution:index' %}" class="btn btn-ireg-primary mb-4">
+        <a href="{% url 'institution:index' %}" class="btn btn-ireg-primary mb-4" data-reveal>
           {% trans "En savoir plus" %} <i class="bi bi-arrow-right ms-1"></i>
         </a>
-        <div class="ireg-mission-photo">
-          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=60" alt="{% trans 'Recherche environnementale sur le terrain' %}" class="img-fluid rounded-4 shadow-sm" loading="lazy">
+        <div class="ireg-card p-2" data-reveal>
+          <div class="ireg-mission-photo">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=60" alt="{% trans 'Recherche environnementale sur le terrain' %}" class="img-fluid rounded-4 shadow-sm" loading="lazy">
+          </div>
         </div>
       </div>
       <div class="col-lg-6">
         <div class="row g-3">
-          <div class="col-sm-6">
+          <div class="col-sm-6" data-reveal data-reveal-delay="100">
             <div class="ireg-value-card">
               <div class="ireg-value-icon"><i class="bi bi-shield-check"></i></div>
               <h5 class="fw-bold">{% trans "Rigueur scientifique" %}</h5>
               <p class="small text-muted mb-0">{% trans "Excellence, méthode et publications indexées." %}</p>
             </div>
           </div>
-          <div class="col-sm-6">
+          <div class="col-sm-6" data-reveal data-reveal-delay="200">
             <div class="ireg-value-card">
               <div class="ireg-value-icon"><i class="bi bi-heart"></i></div>
-              <h5 class="fw-bold">{% trans "Ethique" %}</h5>
+              <h5 class="fw-bold">{% trans "Éthique" %}</h5>
               <p class="small text-muted mb-0">{% trans "Intégrité et responsabilité dans chaque projet." %}</p>
             </div>
           </div>
-          <div class="col-sm-6">
+          <div class="col-sm-6" data-reveal data-reveal-delay="300">
             <div class="ireg-value-card">
               <div class="ireg-value-icon"><i class="bi bi-lightbulb"></i></div>
               <h5 class="fw-bold">{% trans "Innovation" %}</h5>
               <p class="small text-muted mb-0">{% trans "Transfert de technologie et solutions durables." %}</p>
             </div>
           </div>
-          <div class="col-sm-6">
+          <div class="col-sm-6" data-reveal data-reveal-delay="400">
             <div class="ireg-value-card">
               <div class="ireg-value-icon"><i class="bi bi-globe-africa"></i></div>
               <h5 class="fw-bold">{% trans "Ancrage africain" %}</h5>
-              <p class="small text-muted mb-0">{% trans "Leader regional en recherche environnementale." %}</p>
+              <p class="small text-muted mb-0">{% trans "Leader régional en recherche environnementale." %}</p>
             </div>
           </div>
         </div>
@@ -138,28 +144,26 @@
 
     <div class="row g-4">
       {% for article in recent_news %}
-      <div class="col-md-4">
+      <div class="col-md-4" data-reveal>
         <article class="ireg-card h-100">
-          <div class="ireg-card-image">
+          <div class="ireg-card-image ireg-card-placeholder d-flex align-items-center justify-content-center">
             {% if article.image %}
               <img src="{{ article.image.url }}" alt="{{ article.title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
             {% else %}
-              <img src="{% cycle 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=60' %}" alt="{{ article.title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+              <i class="bi bi-newspaper"></i>
             {% endif %}
           </div>
           <div class="p-4">
             <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ article.get_category_display }}</span>
-            <h5 class="fw-bold mb-2"><a href="{{ article.get_absolute_url }}" class="text-decoration-none text-reset">{{ article.title }}</a></h5>
+            <h5 class="fw-bold mb-2"><a href="{{ article.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ article.title }}</a></h5>
             <p class="text-muted small mb-3">{{ article.excerpt|truncatewords:20 }}</p>
-            <div class="text-muted small">
-              <i class="bi bi-calendar-event me-1"></i>{{ article.published_at|date:"d M Y" }}
-            </div>
+            <div class="ireg-meta"><i class="bi bi-calendar-event"></i>{{ article.published_at|date:"d M Y" }}</div>
           </div>
         </article>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucune actualité publiée pour le moment." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-newspaper"></i>{% trans "Aucune actualité publiée pour le moment." %}</div>
       </div>
       {% endfor %}
     </div>
@@ -168,7 +172,7 @@
 
 {# MF01 - Projets mis en avant #}
 <section class="py-5">
-  <div class="container">
+  <div class="container" data-reveal>
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
       <div>
         <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Recherche terrain" %}</span>
@@ -181,24 +185,22 @@
 
     <div class="row g-4">
       {% for project in featured_projects %}
-      <div class="col-md-4">
+      <div class="col-md-4" data-reveal data-reveal-delay="{{ forloop.counter0 }}00">
         <article class="ireg-card h-100">
           <div class="ireg-card-image">
             <img src="{% cycle 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=800&q=60' %}" alt="{{ project.title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
           </div>
           <div class="p-4">
             <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ project.department.code }}</span>
-            <h5 class="fw-bold mb-2"><a href="{{ project.get_absolute_url }}" class="text-decoration-none text-reset">{{ project.title }}</a></h5>
+            <h5 class="fw-bold mb-2"><a href="{{ project.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ project.title }}</a></h5>
             <p class="text-muted small mb-3">{{ project.description|truncatewords:15 }}</p>
-            <div class="text-muted small">
-              <i class="bi bi-geo-alt me-1"></i>{{ project.location_description|default:"Guinee" }}
-            </div>
+            <div class="ireg-meta"><i class="bi bi-geo-alt"></i>{{ project.location_description|default:"Guinée" }}</div>
           </div>
         </article>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucun projet mis en avant pour le moment." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-geo-alt"></i>{% trans "Aucun projet mis en avant pour le moment." %}</div>
       </div>
       {% endfor %}
     </div>
@@ -206,8 +208,8 @@
 </section>
 
 {# MF01 - Publications recentes #}
-<section class="py-5 bg-light">
-  <div class="container">
+<section class="py-5 ireg-bg-soft">
+  <div class="container" data-reveal>
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
       <div>
         <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Diffusion scientifique" %}</span>
@@ -220,22 +222,19 @@
 
     <div class="row g-4">
       {% for pub in recent_publications %}
-      <div class="col-md-4">
+      <div class="col-md-4" data-reveal data-reveal-delay="{{ forloop.counter0 }}00">
         <article class="ireg-card h-100">
           <div class="p-4">
             <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ pub.get_pub_type_display }}</span>
-            <h5 class="fw-bold mb-2"><a href="{{ pub.get_absolute_url }}" class="text-decoration-none text-reset">{{ pub.title }}</a></h5>
+            <h5 class="fw-bold mb-2"><a href="{{ pub.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ pub.title }}</a></h5>
             <p class="text-muted small mb-3">{{ pub.authors|truncatewords:10 }}</p>
-            <div class="text-muted small">
-              <i class="bi bi-calendar me-1"></i>{{ pub.year }}
-              {% if pub.doi %}<span class="ms-2"><i class="bi bi-link-45deg"></i> DOI</span>{% endif %}
-            </div>
+            <div class="ireg-meta"><i class="bi bi-calendar"></i>{{ pub.year }}{% if pub.doi %}<span class="mx-2">·</span><i class="bi bi-link-45deg"></i> DOI{% endif %}</div>
           </div>
         </article>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucune publication indexée pour le moment." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-journal-x"></i>{% trans "Aucune publication indexée pour le moment." %}</div>
       </div>
       {% endfor %}
     </div>
@@ -244,7 +243,7 @@
 
 {# MF01 - Agenda scientifique #}
 <section class="py-5">
-  <div class="container">
+  <div class="container" data-reveal>
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
       <div>
         <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Agenda" %}</span>
@@ -257,28 +256,26 @@
 
     <div class="row g-4">
       {% for event in upcoming_events %}
-      <div class="col-md-4">
+      <div class="col-md-4" data-reveal data-reveal-delay="{{ forloop.counter0 }}00">
         <article class="ireg-card h-100">
-          <div class="ireg-card-image">
+          <div class="ireg-card-image ireg-card-placeholder d-flex align-items-center justify-content-center">
             {% if event.image %}
               <img src="{{ event.image.url }}" alt="{{ event.title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
             {% else %}
-              <img src="{% cycle 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=60' %}" alt="{{ event.title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+              <i class="bi bi-calendar-event"></i>
             {% endif %}
           </div>
           <div class="p-4">
             <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ event.get_event_type_display }}</span>
-            <h5 class="fw-bold mb-2"><a href="{{ event.get_absolute_url }}" class="text-decoration-none text-reset">{{ event.title }}</a></h5>
+            <h5 class="fw-bold mb-2"><a href="{{ event.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ event.title }}</a></h5>
             <p class="text-muted small mb-3">{{ event.location|default:"À préciser" }}</p>
-            <div class="text-muted small">
-              <i class="bi bi-calendar-event me-1"></i>{{ event.start_at|date:"d M Y" }}
-            </div>
+            <div class="ireg-meta"><i class="bi bi-calendar-event"></i>{{ event.start_at|date:"d M Y" }}</div>
           </div>
         </article>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucun événement à venir." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-calendar-x"></i>{% trans "Aucun événement à venir." %}</div>
       </div>
       {% endfor %}
     </div>
@@ -287,12 +284,12 @@
 
 {# MF01 - Partenaires (frise) #}
 <section class="py-5">
-  <div class="container">
+  <div class="container" data-reveal>
     <div class="text-center mb-4">
       <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Ils nous font confiance" %}</span>
-      <h2 class="fw-bold mt-1">{% trans "Nos partenaires" %}</h2>
+      <h2 class="fw-bold mt-1 ireg-section-title">{% trans "Nos partenaires" %}</h2>
     </div>
-    <div class="row row-cols-2 row-cols-md-5 g-3 align-items-center">
+    <div class="row row-cols-2 row-cols-md-5 g-3 align-items-center justify-content-center">
       {% for partner in partners %}
       <div class="col text-center">
         <div class="ireg-partner-logo">
@@ -304,8 +301,8 @@
         </div>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted">
-        <p>{% trans "Aucun partenaire enregistré." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-building"></i>{% trans "Aucun partenaire enregistré." %}</div>
       </div>
       {% endfor %}
     </div>

@@ -6,37 +6,26 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 {% endblock %}
 {% block content %}
-<section class="ireg-hero-sm position-relative overflow-hidden">
-  <div class="ireg-hero-overlay"></div>
-  <div class="container position-relative py-5 text-white">
-    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-      <i class="bi bi-geo-alt me-1"></i>{% trans "Recherche terrain" %}
-    </span>
-    <h1 class="display-5 fw-bold mb-3">{% trans "Projets de recherche" %}</h1>
-    <p class="lead opacity-90 mb-0">
-      {% trans "Projets en cours dans toute la Guinee." %}
-    </p>
-  </div>
-</section>
+{% include "partials/page_header.html" with ph_icon="bi-geo-alt" ph_eyebrow=_("Recherche terrain") ph_title=_("Projets de recherche") ph_subtitle=_("Projets scientifiques en cours dans toute la Guinée.") ph_crumb=_("Projets") %}
 
-<section class="py-5">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-4 mb-4">
-        <div class="ireg-card p-4">
-          <h5 class="fw-bold mb-3">{% trans "Filtrer" %}</h5>
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="ireg-filter-card p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2 text-ireg-primary"></i>{% trans "Filtrer" %}</h5>
           <form method="get">
             <div class="mb-3">
               <label class="form-label small fw-semibold">{% trans "Statut" %}</label>
               <select name="status" class="form-select form-select-sm">
                 <option value="">{% trans "Tous" %}</option>
                 <option value="en_cours">{% trans "En cours" %}</option>
-                <option value="termine">{% trans "Termine" %}</option>
-                <option value="preparation">{% trans "En preparation" %}</option>
+                <option value="termine">{% trans "Terminé" %}</option>
+                <option value="preparation">{% trans "En préparation" %}</option>
               </select>
             </div>
             <div class="mb-3">
-              <label class="form-label small fw-semibold">{% trans "Departement" %}</label>
+              <label class="form-label small fw-semibold">{% trans "Département" %}</label>
               <select name="department" class="form-select form-select-sm">
                 <option value="">{% trans "Tous" %}</option>
                 <option value="1">DEP01</option>
@@ -54,28 +43,28 @@
       </div>
       <div class="col-lg-8">
         <div class="ireg-card p-4 mb-4">
-          <h5 class="fw-bold mb-3">{% trans "Carte des projets" %}</h5>
-          <div id="projects-map" style="height: 350px; border-radius: 8px;"></div>
+          <h5 class="fw-bold mb-3"><i class="bi bi-map me-2 text-ireg-primary"></i>{% trans "Carte des projets" %}</h5>
+          <div id="projects-map" style="height: 350px; border-radius: 12px;"></div>
         </div>
         <div class="d-flex justify-content-between align-items-center mb-4">
           <h5 class="fw-bold mb-0">{{ projects.count }} {% trans "projet(s)" %}</h5>
         </div>
         <div class="row g-4">
           {% for project in projects %}
-          <div class="col-md-6">
+          <div class="col-md-6" data-reveal>
             <div class="ireg-card h-100 p-4">
               <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ project.get_status_display }}</span>
-              <h5 class="fw-bold mb-2"><a href="{{ project.get_absolute_url }}" class="text-decoration-none text-reset">{{ project.title }}</a></h5>
+              <h5 class="fw-bold mb-2"><a href="{{ project.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ project.title }}</a></h5>
               <p class="text-muted small mb-3">{{ project.description|truncatewords:15 }}</p>
-              <div class="d-flex justify-content-between align-items-center text-muted small">
-                <span><i class="bi bi-building me-1"></i>{{ project.department.code }}</span>
-                <span><i class="bi bi-geo-alt me-1"></i>{{ project.location_description|default:"Guinee" }}</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="ireg-chip"><i class="bi bi-building"></i>{{ project.department.code }}</span>
+                <span class="ireg-meta"><i class="bi bi-geo-alt"></i>{{ project.location_description|default:"Guinée" }}</span>
               </div>
             </div>
           </div>
           {% empty %}
-          <div class="col-12 text-center text-muted py-4">
-            <p>{% trans "Aucun projet enregistre." %}</p>
+          <div class="col-12">
+            <div class="ireg-empty"><i class="bi bi-geo-alt"></i>{% trans "Aucun projet enregistré." %}</div>
           </div>
           {% endfor %}
         </div>

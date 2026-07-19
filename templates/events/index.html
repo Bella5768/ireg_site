@@ -2,39 +2,39 @@
 {% load i18n %}
 {% block title %}{% trans "Agenda" %} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class="ireg-hero-sm position-relative overflow-hidden">
-  <div class="ireg-hero-overlay"></div>
-  <div class="container position-relative py-5 text-white">
-    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-      <i class="bi bi-calendar-event me-1"></i>{% trans "Agenda" %}
-    </span>
-    <h1 class="display-5 fw-bold mb-3">{% trans "Agenda scientifique" %}</h1>
-    <p class="lead opacity-90 mb-0">
-      {% trans "Conferences, colloques, formations et soutenances." %}
-    </p>
-  </div>
-</section>
+{% include "partials/page_header.html" with ph_icon="bi-calendar-event" ph_eyebrow=_("Agenda") ph_title=_("Agenda scientifique") ph_subtitle=_("Conférences, colloques, formations et soutenances de l'IREG.") ph_crumb=_("Agenda") %}
 
-<section class="py-5">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
     <div class="row g-4">
       {% for event in events %}
-      <div class="col-md-6 col-lg-4">
-        <article class="ireg-card h-100 p-4">
-          <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ event.get_event_type_display }}</span>
-          <h5 class="fw-bold mb-2"><a href="{{ event.get_absolute_url }}" class="text-decoration-none text-reset">{{ event.title }}</a></h5>
-          <p class="text-muted small mb-3">{{ event.location|default:"A preciser" }}</p>
-          <div class="d-flex justify-content-between align-items-center text-muted small">
-            <span><i class="bi bi-calendar me-1"></i>{{ event.start_at|date:"d M Y" }}</span>
-            {% if event.is_registration_open %}
-              <span class="badge bg-success-subtle text-success">{% trans "Inscriptions ouvertes" %}</span>
-            {% endif %}
+      <div class="col-md-6 col-lg-4" data-reveal>
+        <article class="ireg-card h-100">
+          <div class="p-4">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="ireg-dept-icon">
+                <div class="text-center lh-1">
+                  <div class="fw-bold" style="font-size:1.1rem;">{{ event.start_at|date:"d" }}</div>
+                  <div class="text-uppercase" style="font-size:.6rem;">{{ event.start_at|date:"M" }}</div>
+                </div>
+              </div>
+              <div>
+                <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-1">{{ event.get_event_type_display }}</span>
+                <h5 class="fw-bold mb-0"><a href="{{ event.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ event.title }}</a></h5>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="ireg-meta"><i class="bi bi-geo-alt"></i>{{ event.location|default:_("À préciser") }}</span>
+              {% if event.is_registration_open %}
+                <span class="badge bg-success-subtle text-success">{% trans "Inscriptions ouvertes" %}</span>
+              {% endif %}
+            </div>
           </div>
         </article>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucun evenement a venir." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-calendar-x"></i>{% trans "Aucun événement à venir." %}</div>
       </div>
       {% endfor %}
     </div>

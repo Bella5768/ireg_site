@@ -2,7 +2,53 @@
 {% load i18n %}
 {% block title %}{{ event.title }} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class='py-5'><div class='container'><h1 class='fw-bold mb-4'>{{ event.title }}</h1>
-<p>{{ event.description }}</p>
-</div></section>
+<section class="ireg-hero-sm ireg-page-header position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <nav class="ireg-breadcrumb" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'events:index' %}">{% trans "Agenda" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ event.title|truncatechars:40 }}</li>
+      </ol>
+    </nav>
+    <div class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.14em; color:#a6e07a;">{{ event.get_event_type_display }}</div>
+    <h1 class="display-6 fw-bold mb-3">{{ event.title }}</h1>
+    <div class="ireg-meta text-white opacity-90"><i class="bi bi-calendar-event"></i>{{ event.start_at|date:"d F Y - H\hi" }}</div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-8">
+        {% if event.image %}
+        <img src="{{ event.image.url }}" alt="{{ event.title }}" class="ireg-feature-media mb-4">
+        {% endif %}
+        <h3 class="fw-bold mb-3">{% trans "Présentation" %}</h3>
+        <div class="ireg-prose">{{ event.description|linebreaks }}</div>
+        <hr class="my-5">
+        <a href="{% url 'events:index' %}" class="btn btn-outline-ireg-primary">
+          <i class="bi bi-arrow-left me-1"></i>{% trans "Retour à l'agenda" %}
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <div class="ireg-info-card">
+          <div class="ireg-info-head"><i class="bi bi-calendar-check me-2"></i>{% trans "Informations" %}</div>
+          <div class="ireg-info-body">
+            <div class="ireg-info-row"><span class="label">{% trans "Type" %}</span><span class="value">{{ event.get_event_type_display }}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Début" %}</span><span class="value">{{ event.start_at|date:"d/m/Y H\hi" }}</span></div>
+            {% if event.end_at %}<div class="ireg-info-row"><span class="label">{% trans "Fin" %}</span><span class="value">{{ event.end_at|date:"d/m/Y H\hi" }}</span></div>{% endif %}
+            <div class="ireg-info-row"><span class="label">{% trans "Lieu" %}</span><span class="value">{{ event.location|default:_("À préciser") }}</span></div>
+          </div>
+        </div>
+        {% if event.is_registration_open %}
+        <div class="alert alert-success mt-3 mb-0 d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill"></i>{% trans "Inscriptions ouvertes" %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

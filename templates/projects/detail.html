@@ -1,8 +1,72 @@
 ﻿{% extends 'base.html' %}
 {% load i18n %}
 {% block title %}{{ project.title }} | {{ SITE.name }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
 {% block content %}
-<section class='py-5'><div class='container'><h1 class='fw-bold mb-4'>{{ project.title }}</h1>
-<p>{{ project.description }}</p>
-</div></section>
+<section class="ireg-hero-sm ireg-page-header position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <nav class="ireg-breadcrumb" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'projects:index' %}">{% trans "Projets" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ project.title|truncatechars:40 }}</li>
+      </ol>
+    </nav>
+    <div class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.14em; color:#a6e07a;">{{ project.get_status_display }}</div>
+    <h1 class="display-6 fw-bold mb-3">{{ project.title }}</h1>
+    <div class="ireg-meta text-white opacity-90"><i class="bi bi-geo-alt"></i>{{ project.location_description|default:_("Guinée") }}</div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-8">
+        <h3 class="fw-bold mb-3">{% trans "Présentation" %}</h3>
+        <div class="ireg-prose">{{ project.description|linebreaks }}</div>
+        <hr class="my-5">
+        <a href="{% url 'projects:index' %}" class="btn btn-outline-ireg-primary">
+          <i class="bi bi-arrow-left me-1"></i>{% trans "Retour aux projets" %}
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <div class="ireg-info-card">
+          <div class="ireg-info-head"><i class="bi bi-info-circle me-2"></i>{% trans "Détails" %}</div>
+          <div class="ireg-info-body">
+            <div class="ireg-info-row"><span class="label">{% trans "Statut" %}</span><span class="value">{{ project.get_status_display }}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Département" %}</span><span class="value">{{ project.department.code }}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Lieu" %}</span><span class="value">{{ project.location_description|default:"-" }}</span></div>
+          </div>
+        </div>
+        {% if project.latitude and project.longitude %}
+        <div class="ireg-card p-3 mt-3">
+          <div id="project-map" style="height: 220px; border-radius: 12px;"></div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+{% if project.latitude and project.longitude %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  const map = L.map('project-map').setView([{{ project.latitude|stringformat:"f" }}, {{ project.longitude|stringformat:"f" }}], 10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+  L.marker([{{ project.latitude|stringformat:"f" }}, {{ project.longitude|stringformat:"f" }}])
+    .bindPopup('{{ project.title|escapejs }}')
+    .addTo(map);
+})();
+</script>
+{% endif %}
 {% endblock %}

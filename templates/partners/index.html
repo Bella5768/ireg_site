@@ -2,45 +2,34 @@
 {% load i18n %}
 {% block title %}{% trans "Partenaires" %} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class="ireg-hero-sm position-relative overflow-hidden">
-  <div class="ireg-hero-overlay"></div>
-  <div class="container position-relative py-5 text-white">
-    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-      <i class="bi bi-people me-1"></i>{% trans "Collaboration" %}
-    </span>
-    <h1 class="display-5 fw-bold mb-3">{% trans "Nos partenaires" %}</h1>
-    <p class="lead opacity-90 mb-0">
-      {% trans "Institutions et organisations qui nous soutiennent." %}
-    </p>
-  </div>
-</section>
+{% include "partials/page_header.html" with ph_icon="bi-people" ph_eyebrow=_("Collaboration") ph_title=_("Nos partenaires") ph_subtitle=_("Institutions et organisations qui soutiennent la recherche de l'IREG.") ph_crumb=_("Partenaires") %}
 
-<section class="py-5">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
     <div class="row g-4">
       {% for partner in partners %}
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6 col-lg-4" data-reveal>
         <div class="ireg-card h-100 p-4 text-center">
-          {% if partner.logo %}
-            <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="img-fluid mb-3" style="max-height: 80px;">
-          {% else %}
-            <div class="ireg-partner-logo mb-3">
+          <div class="ireg-partner-logo mx-auto mb-3" style="max-width: 180px;">
+            {% if partner.logo %}
+              <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="img-fluid" style="max-height: 70px;">
+            {% else %}
               <i class="bi bi-building display-6 text-muted"></i>
-            </div>
-          {% endif %}
+            {% endif %}
+          </div>
           <h5 class="fw-bold mb-2">{{ partner.name }}</h5>
           <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ partner.get_category_display }}</span>
           <p class="text-muted small mb-3">{{ partner.description|truncatewords:15 }}</p>
           {% if partner.website %}
-            <a href="{{ partner.website }}" target="_blank" class="btn btn-sm btn-outline-ireg-primary">
-              {% trans "Visiter le site" %}
+            <a href="{{ partner.website }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-ireg-primary">
+              {% trans "Visiter le site" %} <i class="bi bi-box-arrow-up-right ms-1"></i>
             </a>
           {% endif %}
         </div>
       </div>
       {% empty %}
-      <div class="col-12 text-center text-muted py-4">
-        <p>{% trans "Aucun partenaire enregistre." %}</p>
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-people"></i>{% trans "Aucun partenaire enregistré." %}</div>
       </div>
       {% endfor %}
     </div>

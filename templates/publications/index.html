@@ -2,25 +2,14 @@
 {% load i18n %}
 {% block title %}{% trans "Publications" %} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class="ireg-hero-sm position-relative overflow-hidden">
-  <div class="ireg-hero-overlay"></div>
-  <div class="container position-relative py-5 text-white">
-    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-      <i class="bi bi-book me-1"></i>{% trans "Diffusion" %}
-    </span>
-    <h1 class="display-5 fw-bold mb-3">{% trans "Publications scientifiques" %}</h1>
-    <p class="lead opacity-90 mb-0">
-      {% trans "Articles, rapports, theses et communications de l'IREG." %}
-    </p>
-  </div>
-</section>
+{% include "partials/page_header.html" with ph_icon="bi-journal-text" ph_eyebrow=_("Diffusion scientifique") ph_title=_("Publications scientifiques") ph_subtitle=_("Articles, rapports, thèses et communications de l'IREG.") ph_crumb=_("Publications") %}
 
-<section class="py-5">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-3 mb-4">
-        <div class="ireg-card p-4">
-          <h5 class="fw-bold mb-3">{% trans "Filtrer" %}</h5>
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <div class="ireg-filter-card p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2 text-ireg-primary"></i>{% trans "Filtrer" %}</h5>
           <form method="get">
             <div class="mb-3">
               <label class="form-label small fw-semibold">{% trans "Type" %}</label>
@@ -29,13 +18,13 @@
                 <option value="article">{% trans "Article" %}</option>
                 <option value="rapport">{% trans "Rapport" %}</option>
                 <option value="livre">{% trans "Livre" %}</option>
-                <option value="memoire">{% trans "Memoire" %}</option>
-                <option value="these">{% trans "These" %}</option>
+                <option value="memoire">{% trans "Mémoire" %}</option>
+                <option value="these">{% trans "Thèse" %}</option>
                 <option value="communication">{% trans "Communication" %}</option>
               </select>
             </div>
             <div class="mb-3">
-              <label class="form-label small fw-semibold">{% trans "Annee" %}</label>
+              <label class="form-label small fw-semibold">{% trans "Année" %}</label>
               <select name="year" class="form-select form-select-sm">
                 <option value="">{% trans "Toutes" %}</option>
                 <option value="2025">2025</option>
@@ -56,20 +45,20 @@
         </div>
         <div class="row g-4">
           {% for pub in publications %}
-          <div class="col-md-6">
+          <div class="col-md-6" data-reveal>
             <div class="ireg-card h-100 p-4">
               <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ pub.get_pub_type_display }}</span>
-              <h5 class="fw-bold mb-2"><a href="{{ pub.get_absolute_url }}" class="text-decoration-none text-reset">{{ pub.title }}</a></h5>
-              <p class="text-muted small mb-3">{{ pub.authors|truncatewords:10 }}</p>
-              <div class="d-flex justify-content-between align-items-center text-muted small">
-                <span><i class="bi bi-calendar me-1"></i>{{ pub.year }}</span>
-                <span>{{ pub.department.code }}</span>
+              <h5 class="fw-bold mb-2"><a href="{{ pub.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ pub.title }}</a></h5>
+              <p class="text-muted small mb-3"><i class="bi bi-people me-1"></i>{{ pub.authors|truncatewords:10 }}</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="ireg-meta"><i class="bi bi-calendar"></i>{{ pub.year }}</span>
+                <span class="ireg-chip">{{ pub.department.code }}</span>
               </div>
             </div>
           </div>
           {% empty %}
-          <div class="col-12 text-center text-muted py-4">
-            <p>{% trans "Aucune publication indexee." %}</p>
+          <div class="col-12">
+            <div class="ireg-empty"><i class="bi bi-journal-x"></i>{% trans "Aucune publication indexée." %}</div>
           </div>
           {% endfor %}
         </div>

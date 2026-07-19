@@ -1,26 +1,15 @@
 ﻿{% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% trans "Bibliotheque" %} | {{ SITE.name }}{% endblock %}
+{% block title %}{% trans "Bibliothèque" %} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class="ireg-hero-sm position-relative overflow-hidden">
-  <div class="ireg-hero-overlay"></div>
-  <div class="container position-relative py-5 text-white">
-    <span class="badge bg-white text-ireg-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-      <i class="bi bi-folder me-1"></i>{% trans "Ressources" %}
-    </span>
-    <h1 class="display-5 fw-bold mb-3">{% trans "Bibliotheque numerique" %}</h1>
-    <p class="lead opacity-90 mb-0">
-      {% trans "Rapports, publications et documents institutionnels." %}
-    </p>
-  </div>
-</section>
+{% include "partials/page_header.html" with ph_icon="bi-collection" ph_eyebrow=_("Ressources") ph_title=_("Bibliothèque numérique") ph_subtitle=_("Rapports, publications et documents institutionnels en libre accès.") ph_crumb=_("Bibliothèque") %}
 
-<section class="py-5">
+<section class="py-5 ireg-bg-soft">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-3 mb-4">
-        <div class="ireg-card p-4">
-          <h5 class="fw-bold mb-3">{% trans "Filtrer" %}</h5>
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <div class="ireg-filter-card p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2 text-ireg-primary"></i>{% trans "Filtrer" %}</h5>
           <form method="get">
             <div class="mb-3">
               <label class="form-label small fw-semibold">{% trans "Type" %}</label>
@@ -35,14 +24,14 @@
               </select>
             </div>
             <div class="mb-3">
-              <label class="form-label small fw-semibold">{% trans "Categorie" %}</label>
+              <label class="form-label small fw-semibold">{% trans "Catégorie" %}</label>
               <select name="category" class="form-select form-select-sm">
                 <option value="">{% trans "Toutes" %}</option>
                 <option value="rapport">{% trans "Rapport" %}</option>
                 <option value="publication">{% trans "Publication" %}</option>
-                <option value="decret">{% trans "Decret" %}</option>
-                <option value="donnees">{% trans "Donnees" %}</option>
-                <option value="presentation">{% trans "Presentation" %}</option>
+                <option value="decret">{% trans "Décret" %}</option>
+                <option value="donnees">{% trans "Données" %}</option>
+                <option value="presentation">{% trans "Présentation" %}</option>
               </select>
             </div>
             <button type="submit" class="btn btn-ireg-primary btn-sm w-100">
@@ -57,20 +46,25 @@
         </div>
         <div class="row g-4">
           {% for doc in documents %}
-          <div class="col-md-6">
+          <div class="col-md-6" data-reveal>
             <div class="ireg-card h-100 p-4">
-              <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ doc.get_doc_type_display }}</span>
-              <h5 class="fw-bold mb-2"><a href="{{ doc.get_absolute_url }}" class="text-decoration-none text-reset">{{ doc.title }}</a></h5>
-              <p class="text-muted small mb-3">{{ doc.description|truncatewords:10 }}</p>
-              <div class="d-flex justify-content-between align-items-center text-muted small">
-                <span><i class="bi bi-person me-1"></i>{{ doc.author|default:"-" }}</span>
-                <span><i class="bi bi-download me-1"></i>{{ doc.download_count }}</span>
+              <div class="d-flex align-items-start gap-3">
+                <div class="ireg-dept-icon"><i class="bi bi-file-earmark-text"></i></div>
+                <div class="flex-grow-1">
+                  <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ doc.get_doc_type_display }}</span>
+                  <h5 class="fw-bold mb-2"><a href="{{ doc.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ doc.title }}</a></h5>
+                  <p class="text-muted small mb-3">{{ doc.description|truncatewords:10 }}</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="ireg-meta"><i class="bi bi-person"></i>{{ doc.author|default:"-" }}</span>
+                    <span class="ireg-meta"><i class="bi bi-download"></i>{{ doc.download_count }}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
           {% empty %}
-          <div class="col-12 text-center text-muted py-4">
-            <p>{% trans "Aucun document disponible." %}</p>
+          <div class="col-12">
+            <div class="ireg-empty"><i class="bi bi-folder-x"></i>{% trans "Aucun document disponible." %}</div>
           </div>
           {% endfor %}
         </div>

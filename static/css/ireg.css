@@ -10,16 +10,32 @@
 :root {
   --ireg-primary:        #0E7F3F;
   --ireg-primary-dark:   #0a5f2f;
+  --ireg-primary-darker: #073d1f;
   --ireg-primary-rgb:    14, 127, 63;
   --ireg-secondary:      #7EBE44;
   --ireg-secondary-dark: #64a233;
   --ireg-secondary-rgb:  126, 190, 68;
+  --ireg-gold:           #d4a537;
+  --ireg-gold-rgb:       212, 165, 55;
   --ireg-dark:           #231F20;
   --ireg-light:          #ffffff;
-  --ireg-gray-50:        #f7faf7;
+  --ireg-gray-50:        #f6faf7;
   --ireg-gray-100:       #eef4ef;
-  --ireg-ink:            #1a2b22;
+  --ireg-ink:            #14261c;
   --ireg-muted:          #5c6b63;
+
+  /* Design tokens */
+  --ireg-radius-sm: 10px;
+  --ireg-radius:    16px;
+  --ireg-radius-lg: 22px;
+  --ireg-radius-xl: 28px;
+  --ireg-shadow-xs: 0 1px 2px rgba(16,40,28,.05);
+  --ireg-shadow-sm: 0 2px 10px rgba(16,40,28,.05), 0 1px 2px rgba(16,40,28,.04);
+  --ireg-shadow:    0 10px 30px rgba(16,40,28,.08), 0 2px 6px rgba(16,40,28,.04);
+  --ireg-shadow-lg: 0 22px 55px rgba(16,40,28,.14), 0 6px 16px rgba(16,40,28,.06);
+  --ireg-shadow-primary: 0 12px 30px rgba(var(--ireg-primary-rgb), .28);
+  --ireg-ring: 0 0 0 .25rem rgba(var(--ireg-secondary-rgb), .28);
+  --ireg-transition: .25s cubic-bezier(.4,0,.2,1);
 
   /* Overrides Bootstrap */
   --bs-primary:      var(--ireg-primary);
@@ -31,6 +47,13 @@
   --bs-body-color:   #333d38;
   --bs-heading-color: var(--ireg-ink);
   --bs-border-color-translucent: rgba(0,0,0,.07);
+  --bs-border-radius: var(--ireg-radius-sm);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 
 body {
@@ -41,6 +64,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: -0.01em;
 }
+
+/* Selection */
+::selection { background: rgba(var(--ireg-secondary-rgb), .35); color: var(--ireg-primary-darker); }
+
+/* Scrollbar (webkit) */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-thumb { background: rgba(var(--ireg-primary-rgb), .35); border-radius: 10px; border: 3px solid #fff; }
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--ireg-primary-rgb), .55); }
 
 /* --- Typographie institutionnelle --- */
 h1, h2, h3, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
@@ -59,8 +90,29 @@ h4, h5, h6 {
 /* Libelle de section (eyebrow) */
 .section-eyebrow,
 .text-ireg-primary.fw-semibold.text-uppercase.small {
-  letter-spacing: .12em;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  letter-spacing: .14em;
   font-size: .78rem;
+}
+.section-eyebrow::before,
+.text-ireg-primary.fw-semibold.text-uppercase.small::before {
+  content: "";
+  width: 26px; height: 2px;
+  background: linear-gradient(90deg, var(--ireg-secondary), var(--ireg-primary));
+  border-radius: 2px;
+}
+/* Titres de section centres : trait decoratif dessous */
+.text-center > .text-ireg-primary.fw-semibold.text-uppercase.small { justify-content: center; }
+.text-center > .text-ireg-primary.fw-semibold.text-uppercase.small::before { display: none; }
+
+/* Filet decoratif sous les H2 centres */
+.ireg-section-title { position: relative; display: inline-block; }
+.ireg-section-title::after {
+  content: ""; display: block; width: 64px; height: 4px; margin: .8rem auto 0;
+  background: linear-gradient(90deg, var(--ireg-secondary), var(--ireg-primary));
+  border-radius: 4px;
 }
 
 /* --- Accessibilite : focus visible clavier --- */
@@ -72,11 +124,18 @@ h4, h5, h6 {
 
 /* --- Fonds de section alternes --- */
 .bg-light { background-color: var(--ireg-gray-50) !important; }
+.ireg-bg-soft {
+  background:
+    radial-gradient(circle at 12% 15%, rgba(var(--ireg-secondary-rgb), .08), transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(var(--ireg-primary-rgb), .06), transparent 40%),
+    var(--ireg-gray-50);
+}
 
-/* --- Liens de section (voir tout) --- */
-.btn { border-radius: 9px; font-weight: 500; }
-.btn-lg { border-radius: 11px; }
-.badge { font-weight: 600; letter-spacing: .01em; }
+/* --- Boutons & badges --- */
+.btn { border-radius: 10px; font-weight: 600; letter-spacing: .005em; }
+.btn-lg { border-radius: 12px; padding: .75rem 1.6rem; }
+.badge { font-weight: 600; letter-spacing: .02em; padding: .45em .75em; }
+.badge.rounded-pill { padding: .5em 1em; }
 
 /* Utilitaires couleur */
 .text-ireg-primary   { color: var(--ireg-primary) !important; }
@@ -91,23 +150,44 @@ h4, h5, h6 {
    Bandeau republicain
    ============================================================ */
 .topbar-republic {
-  background: linear-gradient(90deg, var(--ireg-primary-dark) 0%, var(--ireg-primary) 100%);
+  background: linear-gradient(90deg, var(--ireg-primary-darker) 0%, var(--ireg-primary-dark) 50%, var(--ireg-primary) 100%);
   color: #eafaf0;
   font-size: .82rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
 .topbar-republic strong { letter-spacing: .6px; color: #fff; }
+.topbar-republic a { color: #eafaf0; text-decoration: none; transition: color var(--ireg-transition); }
+.topbar-republic a:hover { color: #fff; }
+.topbar-republic .topbar-flag {
+  display: inline-block; width: 30px; height: 12px; border-radius: 2px; vertical-align: middle;
+  background: linear-gradient(90deg, #ce1126 0 33.33%, #fcd116 33.33% 66.66%, #009460 66.66% 100%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.25);
+}
 
 /* ============================================================
    Navbar
    ============================================================ */
 .ireg-navbar {
-  background: rgba(255,255,255,.92);
-  backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid rgba(0,0,0,.07);
-  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 4px 20px rgba(0,0,0,.03);
-  padding-top: .6rem;
-  padding-bottom: .6rem;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 6px 24px rgba(16,40,28,.04);
+  padding-top: .55rem;
+  padding-bottom: .55rem;
+  transition: box-shadow var(--ireg-transition), padding var(--ireg-transition), background var(--ireg-transition);
 }
+.ireg-navbar.is-scrolled {
+  padding-top: .35rem; padding-bottom: .35rem;
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 6px 30px rgba(16,40,28,.10);
+}
+.ireg-navbar .navbar-brand img {
+  border-radius: 9px;
+  box-shadow: 0 3px 10px rgba(16,40,28,.12);
+  transition: transform var(--ireg-transition);
+}
+.ireg-navbar .navbar-brand:hover img { transform: rotate(-4deg) scale(1.05); }
 .ireg-navbar .navbar-brand .fw-bold { font-size: 1.15rem; letter-spacing: -.01em; }
 .ireg-navbar .nav-link {
   color: #2b3a32;
@@ -175,14 +255,15 @@ h4, h5, h6 {
 
 .btn-outline-ireg-primary {
   background: transparent;
-  border: 1px solid rgba(var(--ireg-primary-rgb), .4);
+  border: 1.5px solid rgba(var(--ireg-primary-rgb), .35);
   color: var(--ireg-primary);
-  transition: background .15s, border-color .15s;
+  transition: background var(--ireg-transition), border-color var(--ireg-transition), color var(--ireg-transition), transform .12s;
 }
 .btn-outline-ireg-primary:hover {
   background: var(--ireg-primary);
   border-color: var(--ireg-primary);
   color: #fff;
+  transform: translateY(-1px);
 }
 .btn-light {
   background: #fff;
@@ -198,13 +279,15 @@ h4, h5, h6 {
    ============================================================ */
 .ireg-hero {
   background:
-    linear-gradient(100deg, rgba(9,52,32,.92) 0%, rgba(13,74,45,.72) 55%, rgba(6,56,32,.55) 100%),
+    linear-gradient(105deg, rgba(4,32,19,.95) 0%, rgba(9,60,36,.82) 48%, rgba(6,56,32,.55) 100%),
     url("https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1800&q=70") center/cover no-repeat;
   color: #fff;
-  min-height: 520px;
+  min-height: 560px;
   display: flex;
   align-items: center;
+  position: relative;
 }
+.ireg-hero .container { z-index: 2; }
 .ireg-hero-overlay {
   position: absolute; inset: 0;
   background:
@@ -223,20 +306,32 @@ h4, h5, h6 {
 .ireg-hero .badge { backdrop-filter: blur(4px); box-shadow: 0 2px 8px rgba(0,0,0,.1); }
 
 .ireg-hero-medallion {
-  width: 320px; height: 320px;
+  width: 340px; height: 340px;
   margin: 0 auto;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.16), rgba(255,255,255,.05));
-  border: 1px solid rgba(255,255,255,.25);
-  box-shadow: 0 20px 60px rgba(0,0,0,.25), inset 0 0 40px rgba(255,255,255,.05);
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.18), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: 0 20px 60px rgba(0,0,0,.28), inset 0 0 40px rgba(255,255,255,.06);
   display: flex; align-items: center; justify-content: center;
-  padding: 48px;
+  padding: 50px;
   backdrop-filter: blur(8px);
+  position: relative;
+  animation: ireg-float 6s ease-in-out infinite;
+}
+.ireg-hero-medallion::before {
+  content: ""; position: absolute; inset: -14px; border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,.22);
+  animation: ireg-spin 40s linear infinite;
 }
 .ireg-hero-medallion img {
-  max-width: 100%; height: auto;
+  max-width: 100%; height: auto; border-radius: 50%;
   filter: drop-shadow(0 8px 20px rgba(0,0,0,.2));
 }
+@keyframes ireg-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes ireg-spin { to { transform: rotate(360deg); } }
 
 .py-6 { padding-top: 5rem; padding-bottom: 5rem; }
 @media (min-width: 992px) {
@@ -246,30 +341,68 @@ h4, h5, h6 {
 /* ============================================================
    Statistiques (chiffres cles)
    ============================================================ */
+.ireg-stats-band {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(var(--ireg-secondary-rgb), .18) 0, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255,255,255,.06) 0, transparent 45%),
+    linear-gradient(120deg, var(--ireg-primary-darker) 0%, var(--ireg-primary-dark) 55%, var(--ireg-primary) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.ireg-stats-band::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
 .ireg-stat {
-  background: #fff;
-  padding: 1.75rem 1rem;
-  border-radius: 16px;
-  border: 1px solid rgba(0,0,0,.05);
-  box-shadow: 0 3px 10px rgba(0,0,0,.03);
-  transition: transform .15s, box-shadow .15s;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 2.1rem 1rem 1.9rem;
+  border-radius: var(--ireg-radius-lg);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 10px 30px rgba(0,0,0,.14);
+  transition: transform var(--ireg-transition), box-shadow var(--ireg-transition), background var(--ireg-transition), border-color var(--ireg-transition);
+  position: relative;
+  overflow: hidden;
+}
+.ireg-stat::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--ireg-secondary), #a6e07a);
+  transform: scaleX(0); transform-origin: left; transition: transform var(--ireg-transition);
 }
 .ireg-stat:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(var(--ireg-primary-rgb), .12);
+  transform: translateY(-6px);
+  background: rgba(255,255,255,.14);
+  border-color: rgba(var(--ireg-secondary-rgb), .55);
+  box-shadow: 0 18px 44px rgba(0,0,0,.22);
 }
+.ireg-stat:hover::before { transform: scaleX(1); }
+.ireg-stat-icon-badge {
+  width: 58px; height: 58px;
+  margin: 0 auto 1rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .9), rgba(var(--ireg-secondary-rgb), .55));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.55rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform var(--ireg-transition);
+}
+.ireg-stat:hover .ireg-stat-icon-badge { transform: scale(1.1) rotate(-5deg); }
 .ireg-stat-value {
-  font-size: 2.8rem;
+  font-family: "Lora", Georgia, serif;
+  font-size: 3rem;
   line-height: 1;
   font-weight: 700;
-  color: var(--ireg-primary);
-  margin-bottom: .35rem;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,.18);
+  margin-bottom: .4rem;
 }
 .ireg-stat-label {
-  font-size: .85rem;
-  color: var(--ireg-muted);
+  font-size: .82rem;
+  color: rgba(255,255,255,.82);
   text-transform: uppercase;
-  letter-spacing: .5px;
+  letter-spacing: .8px;
   font-weight: 600;
 }
 
@@ -290,28 +423,36 @@ h4, h5, h6 {
   box-shadow: 0 8px 22px rgba(0,0,0,.06);
 }
 .ireg-value-icon {
-  width: 52px; height: 52px;
-  border-radius: 14px;
-  background: rgba(var(--ireg-secondary-rgb), .15);
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .22), rgba(var(--ireg-primary-rgb), .12));
   color: var(--ireg-primary);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   margin-bottom: 1rem;
+  transition: transform var(--ireg-transition);
 }
+.ireg-value-card:hover .ireg-value-icon { transform: scale(1.08) rotate(-4deg); }
 
 /* ============================================================
    Cartes actualites / publications
    ============================================================ */
 .ireg-card {
   background: #fff;
-  border-radius: 16px;
+  border-radius: var(--ireg-radius);
   overflow: hidden;
   border: 1px solid rgba(0,0,0,.06);
-  transition: transform .18s, box-shadow .18s;
+  box-shadow: var(--ireg-shadow-xs);
+  transition: transform var(--ireg-transition), box-shadow var(--ireg-transition), border-color var(--ireg-transition);
 }
 .ireg-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(0,0,0,.08);
+  transform: translateY(-6px);
+  box-shadow: var(--ireg-shadow-lg);
+  border-color: rgba(var(--ireg-secondary-rgb), .4);
+}
+/* Badge sur carte */
+.ireg-card .badge.bg-ireg-secondary-subtle {
+  border: 1px solid rgba(var(--ireg-secondary-rgb), .25);
 }
 .ireg-card-image {
   aspect-ratio: 16 / 9;
@@ -347,39 +488,156 @@ h4, h5, h6 {
 .ireg-card a.text-decoration-none { text-decoration: none; }
 
 /* ============================================================
+   Cartes Departements
+   ============================================================ */
+.ireg-dept-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.05);
+}
+.ireg-dept-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(var(--ireg-primary-rgb), .13); }
+.ireg-dept-banner {
+  height: 130px;
+  background: linear-gradient(135deg, var(--ireg-primary-dark) 0%, var(--ireg-primary) 50%, var(--ireg-secondary) 100%);
+  position: relative;
+}
+.ireg-dept-banner-img {
+  position: absolute; inset: 0;
+  object-fit: cover;
+  transition: transform var(--ireg-transition-slow);
+}
+.ireg-dept-card:hover .ireg-dept-banner-img { transform: scale(1.05); }
+.ireg-dept-banner-shade {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 120%, rgba(255,255,255,.22) 0, transparent 50%),
+    radial-gradient(circle at 90% -10%, rgba(var(--ireg-secondary-rgb), .55) 0, transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.ireg-dept-banner-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 2.4rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.35);
+  z-index: 1;
+  transition: transform var(--ireg-transition);
+}
+.ireg-dept-card:hover .ireg-dept-banner-icon { transform: scale(1.12) rotate(5deg); }
+.ireg-dept-code-badge {
+  width: 48px; height: 48px;
+  border-radius: var(--ireg-radius-sm);
+  background: linear-gradient(135deg, var(--ireg-secondary), var(--ireg-primary));
+  color: #fff;
+  font-weight: 800;
+  font-size: .75rem;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(var(--ireg-primary-rgb), .25);
+}
+
+/* ============================================================
    Partenaires (frise)
    ============================================================ */
 .ireg-partner-logo {
-  height: 100px;
+  height: 110px;
   display: flex; align-items: center; justify-content: center;
-  padding: 1rem;
+  padding: 1.1rem;
   background: #fff;
   border: 1px solid rgba(0,0,0,.06);
-  border-radius: 14px;
+  border-radius: var(--ireg-radius);
   filter: grayscale(1);
-  opacity: .75;
-  transition: filter .2s, opacity .2s, box-shadow .2s, transform .15s;
+  opacity: .7;
+  transition: filter var(--ireg-transition), opacity var(--ireg-transition), box-shadow var(--ireg-transition), transform var(--ireg-transition), border-color var(--ireg-transition);
 }
-.ireg-partner-logo:hover { filter: none; opacity: 1; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+.ireg-partner-logo:hover { filter: none; opacity: 1; transform: translateY(-4px); box-shadow: var(--ireg-shadow); border-color: rgba(var(--ireg-secondary-rgb), .35); }
 
 /* ============================================================
    Hero A propos (MF02)
    ============================================================ */
 .ireg-hero-sm {
   background:
-    linear-gradient(100deg, rgba(9,52,32,.92) 0%, rgba(13,74,45,.62) 100%),
+    linear-gradient(105deg, rgba(4,32,19,.94) 0%, rgba(9,60,36,.72) 100%),
     url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=70") center/cover no-repeat;
   color: #fff;
-  min-height: 280px;
+  min-height: 320px;
   display: flex; align-items: center;
+  position: relative;
 }
 .ireg-hero-sm .ireg-hero-overlay {
   position: absolute; inset: 0;
-  background: radial-gradient(circle at 85% 20%, rgba(var(--ireg-secondary-rgb), .3) 0, transparent 45%);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(var(--ireg-secondary-rgb), .32) 0, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   pointer-events: none;
 }
-.ireg-hero-sm h1 { color: #fff; font-size: 2.5rem; }
+.ireg-hero-sm .container { position: relative; z-index: 2; }
+.ireg-hero-sm h1 { color: #fff; font-size: clamp(1.9rem, 3.5vw, 2.7rem); text-shadow: 0 2px 12px rgba(0,0,0,.2); }
+
+/* Fil d'ariane dans le hero */
+.ireg-breadcrumb { --bs-breadcrumb-divider-color: rgba(255,255,255,.5); margin-bottom: 1rem; }
+.ireg-breadcrumb .breadcrumb { margin-bottom: 0; }
+.ireg-breadcrumb .breadcrumb-item, .ireg-breadcrumb .breadcrumb-item a { color: rgba(255,255,255,.85); text-decoration: none; font-size: .85rem; }
+.ireg-breadcrumb .breadcrumb-item a:hover { color: #fff; }
+.ireg-breadcrumb .breadcrumb-item.active { color: #a6e07a; }
+.ireg-breadcrumb .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,.4); }
 .ireg-hero-sm .badge { background: rgba(255,255,255,.9) !important; color: var(--ireg-primary) !important; }
+
+/* ============================================================
+   Directeur General (a propos)
+   ============================================================ */
+.ireg-director-photo {
+  position: relative;
+  border-radius: 24px;
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 25px 60px rgba(var(--ireg-primary-rgb), .18);
+  display: inline-block;
+}
+.ireg-director-photo::before {
+  content: ""; position: absolute; inset: -6px; z-index: -1;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--ireg-secondary), var(--ireg-primary));
+  opacity: .35;
+  filter: blur(8px);
+}
+.ireg-director-photo img {
+  border-radius: 18px;
+  border: 4px solid #fff;
+  max-width: 100%;
+  display: block;
+}
+.ireg-director-badge {
+  position: absolute; bottom: -14px; right: -14px;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ireg-secondary), var(--ireg-primary));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: 0 10px 24px rgba(var(--ireg-primary-rgb), .35);
+  border: 4px solid #fff;
+}
+.ireg-director-section blockquote p {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ireg-text);
+  line-height: 1.7;
+  border-left: 4px solid var(--ireg-secondary);
+  padding-left: 1.25rem;
+}
+.ireg-card .ireg-director-photo {
+  box-shadow: none;
+  padding: 6px;
+  max-width: 100%;
+}
+.ireg-card .ireg-director-photo::before { display: none; }
+.ireg-card .ireg-director-photo img { border: 3px solid #fff; border-radius: 14px; }
 
 /* ============================================================
    Frise historique
@@ -424,13 +682,16 @@ h4, h5, h6 {
    Departements (icones)
    ============================================================ */
 .ireg-dept-icon {
-  width: 52px; height: 52px;
-  border-radius: 14px;
-  background: rgba(var(--ireg-secondary-rgb), .15);
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .22), rgba(var(--ireg-primary-rgb), .12));
   color: var(--ireg-primary);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  transition: transform var(--ireg-transition);
 }
+.ireg-card:hover .ireg-dept-icon { transform: scale(1.08) rotate(-4deg); }
 
 /* ============================================================
    Gouvernance (cartes)
@@ -487,9 +748,24 @@ h4, h5, h6 {
    Footer
    ============================================================ */
 .ireg-footer {
-  background: #08170f;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(var(--ireg-primary-rgb), .25), transparent 45%),
+    #08170f;
   color: #c9d6ce;
-  border-top: 5px solid var(--ireg-primary);
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--ireg-secondary), var(--ireg-primary)) 1;
+}
+.ireg-footer .social-btn {
+  width: 38px; height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.18);
+  color: #c9d6ce;
+  transition: all var(--ireg-transition);
+}
+.ireg-footer .social-btn:hover {
+  background: var(--ireg-secondary); border-color: var(--ireg-secondary);
+  color: #08170f; transform: translateY(-3px);
 }
 .ireg-footer h6 {
   color: var(--ireg-secondary);
@@ -521,10 +797,11 @@ h4, h5, h6 {
    Responsive tweaks
    ============================================================ */
 @media (max-width: 767.98px) {
-  .ireg-hero { min-height: 380px; }
+  .ireg-hero { min-height: 420px; }
   .ireg-hero h1 { font-size: 2.1rem; }
-  .ireg-stat-value { font-size: 2rem; }
+  .ireg-stat-value { font-size: 2.2rem; }
   .ireg-hero-medallion { width: 240px; height: 240px; padding: 32px; }
+  .ireg-hero-sm { min-height: 240px; }
 }
 
 /* ============================================================
@@ -554,5 +831,117 @@ h4, h5, h6 {
 .list-group-item-action:hover {
   background: rgba(var(--ireg-primary-rgb), .04);
 }
-.page-link { color: var(--ireg-primary); }
-.page-link:hover { color: var(--ireg-primary-dark); }
+.page-link { color: var(--ireg-primary); border-radius: 8px !important; margin: 0 2px; border-color: rgba(0,0,0,.08); }
+.page-link:hover { color: var(--ireg-primary-dark); background: rgba(var(--ireg-primary-rgb), .06); }
+.page-item.active .page-link { background: var(--ireg-primary); border-color: var(--ireg-primary); }
+
+/* ============================================================
+   En-tete de page (partial reutilisable)
+   ============================================================ */
+.ireg-page-header { position: relative; }
+.ireg-page-header .ireg-page-icon {
+  width: 60px; height: 60px; border-radius: 18px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.28);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.7rem; color: #fff; margin-bottom: 1rem;
+  backdrop-filter: blur(6px);
+}
+
+/* ============================================================
+   Barre de filtres laterale
+   ============================================================ */
+.ireg-filter-card {
+  position: sticky; top: 90px;
+  background: #fff;
+  border-radius: var(--ireg-radius);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: var(--ireg-shadow-sm);
+}
+
+/* ============================================================
+   Meta / puces d'information
+   ============================================================ */
+.ireg-meta {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .82rem; color: var(--ireg-muted);
+}
+.ireg-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .35rem .75rem; border-radius: 999px;
+  background: rgba(var(--ireg-primary-rgb), .07);
+  color: var(--ireg-primary); font-size: .8rem; font-weight: 600;
+}
+
+/* ============================================================
+   Etat vide (empty state)
+   ============================================================ */
+.ireg-empty {
+  text-align: center; padding: 3.5rem 1rem; color: var(--ireg-muted);
+}
+.ireg-empty i { font-size: 3rem; color: rgba(var(--ireg-primary-rgb), .25); display: block; margin-bottom: 1rem; }
+
+/* ============================================================
+   Article / contenu editorial (detail pages)
+   ============================================================ */
+.ireg-prose { font-size: 1.06rem; line-height: 1.85; color: #3a463f; }
+.ireg-prose p { margin-bottom: 1.3rem; }
+.ireg-prose h2, .ireg-prose h3 { margin-top: 2rem; margin-bottom: .9rem; }
+.ireg-prose img { border-radius: var(--ireg-radius); margin: 1.5rem 0; max-width: 100%; }
+.ireg-prose blockquote {
+  border-left: 4px solid var(--ireg-secondary);
+  padding: .6rem 1.2rem; margin: 1.5rem 0;
+  background: var(--ireg-gray-50); border-radius: 0 12px 12px 0;
+  font-style: italic; color: var(--ireg-ink);
+}
+.ireg-feature-media {
+  width: 100%; max-height: 440px; object-fit: cover;
+  border-radius: var(--ireg-radius-lg); box-shadow: var(--ireg-shadow);
+}
+
+/* ============================================================
+   Sidebar detail (carte info)
+   ============================================================ */
+.ireg-info-card {
+  background: #fff; border-radius: var(--ireg-radius);
+  border: 1px solid rgba(0,0,0,.06); box-shadow: var(--ireg-shadow-sm);
+  overflow: hidden;
+}
+.ireg-info-card .ireg-info-head {
+  background: linear-gradient(135deg, var(--ireg-primary), var(--ireg-primary-dark));
+  color: #fff; padding: 1rem 1.25rem; font-weight: 600;
+}
+.ireg-info-card .ireg-info-body { padding: 1.25rem; }
+.ireg-info-row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: .6rem 0; border-bottom: 1px solid rgba(0,0,0,.05);
+}
+.ireg-info-row:last-child { border-bottom: none; }
+.ireg-info-row .label { color: var(--ireg-muted); font-size: .85rem; }
+.ireg-info-row .value { font-weight: 600; color: var(--ireg-ink); text-align: right; }
+
+/* ============================================================
+   Animations reveal au scroll
+   ============================================================ */
+[data-reveal] {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s cubic-bezier(.4,0,.2,1), transform .6s cubic-bezier(.4,0,.2,1);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ============================================================
+   Bouton retour en haut
+   ============================================================ */
+.ireg-to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1030;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: none; color: #fff;
+  background: var(--ireg-primary);
+  box-shadow: var(--ireg-shadow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: all var(--ireg-transition);
+}
+.ireg-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.ireg-to-top:hover { background: var(--ireg-primary-dark); transform: translateY(-3px); }

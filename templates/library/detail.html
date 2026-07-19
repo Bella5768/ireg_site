@@ -2,7 +2,51 @@
 {% load i18n %}
 {% block title %}{{ document.title }} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class='py-5'><div class='container'><h1 class='fw-bold mb-4'>{{ document.title }}</h1>
-<p>{{ document.description }}</p>
-</div></section>
+<section class="ireg-hero-sm ireg-page-header position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <nav class="ireg-breadcrumb" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'library:index' %}">{% trans "Bibliothèque" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ document.title|truncatechars:40 }}</li>
+      </ol>
+    </nav>
+    <div class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.14em; color:#a6e07a;">{{ document.get_doc_type_display }}</div>
+    <h1 class="display-6 fw-bold mb-3">{{ document.title }}</h1>
+    <div class="ireg-meta text-white opacity-90"><i class="bi bi-person"></i>{{ document.author|default:_("Auteur inconnu") }}</div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-8">
+        <h3 class="fw-bold mb-3">{% trans "Description" %}</h3>
+        <div class="ireg-prose">{{ document.description|default:_("Aucune description.")|linebreaks }}</div>
+        <hr class="my-5">
+        <a href="{% url 'library:index' %}" class="btn btn-outline-ireg-primary">
+          <i class="bi bi-arrow-left me-1"></i>{% trans "Retour à la bibliothèque" %}
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <div class="ireg-info-card">
+          <div class="ireg-info-head"><i class="bi bi-info-circle me-2"></i>{% trans "Métadonnées" %}</div>
+          <div class="ireg-info-body">
+            <div class="ireg-info-row"><span class="label">{% trans "Type" %}</span><span class="value">{{ document.get_doc_type_display }}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Catégorie" %}</span><span class="value">{{ document.get_category_display }}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Année" %}</span><span class="value">{{ document.year }}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Auteur" %}</span><span class="value">{{ document.author|default:"-" }}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Téléchargements" %}</span><span class="value">{{ document.download_count }}</span></div>
+          </div>
+        </div>
+        {% if document.pdf %}
+        <a href="{{ document.pdf.url }}" class="btn btn-ireg-primary w-100 mt-3">
+          <i class="bi bi-download me-1"></i>{% trans "Télécharger" %}
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

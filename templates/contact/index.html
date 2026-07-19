@@ -2,21 +2,17 @@
 {% load i18n %}
 {% block title %}{% trans "Contact" %} | {{ SITE.name }}{% endblock %}
 {% block content %}
-<section class="py-5">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="text-center mb-5">
-          <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Contactez-nous" %}</span>
-          <h1 class="fw-bold mt-1">{% trans "Formulaire de contact" %}</h1>
-          <p class="text-muted">{% trans "Une question ? Un partenariat ? Remplissez le formulaire ci-dessous." %}</p>
-        </div>
+{% include "partials/page_header.html" with ph_icon="bi-envelope" ph_eyebrow=_("Contact") ph_title=_("Contactez l'IREG") ph_subtitle=_("Une question, un partenariat ou un projet ? Remplissez le formulaire ci-dessous.") ph_crumb=_("Contact") %}
 
+<section class="py-5 ireg-bg-soft">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-7">
         {% if error %}
         <div class="alert alert-danger" role="alert">{{ error }}</div>
         {% endif %}
-
-        <div class="ireg-card p-4">
+        <div class="ireg-card p-4 p-md-5">
+          <h4 class="fw-bold mb-4">{% trans "Envoyez-nous un message" %}</h4>
           <form method="post">
             {% csrf_token %}
             <div class="row g-3">
@@ -38,7 +34,7 @@
                   <option value="information">{% trans "Information" %}</option>
                   <option value="partenariat">{% trans "Partenariat" %}</option>
                   <option value="stage">{% trans "Stage" %}</option>
-                  <option value="media">{% trans "Presse / Media" %}</option>
+                  <option value="media">{% trans "Presse / Média" %}</option>
                 </select>
               </div>
               <div class="col-12">
@@ -57,6 +53,21 @@
               </div>
             </div>
           </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="ireg-info-card mb-4">
+          <div class="ireg-info-head"><i class="bi bi-geo-alt me-2"></i>{% trans "Coordonnées" %}</div>
+          <div class="ireg-info-body">
+            <div class="ireg-info-row"><span class="label">{% trans "Adresse" %}</span><span class="value">Conakry, {% trans "République de Guinée" %}</span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Email" %}</span><span class="value"><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></span></div>
+            <div class="ireg-info-row"><span class="label">{% trans "Horaires" %}</span><span class="value">{% trans "Lun - Ven : 08h - 16h" %}</span></div>
+          </div>
+        </div>
+        <div class="ireg-card p-4 text-center">
+          <i class="bi bi-envelope-open text-ireg-primary" style="font-size:2.5rem;"></i>
+          <h5 class="fw-bold mt-3 mb-1">{% trans "Réponse rapide" %}</h5>
+          <p class="text-muted small mb-0">{% trans "Nous vous répondrons dans les plus brefs délais." %}</p>
         </div>
       </div>
     </div>

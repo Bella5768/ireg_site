@@ -665,9 +665,9 @@ h4, h5, h6 {
    Partenaires (frise)
    ============================================================ */
 .ireg-partner-logo {
-  height: 110px;
+  height: 80px;
   display: flex; align-items: center; justify-content: center;
-  padding: 1.1rem;
+  padding: .75rem;
   transition: transform var(--ireg-transition);
 }
 .ireg-partner-logo img {
@@ -682,10 +682,10 @@ h4, h5, h6 {
 .ireg-partner-logo:hover { transform: translateY(-4px); }
 
 .ireg-partner-logo-detail {
-  width: 220px;
-  height: 160px;
+  width: 160px;
+  height: 110px;
   display: flex; align-items: center; justify-content: center;
-  padding: 1rem;
+  padding: .75rem;
   background: #fff;
   border-radius: var(--ireg-radius);
   box-shadow: var(--ireg-shadow-xs);

@@ -665,43 +665,16 @@ h4, h5, h6 {
    Partenaires (frise)
    ============================================================ */
 .ireg-partner-logo {
-  height: 48px;
-  max-width: 120px;
+  height: 110px;
   display: flex; align-items: center; justify-content: center;
-  padding: .4rem;
-  margin: 0 auto;
-  overflow: hidden;
+  padding: 1.1rem;
   transition: transform var(--ireg-transition);
 }
 .ireg-partner-logo img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
   filter: none !important;
   opacity: 1 !important;
 }
 .ireg-partner-logo:hover { transform: translateY(-4px); }
-
-.ireg-partner-logo-detail {
-  width: 100px;
-  height: 72px;
-  display: flex; align-items: center; justify-content: center;
-  padding: .4rem;
-  margin: 0 auto;
-  overflow: hidden;
-  background: #fff;
-  border-radius: var(--ireg-radius);
-  box-shadow: var(--ireg-shadow-xs);
-}
-.ireg-partner-logo-detail img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-}
 
 /* ============================================================
    Hero A propos (MF02)

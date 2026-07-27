@@ -22,8 +22,8 @@
     <div class="row g-4 justify-content-center">
       <div class="col-lg-8 text-center">
         {% if partner.logo %}
-        <div class="d-inline-block mb-4 ireg-partner-logo-detail">
-          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">
+        <div class="d-inline-block mb-4">
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="img-fluid" style="max-height: 120px;">
         </div>
         {% endif %}
         <div class="ireg-prose text-start">{{ partner.description|linebreaks }}</div>

@@ -201,6 +201,12 @@
   background: var(--ireg-gray-100);
   box-shadow: 0 2px 8px rgba(0,0,0,.1);
 }
+.mng-table-thumb--logo {
+  object-fit: contain;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+}
 .mng-table-thumb-placeholder {
   width: 48px; height: 48px; border-radius: 10px;
   background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .25), rgba(var(--ireg-primary-rgb), .15));

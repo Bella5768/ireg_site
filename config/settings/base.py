@@ -41,8 +41,14 @@ def env_list(key: str, default: list[str] | None = None) -> list[str]:
 # ------------------------------------------------------------------
 SECRET_KEY = env("DJANGO_SECRET_KEY", "insecure-dev-key-change-me")
 DEBUG = env_bool("DJANGO_DEBUG", True)
-ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", ["localhost", "127.0.0.1"])
-CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", ["http://localhost", "http://127.0.0.1"])
+ALLOWED_HOSTS = env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    ["localhost", "127.0.0.1", "ireg.edu.gn", "www.ireg.edu.gn"],
+)
+CSRF_TRUSTED_ORIGINS = env_list(
+    "CSRF_TRUSTED_ORIGINS",
+    ["http://localhost", "http://127.0.0.1", "https://ireg.edu.gn", "https://www.ireg.edu.gn"],
+)
 
 # ------------------------------------------------------------------
 # Applications

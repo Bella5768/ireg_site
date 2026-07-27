@@ -1,0 +1,169 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% trans "Back-office" %} | {{ SITE.name }}{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/ireg.css' %}">
+  <link rel="stylesheet" href="{% static 'css/manage.css' %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="mng-body">
+
+  <div class="mng-layout">
+    {# --- Sidebar --- #}
+    <aside class="mng-sidebar" id="mngSidebar">
+      <div class="mng-sidebar-brand">
+        <img src="{% static 'img/logo.jpeg' %}" alt="{{ SITE.name }}" width="40" height="40">
+        <div class="lh-sm">
+          <div class="fw-bold">{{ SITE.name }}</div>
+          <div class="mng-sidebar-brand-sub">{% trans "Back-office" %}</div>
+        </div>
+      </div>
+
+      <nav class="mng-nav">
+        <a href="{% url 'manage:dashboard' %}" class="mng-nav-link {% if mng_active == 'dashboard' %}active{% endif %}">
+          <i class="bi bi-speedometer2"></i><span>{% trans "Tableau de bord" %}</span>
+        </a>
+
+        <div class="mng-nav-section">{% trans "Contenus éditoriaux" %}</div>
+        <a href="{% url 'manage:article_list' %}" class="mng-nav-link {% if mng_active == 'articles' %}active{% endif %}">
+          <i class="bi bi-newspaper"></i><span>{% trans "Actualités" %}</span>
+        </a>
+        <a href="{% url 'manage:event_list' %}" class="mng-nav-link {% if mng_active == 'events' %}active{% endif %}">
+          <i class="bi bi-calendar-event"></i><span>{% trans "Événements" %}</span>
+        </a>
+        <a href="/fr/manage/medias/" class="mng-nav-link {% if mng_active == 'media' %}active{% endif %}">
+          <i class="bi bi-images"></i><span>{% trans "Médiathèque" %}</span>
+        </a>
+
+        <div class="mng-nav-section">{% trans "Recherche scientifique" %}</div>
+        <a href="{% url 'manage:publication_list' %}" class="mng-nav-link {% if mng_active == 'publications' %}active{% endif %}">
+          <i class="bi bi-journal-text"></i><span>{% trans "Publications" %}</span>
+        </a>
+        <a href="{% url 'manage:project_list' %}" class="mng-nav-link {% if mng_active == 'projects' %}active{% endif %}">
+          <i class="bi bi-geo-alt"></i><span>{% trans "Projets" %}</span>
+        </a>
+        <a href="{% url 'manage:document_list' %}" class="mng-nav-link {% if mng_active == 'documents' %}active{% endif %}">
+          <i class="bi bi-collection"></i><span>{% trans "Bibliothèque" %}</span>
+        </a>
+
+        <div class="mng-nav-section">{% trans "Structure" %}</div>
+        <a href="{% url 'manage:department_list' %}" class="mng-nav-link {% if mng_active == 'departments' %}active{% endif %}">
+          <i class="bi bi-diagram-3"></i><span>{% trans "Départements" %}</span>
+        </a>
+        <a href="{% url 'manage:laboratory_list' %}" class="mng-nav-link {% if mng_active == 'laboratories' %}active{% endif %}">
+          <i class="bi bi-flask"></i><span>{% trans "Laboratoires" %}</span>
+        </a>
+        <a href="{% url 'manage:service_list' %}" class="mng-nav-link {% if mng_active == 'services' %}active{% endif %}">
+          <i class="bi bi-briefcase"></i><span>{% trans "Services" %}</span>
+        </a>
+        <a href="{% url 'manage:partner_list' %}" class="mng-nav-link {% if mng_active == 'partners' %}active{% endif %}">
+          <i class="bi bi-people"></i><span>{% trans "Partenaires" %}</span>
+        </a>
+
+        <div class="mng-nav-section">{% trans "Institution" %}</div>
+        <a href="{% url 'manage:governance_list' %}" class="mng-nav-link {% if mng_active == 'governance' %}active{% endif %}">
+          <i class="bi bi-person-badge"></i><span>{% trans "Gouvernance" %}</span>
+        </a>
+        <a href="{% url 'manage:history_list' %}" class="mng-nav-link {% if mng_active == 'history' %}active{% endif %}">
+          <i class="bi bi-clock-history"></i><span>{% trans "Historique" %}</span>
+        </a>
+        <a href="{% url 'manage:decret_list' %}" class="mng-nav-link {% if mng_active == 'decrets' %}active{% endif %}">
+          <i class="bi bi-file-earmark-ruled"></i><span>{% trans "Décrets" %}</span>
+        </a>
+        <a href="{% url 'manage:institutional_document_list' %}" class="mng-nav-link {% if mng_active == 'inst_docs' %}active{% endif %}">
+          <i class="bi bi-folder"></i><span>{% trans "Documents" %}</span>
+        </a>
+
+        <div class="mng-nav-section">{% trans "Administration" %}</div>
+        <a href="{% url 'manage:contact_list' %}" class="mng-nav-link {% if mng_active == 'contacts' %}active{% endif %}">
+          <i class="bi bi-envelope"></i><span>{% trans "Messages" %}</span>
+          {% if mng_unread_count %}<span class="mng-badge">{{ mng_unread_count }}</span>{% endif %}
+        </a>
+        {% if request.user.is_admin_plus %}
+        <a href="{% url 'manage:user_list' %}" class="mng-nav-link {% if mng_active == 'users' %}active{% endif %}">
+          <i class="bi bi-person-gear"></i><span>{% trans "Utilisateurs" %}</span>
+        </a>
+        {% endif %}
+        <a href="/admin/" class="mng-nav-link">
+          <i class="bi bi-gear"></i><span>{% trans "Admin Django" %}</span>
+        </a>
+      </nav>
+    </aside>
+
+    {# --- Zone principale --- #}
+    <div class="mng-main">
+      <header class="mng-topbar">
+        <button class="mng-toggle" type="button" id="mngToggle" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="mng-topbar-title">{% block page_title %}{% trans "Back-office" %}{% endblock %}</div>
+        <div class="mng-topbar-actions">
+          <a href="{% url 'core:home' %}" class="btn btn-sm btn-outline-secondary" target="_blank">
+            <i class="bi bi-box-arrow-up-right me-1"></i>{% trans "Voir le site" %}
+          </a>
+          <div class="dropdown">
+            <button class="mng-user" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="mng-user-avatar">{{ request.user.get_full_name|default:request.user.email|slice:":1"|upper }}</span>
+              <span class="d-none d-md-inline">{{ request.user.get_full_name|default:request.user.email }}</span>
+              <i class="bi bi-chevron-down small"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><span class="dropdown-item-text small text-muted">{{ request.user.get_role_display }}</span></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form action="{% url 'manage:logout' %}" method="post" class="px-2">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>{% trans "Déconnexion" %}</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="mng-content">
+        {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="mng-overlay" id="mngOverlay"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      var sidebar = document.getElementById('mngSidebar');
+      var overlay = document.getElementById('mngOverlay');
+      var toggle = document.getElementById('mngToggle');
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+      if (toggle) toggle.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('show');
+      });
+      if (overlay) overlay.addEventListener('click', close);
+    })();
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

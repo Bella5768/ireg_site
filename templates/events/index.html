@@ -9,14 +9,12 @@
     <div class="row g-4">
       {% for event in events %}
       <div class="col-md-6 col-lg-4" data-reveal>
-        <article class="ireg-card h-100">
+        <article class="ireg-card ireg-event-card h-100">
           <div class="p-4">
             <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="ireg-dept-icon">
-                <div class="text-center lh-1">
-                  <div class="fw-bold" style="font-size:1.1rem;">{{ event.start_at|date:"d" }}</div>
-                  <div class="text-uppercase" style="font-size:.6rem;">{{ event.start_at|date:"M" }}</div>
-                </div>
+              <div class="ireg-date-badge">
+                <span class="ireg-date-badge-day">{{ event.start_at|date:"d" }}</span>
+                <span class="ireg-date-badge-month">{{ event.start_at|date:"M" }}</span>
               </div>
               <div>
                 <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-1">{{ event.get_event_type_display }}</span>

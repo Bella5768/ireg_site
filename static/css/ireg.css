@@ -407,32 +407,98 @@ h4, h5, h6 {
 }
 
 /* ============================================================
-   Cartes de valeurs
+   Section Notre mission
+   ============================================================ */
+.ireg-mission-section::before {
+  content: ""; position: absolute; top: -80px; right: -80px;
+  width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--ireg-secondary-rgb), .12) 0, transparent 70%);
+  pointer-events: none;
+}
+.ireg-mission-visual {
+  position: relative;
+  border-radius: var(--ireg-radius-lg);
+  padding: 12px;
+  background: #fff;
+  box-shadow: var(--ireg-shadow-lg);
+}
+.ireg-mission-visual::after {
+  content: ""; position: absolute; top: 20px; left: 20px; right: -18px; bottom: -18px;
+  border-radius: var(--ireg-radius-lg);
+  border: 2px solid rgba(var(--ireg-secondary-rgb), .4);
+  z-index: -1;
+}
+.ireg-mission-visual img {
+  width: 100%;
+  border-radius: var(--ireg-radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.ireg-mission-badge {
+  position: absolute; bottom: -22px; left: -18px;
+  display: flex; align-items: center; gap: .75rem;
+  background: #fff;
+  padding: .8rem 1.1rem;
+  border-radius: var(--ireg-radius);
+  box-shadow: var(--ireg-shadow);
+  border: 1px solid rgba(0,0,0,.05);
+}
+.ireg-mission-badge-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--ireg-secondary), var(--ireg-primary));
+  color: #fff; font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+@media (max-width: 575.98px) {
+  .ireg-mission-visual::after { display: none; }
+  .ireg-mission-badge { position: static; margin-top: 1rem; }
+}
+
+/* ============================================================
+   Cartes de valeurs (identite coloree par carte)
    ============================================================ */
 .ireg-value-card {
+  --vc: var(--ireg-primary);
+  --vc-rgb: var(--ireg-primary-rgb);
+  position: relative;
   background: #fff;
-  padding: 1.5rem;
-  border-radius: 16px;
-  border: 1px solid rgba(0,0,0,.06);
+  padding: 1.75rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(0,0,0,.07);
   height: 100%;
-  transition: border-color .15s, transform .15s, box-shadow .15s;
+  overflow: hidden;
+  box-shadow: var(--ireg-shadow-xs);
+  transition: transform var(--ireg-transition), box-shadow var(--ireg-transition), border-color var(--ireg-transition);
 }
 .ireg-value-card:hover {
-  border-color: var(--ireg-secondary);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(0,0,0,.06);
+  border-color: rgba(var(--vc-rgb), .5);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(var(--vc-rgb), .18);
 }
+.ireg-value-card h5 { color: var(--ireg-ink); transition: color .15s; position: relative; z-index: 1; }
+.ireg-value-card:hover h5 { color: var(--vc); }
+.ireg-value-card p { position: relative; z-index: 1; }
+
+/* Couleurs distinctes par carte */
+.ireg-value-card--1 { --vc: #0E7F3F; --vc-rgb: 14,127,63; }     /* vert primaire */
+.ireg-value-card--2 { --vc: #c0392b; --vc-rgb: 192,57,43; }     /* rouge ethique */
+.ireg-value-card--3 { --vc: #d4a537; --vc-rgb: 212,165,55; }    /* or innovation */
+.ireg-value-card--4 { --vc: #2e86c1; --vc-rgb: 46,134,193; }    /* bleu ancrage */
+
 .ireg-value-icon {
-  width: 56px; height: 56px;
+  position: relative; z-index: 1;
+  width: 58px; height: 58px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .22), rgba(var(--ireg-primary-rgb), .12));
-  color: var(--ireg-primary);
+  background: linear-gradient(135deg, rgba(var(--vc-rgb), 1) 0%, rgba(var(--vc-rgb), .78) 100%);
+  color: #fff;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.6rem;
-  margin-bottom: 1rem;
+  font-size: 1.65rem;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 10px 22px rgba(var(--vc-rgb), .35), inset 0 1px 0 rgba(255,255,255,.35);
   transition: transform var(--ireg-transition);
 }
-.ireg-value-card:hover .ireg-value-icon { transform: scale(1.08) rotate(-4deg); }
+.ireg-value-card:hover .ireg-value-icon { transform: scale(1.12) rotate(-6deg); }
 
 /* ============================================================
    Cartes actualites / publications
@@ -486,6 +552,60 @@ h4, h5, h6 {
 }
 .ireg-card:hover h5 { color: var(--ireg-primary); }
 .ireg-card a.text-decoration-none { text-decoration: none; }
+
+/* Cartes publications (avec pastille icone) */
+.ireg-pub-card { position: relative; }
+.ireg-pub-card::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--ireg-secondary), var(--ireg-primary));
+  opacity: 0; transition: opacity var(--ireg-transition);
+}
+.ireg-pub-card:hover::before { opacity: 1; }
+.ireg-pub-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .22), rgba(var(--ireg-primary-rgb), .12));
+  color: var(--ireg-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  transition: transform var(--ireg-transition);
+}
+.ireg-pub-card:hover .ireg-pub-icon { transform: scale(1.08) rotate(-4deg); }
+
+/* Badge de date (agenda) */
+.ireg-date-badge {
+  width: 58px; height: 62px; flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--ireg-primary) 0%, var(--ireg-primary-dark) 100%);
+  color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1;
+  box-shadow: 0 6px 16px rgba(var(--ireg-primary-rgb), .28);
+  transition: transform var(--ireg-transition);
+}
+.ireg-event-card:hover .ireg-date-badge { transform: scale(1.06) rotate(-3deg); }
+.ireg-date-badge-day { font-family: "Lora", Georgia, serif; font-size: 1.5rem; font-weight: 700; }
+.ireg-date-badge-month { font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; opacity: .9; margin-top: 2px; }
+
+/* ============================================================
+   Bande d'appel a l'action (CTA)
+   ============================================================ */
+.ireg-cta-band {
+  padding: 3.5rem 0;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(var(--ireg-secondary-rgb), .3) 0, transparent 42%),
+    radial-gradient(circle at 90% 85%, rgba(255,255,255,.08) 0, transparent 45%),
+    linear-gradient(120deg, var(--ireg-primary-darker) 0%, var(--ireg-primary-dark) 55%, var(--ireg-primary) 100%);
+}
+.ireg-cta-band::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.ireg-cta-band h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.ireg-cta-band .btn-light { font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.ireg-cta-band .btn-light:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.24); }
 
 /* ============================================================
    Cartes Departements
@@ -548,14 +668,13 @@ h4, h5, h6 {
   height: 110px;
   display: flex; align-items: center; justify-content: center;
   padding: 1.1rem;
-  background: #fff;
-  border: 1px solid rgba(0,0,0,.06);
-  border-radius: var(--ireg-radius);
-  filter: grayscale(1);
-  opacity: .7;
-  transition: filter var(--ireg-transition), opacity var(--ireg-transition), box-shadow var(--ireg-transition), transform var(--ireg-transition), border-color var(--ireg-transition);
+  transition: transform var(--ireg-transition);
 }
-.ireg-partner-logo:hover { filter: none; opacity: 1; transform: translateY(-4px); box-shadow: var(--ireg-shadow); border-color: rgba(var(--ireg-secondary-rgb), .35); }
+.ireg-partner-logo img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+.ireg-partner-logo:hover { transform: translateY(-4px); }
 
 /* ============================================================
    Hero A propos (MF02)
@@ -678,6 +797,102 @@ h4, h5, h6 {
   margin-bottom: 1rem;
 }
 
+/* Timeline verticale (historique) */
+.ireg-timeline {
+  position: relative;
+  max-width: 820px; margin: 0 auto;
+  padding-left: 12px;
+}
+.ireg-timeline::before {
+  content: ""; position: absolute; top: 8px; bottom: 8px; left: 27px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--ireg-secondary), var(--ireg-primary));
+  border-radius: 3px;
+}
+.ireg-timeline-item {
+  position: relative;
+  display: flex; align-items: flex-start; gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+.ireg-timeline-item:last-child { padding-bottom: 0; }
+.ireg-timeline-marker {
+  position: relative; z-index: 1; flex-shrink: 0;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--ireg-secondary), var(--ireg-primary));
+  color: #fff; font-size: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(var(--ireg-primary-rgb), .3);
+  border: 4px solid #fff;
+  transition: transform var(--ireg-transition);
+}
+.ireg-timeline-item:hover .ireg-timeline-marker { transform: scale(1.1); }
+.ireg-timeline-content {
+  flex-grow: 1;
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--ireg-radius);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: var(--ireg-shadow-xs);
+  position: relative;
+  transition: transform var(--ireg-transition), box-shadow var(--ireg-transition);
+}
+.ireg-timeline-content::before {
+  content: ""; position: absolute; left: -9px; top: 20px;
+  width: 16px; height: 16px; background: #fff;
+  border-left: 1px solid rgba(0,0,0,.06); border-bottom: 1px solid rgba(0,0,0,.06);
+  transform: rotate(45deg);
+}
+.ireg-timeline-item:hover .ireg-timeline-content { transform: translateX(4px); box-shadow: var(--ireg-shadow); }
+.ireg-timeline-year {
+  display: inline-block;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--ireg-primary);
+  line-height: 1; margin-bottom: .5rem;
+}
+@media (max-width: 575.98px) {
+  .ireg-timeline { padding-left: 0; }
+  .ireg-timeline::before { left: 22px; }
+  .ireg-timeline-marker { width: 46px; height: 46px; font-size: 1.2rem; }
+  .ireg-timeline-item { gap: 1rem; }
+}
+
+/* Items decrets / documents (a propos) */
+.ireg-doc-item {
+  display: flex; align-items: center; gap: 1rem;
+  background: #fff;
+  padding: 1rem 1.15rem;
+  border-radius: var(--ireg-radius-sm);
+  border: 1px solid rgba(0,0,0,.06);
+  margin-bottom: .75rem;
+  transition: transform var(--ireg-transition), box-shadow var(--ireg-transition), border-color var(--ireg-transition);
+}
+.ireg-doc-item--link { cursor: pointer; }
+.ireg-doc-item--link:hover {
+  transform: translateX(4px);
+  border-color: rgba(var(--ireg-secondary-rgb), .5);
+  box-shadow: var(--ireg-shadow);
+}
+.ireg-doc-icon {
+  width: 46px; height: 46px; flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .2), rgba(var(--ireg-primary-rgb), .12));
+  color: var(--ireg-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+.ireg-doc-item .min-w-0 { min-width: 0; }
+.ireg-doc-download {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(var(--ireg-primary-rgb), .08);
+  color: var(--ireg-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; text-decoration: none;
+  transition: background var(--ireg-transition), color var(--ireg-transition), transform var(--ireg-transition);
+}
+.ireg-doc-download:hover { background: var(--ireg-primary); color: #fff; transform: scale(1.1); }
+
 /* ============================================================
    Departements (icones)
    ============================================================ */
@@ -728,11 +943,31 @@ h4, h5, h6 {
 .ireg-governance-list-item {
   background: #fff;
   padding: .75rem 1rem;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid rgba(0,0,0,.06);
-  transition: box-shadow .15s;
+  height: 100%;
+  transition: box-shadow .15s, transform .15s, border-color .15s;
 }
-.ireg-governance-list-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,.05); }
+.ireg-governance-list-item:hover { box-shadow: var(--ireg-shadow); transform: translateY(-2px); border-color: rgba(var(--ireg-secondary-rgb), .4); }
+.ireg-governance-list-item .min-w-0 { min-width: 0; }
+.ireg-council-head { display: flex; align-items: center; gap: 1rem; }
+.ireg-council-icon {
+  width: 54px; height: 54px; flex-shrink: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--ireg-secondary), var(--ireg-primary));
+  color: #fff; font-size: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 18px rgba(var(--ireg-primary-rgb), .28);
+}
+.ireg-council-avatar {
+  width: 42px; height: 42px; flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(var(--ireg-secondary-rgb), .25), rgba(var(--ireg-primary-rgb), .18));
+  color: var(--ireg-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1.1rem;
+  text-transform: uppercase;
+}
 
 /* ============================================================
    Dashboard (statistiques)

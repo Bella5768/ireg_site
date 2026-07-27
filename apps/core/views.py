@@ -23,10 +23,10 @@ def home(request):
         status="published"
     ).select_related("author").order_by("-published_at")[:3]
 
-    # Projets mis en avant (3 projets actifs)
+    # Projets en cours (3 projets actifs, mis en avant en priorite)
     featured_projects = Project.objects.filter(
-        status="en_cours", is_featured=True
-    ).select_related("department").order_by("order")[:3]
+        status="en_cours"
+    ).select_related("department").order_by("-is_featured", "order")[:3]
 
     # Publications recentes (3 dernieres)
     recent_publications = Publication.objects.filter(

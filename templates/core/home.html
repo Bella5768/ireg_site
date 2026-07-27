@@ -75,55 +75,60 @@
 </section>
 
 {# MF01 - Presentation synthetique #}
-<section class="py-5">
-  <div class="container">
-    <div class="row g-4 align-items-center">
-      <div class="col-lg-6">
-        <span class="text-ireg-primary fw-semibold text-uppercase small">{% trans "Notre mission" %}</span>
-        <h2 class="fw-bold mt-2 mb-3">{% trans "Une infrastructure scientifique nationale au service de l'environnement" %}</h2>
-        <p class="text-muted mb-4">
-          {% blocktrans %}Créé par le décret D/2024/0134 du 5 juillet 2024, l'IREG est issu de la fusion du CERE, du CREGED, du Programme MAB et de l'Herbier National de Guinée. Il porte cinq départements et dix laboratoires couvrant l'ensemble des enjeux environnementaux du pays.{% endblocktrans %}
-        </p>
-        <a href="{% url 'institution:index' %}" class="btn btn-ireg-primary mb-4" data-reveal>
-          {% trans "En savoir plus" %} <i class="bi bi-arrow-right ms-1"></i>
-        </a>
-        <div class="ireg-card p-2" data-reveal>
-          <div class="ireg-mission-photo">
-            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=60" alt="{% trans 'Recherche environnementale sur le terrain' %}" class="img-fluid rounded-4 shadow-sm" loading="lazy">
+<section class="py-5 py-lg-6 ireg-mission-section position-relative overflow-hidden">
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-reveal>
+        <div class="ireg-mission-visual">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=60" alt="{% trans 'Recherche environnementale sur le terrain' %}" class="img-fluid" loading="lazy">
+          <div class="ireg-mission-badge">
+            <div class="ireg-mission-badge-icon"><i class="bi bi-patch-check-fill"></i></div>
+            <div class="lh-sm">
+              <div class="fw-bold">{% trans "Décret D/2024/0134" %}</div>
+              <div class="small text-muted">{% trans "5 juillet 2024" %}</div>
+            </div>
           </div>
         </div>
       </div>
       <div class="col-lg-6">
-        <div class="row g-3">
-          <div class="col-sm-6" data-reveal data-reveal-delay="100">
-            <div class="ireg-value-card">
+        <span class="text-ireg-primary fw-semibold text-uppercase small" data-reveal>{% trans "Notre mission" %}</span>
+        <h2 class="fw-bold mt-2 mb-3" data-reveal data-reveal-delay="50">{% trans "Une infrastructure scientifique nationale au service de l'environnement" %}</h2>
+        <p class="text-muted mb-4" data-reveal data-reveal-delay="100">
+          {% blocktrans %}Créé par le décret D/2024/0134 du 5 juillet 2024, l'IREG est issu de la fusion du CERE, du CREGED, du Programme MAB et de l'Herbier National de Guinée. Il porte cinq départements et dix laboratoires couvrant l'ensemble des enjeux environnementaux du pays.{% endblocktrans %}
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6" data-reveal data-reveal-delay="150">
+            <div class="ireg-value-card ireg-value-card--1 h-100">
               <div class="ireg-value-icon"><i class="bi bi-shield-check"></i></div>
-              <h5 class="fw-bold">{% trans "Rigueur scientifique" %}</h5>
+              <h5 class="fw-bold mb-1">{% trans "Rigueur scientifique" %}</h5>
               <p class="small text-muted mb-0">{% trans "Excellence, méthode et publications indexées." %}</p>
             </div>
           </div>
           <div class="col-sm-6" data-reveal data-reveal-delay="200">
-            <div class="ireg-value-card">
+            <div class="ireg-value-card ireg-value-card--2 h-100">
               <div class="ireg-value-icon"><i class="bi bi-heart"></i></div>
-              <h5 class="fw-bold">{% trans "Éthique" %}</h5>
+              <h5 class="fw-bold mb-1">{% trans "Éthique" %}</h5>
               <p class="small text-muted mb-0">{% trans "Intégrité et responsabilité dans chaque projet." %}</p>
             </div>
           </div>
-          <div class="col-sm-6" data-reveal data-reveal-delay="300">
-            <div class="ireg-value-card">
+          <div class="col-sm-6" data-reveal data-reveal-delay="250">
+            <div class="ireg-value-card ireg-value-card--3 h-100">
               <div class="ireg-value-icon"><i class="bi bi-lightbulb"></i></div>
-              <h5 class="fw-bold">{% trans "Innovation" %}</h5>
+              <h5 class="fw-bold mb-1">{% trans "Innovation" %}</h5>
               <p class="small text-muted mb-0">{% trans "Transfert de technologie et solutions durables." %}</p>
             </div>
           </div>
-          <div class="col-sm-6" data-reveal data-reveal-delay="400">
-            <div class="ireg-value-card">
+          <div class="col-sm-6" data-reveal data-reveal-delay="300">
+            <div class="ireg-value-card ireg-value-card--4 h-100">
               <div class="ireg-value-icon"><i class="bi bi-globe-africa"></i></div>
-              <h5 class="fw-bold">{% trans "Ancrage africain" %}</h5>
+              <h5 class="fw-bold mb-1">{% trans "Ancrage africain" %}</h5>
               <p class="small text-muted mb-0">{% trans "Leader régional en recherche environnementale." %}</p>
             </div>
           </div>
         </div>
+        <a href="{% url 'institution:index' %}" class="btn btn-ireg-primary" data-reveal data-reveal-delay="350">
+          {% trans "En savoir plus" %} <i class="bi bi-arrow-right ms-1"></i>
+        </a>
       </div>
     </div>
   </div>
@@ -188,7 +193,11 @@
       <div class="col-md-4" data-reveal data-reveal-delay="{{ forloop.counter0 }}00">
         <article class="ireg-card h-100">
           <div class="ireg-card-image">
+            {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+            {% else %}
             <img src="{% cycle 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=60' 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=800&q=60' %}" alt="{{ project.title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+            {% endif %}
           </div>
           <div class="p-4">
             <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ project.department.code }}</span>
@@ -223,12 +232,17 @@
     <div class="row g-4">
       {% for pub in recent_publications %}
       <div class="col-md-4" data-reveal data-reveal-delay="{{ forloop.counter0 }}00">
-        <article class="ireg-card h-100">
+        <article class="ireg-card ireg-pub-card h-100">
           <div class="p-4">
-            <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ pub.get_pub_type_display }}</span>
-            <h5 class="fw-bold mb-2"><a href="{{ pub.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ pub.title }}</a></h5>
-            <p class="text-muted small mb-3">{{ pub.authors|truncatewords:10 }}</p>
-            <div class="ireg-meta"><i class="bi bi-calendar"></i>{{ pub.year }}{% if pub.doi %}<span class="mx-2">·</span><i class="bi bi-link-45deg"></i> DOI{% endif %}</div>
+            <div class="d-flex align-items-start gap-3">
+              <div class="ireg-pub-icon"><i class="bi bi-journal-richtext"></i></div>
+              <div class="flex-grow-1">
+                <span class="badge bg-ireg-secondary-subtle text-ireg-primary mb-2">{{ pub.get_pub_type_display }}</span>
+                <h5 class="fw-bold mb-2"><a href="{{ pub.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ pub.title }}</a></h5>
+                <p class="text-muted small mb-3">{{ pub.authors|truncatewords:10 }}</p>
+                <div class="ireg-meta"><i class="bi bi-calendar"></i>{{ pub.year }}{% if pub.doi %}<span class="mx-2">·</span><i class="bi bi-link-45deg"></i> DOI{% endif %}</div>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -305,6 +319,24 @@
         <div class="ireg-empty"><i class="bi bi-building"></i>{% trans "Aucun partenaire enregistré." %}</div>
       </div>
       {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# MF01 - Bande d'appel a l'action #}
+<section class="ireg-cta-band">
+  <div class="container position-relative">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8" data-reveal>
+        <span class="text-white-50 fw-semibold text-uppercase small d-block mb-2" style="letter-spacing:.14em;">{% trans "Collaborons ensemble" %}</span>
+        <h2 class="fw-bold text-white mb-2">{% trans "Un projet de recherche ou un partenariat ?" %}</h2>
+        <p class="text-white-50 mb-0">{% trans "L'IREG accompagne les institutions, chercheurs et acteurs de terrain dans la préservation de l'environnement guinéen." %}</p>
+      </div>
+      <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="100">
+        <a href="{% url 'contact:index' %}" class="btn btn-light btn-lg">
+          <i class="bi bi-envelope me-2"></i>{% trans "Nous contacter" %}
+        </a>
+      </div>
     </div>
   </div>
 </section>

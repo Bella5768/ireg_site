@@ -125,3 +125,56 @@ class Laboratory(TimeStampedModel):
 
     def get_absolute_url(self) -> str:
         return reverse("departments:laboratory_detail", kwargs={"slug": self.slug})
+
+
+class Service(TimeStampedModel):
+    """Service rattaché à un département et/ou un laboratoire."""
+
+    code = models.CharField(_("Sigle"), max_length=15, unique=True,
+                            help_text="Ex : SENV, SBIO...")
+    name = models.CharField(_("Nom complet"), max_length=250)
+    slug = models.SlugField(_("Slug"), max_length=260, unique=True, blank=True)
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name="services",
+        verbose_name=_("Departement"),
+    )
+    laboratory = models.ForeignKey(
+        Laboratory,
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name="services",
+        verbose_name=_("Laboratoire"),
+    )
+
+    description = models.TextField(_("Description"), blank=True)
+    image = models.ImageField(_("Photo"), upload_to="services/",
+                              blank=True, null=True)
+
+    head = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="services_headed",
+        verbose_name=_("Responsable"),
+    )
+
+    is_active = models.BooleanField(_("Actif"), default=True)
+    order = models.PositiveSmallIntegerField(_("Ordre"), default=0)
+
+    class Meta:
+        verbose_name = _("Service")
+        verbose_name_plural = _("Services")
+        ordering = ["department__order", "order", "code"]
+
+    def __str__(self) -> str:
+        return f"{self.code} - {self.name}"
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.code)
+        super().save(*args, **kwargs)
+
+    def get_absolute_url(self) -> str:
+        return reverse("departments:service_detail", kwargs={"slug": self.slug})

@@ -34,6 +34,11 @@
         </a>
       </div>
       <div class="col-lg-4">
+        {% if project.image %}
+        <div class="ireg-card mb-3 overflow-hidden">
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" class="w-100" style="max-height: 280px; object-fit: cover;">
+        </div>
+        {% endif %}
         <div class="ireg-info-card">
           <div class="ireg-info-head"><i class="bi bi-info-circle me-2"></i>{% trans "Détails" %}</div>
           <div class="ireg-info-body">

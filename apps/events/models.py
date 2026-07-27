@@ -51,7 +51,13 @@ class Event(TimeStampedModel):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)[:320]
+            base = slugify(self.title)[:320]
+            slug = base
+            counter = 1
+            while Event.objects.exclude(pk=self.pk).filter(slug=slug).exists():
+                slug = f"{base}-{counter}"[:320]
+                counter += 1
+            self.slug = slug
         super().save(*args, **kwargs)
 
     def get_absolute_url(self) -> str:

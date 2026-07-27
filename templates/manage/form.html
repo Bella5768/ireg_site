@@ -1,0 +1,29 @@
+{% extends "manage/base_manage.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }} | {{ SITE.name }}{% endblock %}
+{% block page_title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="mng-form-card">
+  <form method="post" enctype="multipart/form-data" class="mng-form">
+    {% csrf_token %}
+    <div class="row g-4">
+      {% for field in form %}
+      <div class="col-md-{% if field.field.widget.input_type == 'checkbox' or field.name == 'is_featured' or field.name == 'is_active' or field.name == 'is_published' or field.name == 'is_public' or field.name == 'is_registration_open' or field.name == 'is_staff' or field.name == 'is_superuser' %}4{% else %}6{% endif %}">
+        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {% if field.errors %}{{ field.errors }}{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn btn-ireg-primary">
+        <i class="bi bi-check-lg me-1"></i>{% if is_create %}{% trans 'Créer' %}{% else %}{% trans 'Enregistrer' %}{% endif %}
+      </button>
+      <a href="{% url cancel_url %}" class="btn btn-outline-secondary">{% trans 'Annuler' %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

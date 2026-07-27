@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
+
 from apps.core.models import TimeStampedModel
 
 
@@ -66,6 +67,7 @@ class Project(TimeStampedModel):
 
     is_featured = models.BooleanField(_("A la une (accueil)"), default=False)
     order = models.PositiveSmallIntegerField(_("Ordre"), default=0)
+    image = models.ImageField(_("Image"), upload_to="projects/%Y/%m/", blank=True, null=True)
 
     class Meta:
         verbose_name = _("Projet")
@@ -81,7 +83,13 @@ class Project(TimeStampedModel):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)[:320]
+            base = slugify(self.title)[:320]
+            slug = base
+            counter = 1
+            while Project.objects.exclude(pk=self.pk).filter(slug=slug).exists():
+                slug = f"{base}-{counter}"[:320]
+                counter += 1
+            self.slug = slug
         super().save(*args, **kwargs)
 
     def get_absolute_url(self) -> str:

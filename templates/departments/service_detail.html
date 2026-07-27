@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ service.name }} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="ireg-hero-sm ireg-page-header position-relative overflow-hidden">
+  <div class="ireg-hero-overlay"></div>
+  <div class="container position-relative py-5 text-white">
+    <nav class="ireg-breadcrumb" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'departments:service_list' %}">{% trans "Services" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ service.name|truncatechars:40 }}</li>
+      </ol>
+    </nav>
+    <div class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.14em; color:#a6e07a;">{{ service.code }}</div>
+    <h1 class="display-6 fw-bold mb-3">{{ service.name }}</h1>
+    <div class="ireg-meta text-white opacity-90"><i class="bi bi-building"></i>{{ service.department.name }}</div>
+  </div>
+</section>
+
+<section class="py-5 ireg-bg-soft">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="ireg-card p-4 h-100">
+          <h3 class="fw-bold mb-3">{% trans "Présentation" %}</h3>
+          <div class="ireg-prose">{{ service.description|linebreaks }}</div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="ireg-info-card">
+          <div class="ireg-info-head"><i class="bi bi-person-badge me-2"></i>{% trans "Responsable" %}</div>
+          <div class="ireg-info-body">
+            {% if service.head %}
+              <div class="d-flex align-items-center gap-3">
+                <div class="ireg-governance-photo-placeholder" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                  <i class="bi bi-person-circle"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">{{ service.head.get_full_name }}</div>
+                  <div class="text-muted small">{{ service.head.email }}</div>
+                </div>
+              </div>
+            {% else %}
+              <p class="text-muted small mb-0">{% trans "Non renseigné" %}</p>
+            {% endif %}
+          </div>
+        </div>
+        {% if service.laboratory %}
+        <div class="ireg-info-card mt-4">
+          <div class="ireg-info-head"><i class="bi bi-flask me-2"></i>{% trans "Laboratoire rattaché" %}</div>
+          <div class="ireg-info-body">
+            <a href="{{ service.laboratory.get_absolute_url }}" class="fw-bold text-decoration-none">{{ service.laboratory.name }}</a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

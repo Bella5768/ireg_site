@@ -1,0 +1,153 @@
+{% extends "manage/base_manage.html" %}
+{% load i18n %}
+{% load manage_extras %}
+
+{% block title %}{{ page_title }} | {{ SITE.name }}{% endblock %}
+{% block page_title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="mng-panel mb-4">
+  <div class="mng-panel-head">
+    <h5 class="mng-panel-title"><i class="bi {{ list_icon }} me-2 text-ireg-primary"></i>{{ page_title }}</h5>
+    {% if create_url %}
+    <a href="{% url create_url %}" class="btn btn-ireg-primary btn-sm">
+      <i class="bi bi-plus-lg me-1"></i>{% blocktrans with label=object_label %}Nouveau {{ label }}{% endblocktrans %}
+    </a>
+    {% endif %}
+  </div>
+  <div class="mng-panel-body">
+    <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-3">
+      {% if has_search %}
+      <form method="get" class="mng-filters flex-grow-1" style="max-width: 360px;">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-transparent"><i class="bi bi-search"></i></span>
+          <input type="text" name="q" class="form-control" placeholder="{% trans 'Rechercher...' %}" value="{{ search_query }}">
+          {% if search_query %}<a href="?" class="btn btn-outline-secondary">{% trans 'Effacer' %}</a>{% endif %}
+        </div>
+      </form>
+      {% endif %}
+      {% if current_filter is not None %}
+      <div class="mng-filters">
+        <a href="?" class="mng-filter-pill {% if not current_filter %}active{% endif %}">{% trans 'Tous' %}</a>
+        <a href="?filter=unread" class="mng-filter-pill {% if current_filter == 'unread' %}active{% endif %}">{% trans 'Non lus' %}</a>
+        <a href="?filter=archived" class="mng-filter-pill {% if current_filter == 'archived' %}active{% endif %}">{% trans 'Archivés' %}</a>
+      </div>
+      {% endif %}
+      <div class="text-muted small">
+        {% if is_paginated %}{% blocktrans with total=paginator.count %}{{ total }} enregistrement(s){% endblocktrans %}{% else %}{{ objects|length }} {{ object_label_plural|lower }}{% endif %}
+      </div>
+    </div>
+
+    <div class="mng-table-wrap">
+      <table class="mng-table">
+        <thead>
+          <tr>
+            {% for label, attr in columns %}
+            <th>{{ label }}</th>
+            {% endfor %}
+            <th class="text-end">{% trans 'Actions' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for obj in objects %}
+          <tr>
+            {% for label, attr in columns %}
+            <td>
+              {% if forloop.first %}
+                <div class="d-flex align-items-center gap-2">
+                  {% if obj.image %}
+                    <img src="{{ obj.image.url }}" alt="" class="mng-table-thumb">
+                  {% elif obj.logo %}
+                    <img src="{{ obj.logo.url }}" alt="" class="mng-table-thumb">
+                  {% elif obj.photo %}
+                    <img src="{{ obj.photo.url }}" alt="" class="mng-table-thumb">
+                  {% elif obj.file %}
+                    <div class="mng-table-thumb-placeholder"><i class="bi bi-file-earmark-text"></i></div>
+                  {% elif obj.pdf %}
+                    <div class="mng-table-thumb-placeholder"><i class="bi bi-file-earmark-pdf"></i></div>
+                  {% endif %}
+                  <span class="mng-row-title">{{ obj }}</span>
+                </div>
+              {% else %}
+                {% if attr == "is_featured" %}
+                  {% if obj.is_featured %}<span class="mng-status mng-status--green">{% trans 'Oui' %}</span>{% else %}-{% endif %}
+                {% elif attr == "is_active" %}
+                  {% if obj.is_active %}<span class="mng-status mng-status--green">{% trans 'Actif' %}</span>{% else %}<span class="mng-status mng-status--gray">{% trans 'Inactif' %}</span>{% endif %}
+                {% elif attr == "is_published" %}
+                  {% if obj.is_published %}<span class="mng-status mng-status--green">{% trans 'Oui' %}</span>{% else %}<span class="mng-status mng-status--gray">{% trans 'Non' %}</span>{% endif %}
+                {% elif attr == "is_read" %}
+                  {% if obj.is_read %}<span class="mng-status mng-status--gray">{% trans 'Lu' %}</span>{% else %}<span class="mng-status mng-status--amber">{% trans 'Non lu' %}</span>{% endif %}
+                {% elif attr == "download_count" %}
+                  <span class="small text-muted"><i class="bi bi-download me-1"></i>{{ obj.download_count }}</span>
+                {% elif attr == "department" %}
+                  {{ obj.department|default:"-" }}
+                {% elif attr == "laboratory" %}
+                  {{ obj.laboratory|default:"-" }}
+                {% elif attr == "start_at" %}
+                  {{ obj.start_at|date:"d M Y H:i" }}
+                {% elif attr == "created_at" %}
+                  {{ obj.created_at|date:"d M Y H:i" }}
+                {% elif attr == "date_signature" %}
+                  {{ obj.date_signature|date:"d M Y" }}
+                {% elif attr == "year" %}
+                  {{ obj.year }}
+                {% elif attr == "get_status_display" %}
+                  {% with s=obj.get_status_display %}
+                    {% if obj.status == 'published' or obj.status == 'en_cours' or obj.status == 'publie' %}<span class="mng-status mng-status--green">{{ s }}</span>
+                    {% elif obj.status == 'draft' or obj.status == 'preparation' %}<span class="mng-status mng-status--amber">{{ s }}</span>
+                    {% elif obj.status == 'suspended' or obj.status == 'termine' %}<span class="mng-status mng-status--gray">{{ s }}</span>
+                    {% else %}<span class="mng-status mng-status--blue">{{ s }}</span>{% endif %}
+                  {% endwith %}
+                {% elif attr == "get_pub_type_display" or attr == "get_doc_type_display" or attr == "get_category_display" or attr == "get_event_type_display" or attr == "get_body_display" or attr == "get_request_type_display" %}
+                  {% if attr == "get_category_display" %}{{ obj.get_category_display }}
+                  {% elif attr == "get_doc_type_display" %}{{ obj.get_doc_type_display }}
+                  {% elif attr == "get_pub_type_display" %}{{ obj.get_pub_type_display }}
+                  {% elif attr == "get_event_type_display" %}{{ obj.get_event_type_display }}
+                  {% elif attr == "get_body_display" %}{{ obj.get_body_display }}
+                  {% elif attr == "get_request_type_display" %}{{ obj.get_request_type_display }}{% endif %}
+                {% else %}
+                  {{ obj|mgattr:attr|default:"-" }}
+                {% endif %}
+              {% endif %}
+            </td>
+            {% endfor %}
+            <td class="text-end">
+              <div class="mng-actions">
+                {% if edit_url == 'manage:contact_detail' %}
+                  <a href="{% url edit_url obj.pk %}" class="mng-action-btn" title="{% trans 'Voir' %}"><i class="bi bi-eye"></i></a>
+                {% else %}
+                  <a href="{% url edit_url obj.pk %}" class="mng-action-btn" title="{% trans 'Modifier' %}"><i class="bi bi-pencil"></i></a>
+                {% endif %}
+                <a href="{% url delete_url obj.pk %}" class="mng-action-btn danger" title="{% trans 'Supprimer' %}"><i class="bi bi-trash"></i></a>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="{{ columns|length|add:1 }}" class="mng-empty"><i class="bi {{ list_icon }}"></i>{% trans 'Aucun enregistrement.' %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if is_paginated %}
+    <nav class="mt-3">
+      <ul class="pagination pagination-sm justify-content-end">
+        {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_filter %}&filter={{ current_filter }}{% endif %}"><i class="bi bi-chevron-left"></i></a></li>
+        {% endif %}
+        {% for num in paginator.page_range %}
+          {% if num == page_obj.number %}
+          <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+          {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
+          <li class="page-item"><a class="page-link" href="?page={{ num }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_filter %}&filter={{ current_filter }}{% endif %}">{{ num }}</a></li>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_filter %}&filter={{ current_filter }}{% endif %}"><i class="bi bi-chevron-right"></i></a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

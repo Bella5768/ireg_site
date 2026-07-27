@@ -1,75 +1,76 @@
-{% extends "base.html" %}
+{% extends "manage/base_manage.html" %}
 {% load i18n %}
-{% block title %}{% trans "Gestion des articles" %} | {{ SITE.name }}{% endblock %}
+{% block title %}{% trans "Articles" %} | {{ SITE.name }}{% endblock %}
+{% block page_title %}{% trans "Articles" %}{% endblock %}
+
 {% block content %}
-<section class="py-5 bg-light">
-  <div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <div>
-        <h1 class="fw-bold mb-1">{% trans "Articles" %}</h1>
-        <p class="text-muted mb-0">{% trans "Gerer les actualites (workflow editorial)" %}</p>
-      </div>
-      <a href="{% url 'manage:article_create' %}" class="btn btn-ireg-primary">
-        <i class="bi bi-plus-lg me-1"></i>{% trans "Nouvel article" %}
-      </a>
-    </div>
-
-    {% if messages %}
-      {% for message in messages %}
-      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-      {% endfor %}
-    {% endif %}
-
-    <div class="ireg-card p-3 mb-4">
-      <form method="get" class="d-flex gap-2 align-items-center">
-        <label class="small fw-semibold mb-0">{% trans "Statut" %}</label>
-        <select name="status" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
-          <option value="">{% trans "Tous" %}</option>
-          <option value="draft" {% if current_status == 'draft' %}selected{% endif %}>{% trans "Brouillon" %}</option>
-          <option value="review" {% if current_status == 'review' %}selected{% endif %}>{% trans "En revision" %}</option>
-          <option value="published" {% if current_status == 'published' %}selected{% endif %}>{% trans "Publie" %}</option>
-          <option value="archived" {% if current_status == 'archived' %}selected{% endif %}>{% trans "Archive" %}</option>
-        </select>
+<div class="mng-panel">
+  <div class="mng-panel-head">
+    <h5 class="mng-panel-title"><i class="bi bi-newspaper me-2 text-ireg-primary"></i>{% trans "Articles" %}</h5>
+    <a href="{% url 'manage:article_create' %}" class="btn btn-ireg-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>{% trans "Nouvel article" %}</a>
+  </div>
+  <div class="mng-panel-body">
+    <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-3">
+      <form method="get" class="mng-filters flex-grow-1" style="max-width: 500px;">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-transparent"><i class="bi bi-search"></i></span>
+          <input type="text" name="q" class="form-control" placeholder="{% trans 'Rechercher un article...' %}" value="{{ search_query }}">
+          <select name="status" class="form-select" style="max-width: 120px;" onchange="this.form.submit()">
+            <option value="">{% trans 'Tous' %}</option>
+            <option value="draft" {% if current_status == 'draft' %}selected{% endif %}>{% trans 'Brouillon' %}</option>
+            <option value="review" {% if current_status == 'review' %}selected{% endif %}>{% trans 'Révision' %}</option>
+            <option value="published" {% if current_status == 'published' %}selected{% endif %}>{% trans 'Publié' %}</option>
+            <option value="archived" {% if current_status == 'archived' %}selected{% endif %}>{% trans 'Archivé' %}</option>
+          </select>
+          {% if search_query or current_status %}<a href="?" class="btn btn-outline-secondary">{% trans 'Effacer' %}</a>{% endif %}
+        </div>
       </form>
+      <div class="text-muted small">{{ articles|length }} {% trans 'article(s)' %}</div>
     </div>
 
-    <div class="ireg-card p-0">
-      <table class="table table-hover mb-0 align-middle">
-        <thead class="table-light">
+    <div class="mng-table-wrap">
+      <table class="mng-table">
+        <thead>
           <tr>
-            <th class="ps-3">{% trans "Titre" %}</th>
-            <th>{% trans "Categorie" %}</th>
-            <th>{% trans "Statut" %}</th>
-            <th>{% trans "Auteur" %}</th>
-            <th>{% trans "Cree le" %}</th>
-            <th class="text-end pe-3">{% trans "Actions" %}</th>
+            <th>{% trans 'Titre' %}</th>
+            <th>{% trans 'Catégorie' %}</th>
+            <th>{% trans 'Statut' %}</th>
+            <th>{% trans 'Auteur' %}</th>
+            <th>{% trans 'Créé le' %}</th>
+            <th class="text-end">{% trans 'Actions' %}</th>
           </tr>
         </thead>
         <tbody>
           {% for article in articles %}
           <tr>
-            <td class="ps-3 fw-semibold">{{ article.title|truncatechars:60 }}</td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                {% if article.image %}<img src="{{ article.image.url }}" alt="" class="mng-table-thumb">{% else %}<div class="mng-table-thumb-placeholder"><i class="bi bi-image"></i></div>{% endif %}
+                <span class="mng-row-title">{{ article.title|truncatechars:60 }}</span>
+              </div>
+            </td>
             <td><span class="badge bg-ireg-secondary-subtle text-ireg-primary">{{ article.get_category_display }}</span></td>
             <td>
-              {% if article.status == 'published' %}<span class="badge bg-success">{{ article.get_status_display }}</span>
-              {% elif article.status == 'review' %}<span class="badge bg-info">{{ article.get_status_display }}</span>
-              {% elif article.status == 'draft' %}<span class="badge bg-warning text-dark">{{ article.get_status_display }}</span>
-              {% else %}<span class="badge bg-secondary">{{ article.get_status_display }}</span>{% endif %}
+              {% if article.status == 'published' %}<span class="mng-status mng-status--green">{{ article.get_status_display }}</span>
+              {% elif article.status == 'review' %}<span class="mng-status mng-status--blue">{{ article.get_status_display }}</span>
+              {% elif article.status == 'draft' %}<span class="mng-status mng-status--amber">{{ article.get_status_display }}</span>
+              {% else %}<span class="mng-status mng-status--gray">{{ article.get_status_display }}</span>{% endif %}
             </td>
             <td class="small">{{ article.display_author }}</td>
             <td class="small text-muted">{{ article.created_at|date:"d M Y" }}</td>
-            <td class="text-end pe-3">
-              <a href="{% url 'manage:article_edit' article.pk %}" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-pencil"></i>
-              </a>
+            <td class="text-end">
+              <div class="mng-actions">
+                <a href="{% url 'manage:article_edit' article.pk %}" class="mng-action-btn" title="{% trans 'Modifier' %}"><i class="bi bi-pencil"></i></a>
+                <a href="{% url 'manage:article_delete' article.pk %}" class="mng-action-btn danger" title="{% trans 'Supprimer' %}"><i class="bi bi-trash"></i></a>
+              </div>
             </td>
           </tr>
           {% empty %}
-          <tr><td colspan="6" class="text-center text-muted py-4">{% trans "Aucun article." %}</td></tr>
+          <tr><td colspan="6" class="mng-empty"><i class="bi bi-newspaper"></i>{% trans 'Aucun article.' %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
   </div>
-</section>
+</div>
 {% endblock %}

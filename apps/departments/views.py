@@ -1,7 +1,7 @@
 ﻿from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404
 
-from .models import Department, Laboratory
+from .models import Department, Laboratory, Service
 
 
 def index(request):
@@ -20,3 +20,15 @@ def laboratory_detail(request, slug):
     """Page detail d'un laboratoire (MF04)."""
     lab = get_object_or_404(Laboratory, slug=slug, is_active=True)
     return render(request, "departments/laboratory_detail.html", {"laboratory": lab})
+
+
+def service_list(request):
+    """Liste des services."""
+    services = Service.objects.filter(is_active=True).select_related("department", "laboratory")
+    return render(request, "departments/service_list.html", {"services": services})
+
+
+def service_detail(request, slug):
+    """Page detail d'un service."""
+    service = get_object_or_404(Service, slug=slug, is_active=True)
+    return render(request, "departments/service_detail.html", {"service": service})

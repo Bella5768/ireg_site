@@ -1,0 +1,163 @@
+{% extends "manage/base_manage.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Tableau de bord" %} | {{ SITE.name }}{% endblock %}
+{% block page_title %}{% trans "Tableau de bord" %}{% endblock %}
+
+{% block content %}
+<div class="mng-dashboard-hero mb-4">
+  <div class="mng-dashboard-hero-body">
+    <h2 class="mng-dashboard-hero-title">{% trans "Bienvenue dans le back-office" %}, {{ request.user.get_full_name|default:request.user.email }}</h2>
+    <p class="mng-dashboard-hero-subtitle mb-0">{% trans "Gérez les contenus, les publications, les projets et la structure de l'IREG." %}</p>
+  </div>
+  <div class="mng-dashboard-hero-icon">
+    <i class="bi bi-speedometer2"></i>
+  </div>
+</div>
+
+<h5 class="mng-section-title"><i class="bi bi-grid-3x3-gap me-2 text-ireg-primary"></i>{% trans "Vue d'ensemble" %}</h5>
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:article_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-warning-subtle text-warning"><i class="bi bi-newspaper"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.articles }}</div>
+        <div class="mng-stat-label">{% trans "Articles" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:publication_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-info-subtle text-info"><i class="bi bi-journal-text"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.publications }}</div>
+        <div class="mng-stat-label">{% trans "Publications" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:project_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-primary-subtle text-primary"><i class="bi bi-geo-alt"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.projects }}</div>
+        <div class="mng-stat-label">{% trans "Projets" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:event_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-success-subtle text-success"><i class="bi bi-calendar-event"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.events }}</div>
+        <div class="mng-stat-label">{% trans "Événements" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:document_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-secondary-subtle text-secondary"><i class="bi bi-collection"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.documents }}</div>
+        <div class="mng-stat-label">{% trans "Documents" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:partner_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-danger-subtle text-danger"><i class="bi bi-people"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.partners }}</div>
+        <div class="mng-stat-label">{% trans "Partenaires" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:department_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-primary-subtle" style="color: var(--ireg-primary) !important;"><i class="bi bi-diagram-3"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.departments }}</div>
+        <div class="mng-stat-label">{% trans "Départements" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:laboratory_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-success-subtle text-success"><i class="bi bi-flask"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.laboratories }}</div>
+        <div class="mng-stat-label">{% trans "Laboratoires" %}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <a href="{% url 'manage:service_list' %}" class="mng-stat-card">
+      <div class="mng-stat-icon bg-warning-subtle text-warning"><i class="bi bi-briefcase"></i></div>
+      <div>
+        <div class="mng-stat-value">{{ stats.services }}</div>
+        <div class="mng-stat-label">{% trans "Services" %}</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="mng-panel">
+      <div class="mng-panel-head">
+        <h5 class="mng-panel-title"><i class="bi bi-clock-history me-2 text-ireg-primary"></i>{% trans "Actualités récentes" %}</h5>
+        <a href="{% url 'manage:article_list' %}" class="btn btn-sm btn-outline-ireg-primary">{% trans "Voir tout" %}</a>
+      </div>
+      <div class="mng-panel-body p-0">
+        <div class="mng-table-wrap">
+          <table class="mng-table">
+            <tbody>
+              {% for article in recent_articles %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ article.title }}</div>
+                  <div class="small text-muted">{{ article.get_status_display }} · {{ article.created_at|date:"d M Y" }}</div>
+                </td>
+                <td class="text-end">
+                  <a href="{% url 'manage:article_edit' article.id %}" class="mng-action-btn"><i class="bi bi-pencil"></i></a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="2" class="mng-empty">{% trans "Aucun article." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="mng-panel">
+      <div class="mng-panel-head">
+        <h5 class="mng-panel-title"><i class="bi bi-envelope me-2 text-ireg-primary"></i>{% trans "Messages récents" %}</h5>
+        <a href="{% url 'manage:contact_list' %}" class="btn btn-sm btn-outline-ireg-primary">{% trans "Voir tout" %}</a>
+      </div>
+      <div class="mng-panel-body p-0">
+        <div class="mng-table-wrap">
+          <table class="mng-table">
+            <tbody>
+              {% for contact in recent_contacts %}
+              <tr class="{% if not contact.is_read %}table-warning{% endif %}">
+                <td>
+                  <div class="fw-semibold">{{ contact.full_name }}</div>
+                  <div class="small text-muted">{{ contact.get_request_type_display }} · {{ contact.created_at|date:"d M Y" }}</div>
+                </td>
+                <td class="text-end">
+                  <a href="{% url 'manage:contact_detail' contact.id %}" class="mng-action-btn"><i class="bi bi-eye"></i></a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="2" class="mng-empty">{% trans "Aucun message." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

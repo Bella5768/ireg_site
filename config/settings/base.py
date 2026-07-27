@@ -178,6 +178,14 @@ AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
 ]
 
+# Back-office login
+LOGIN_URL = "/fr/manage/login/"
+LOGOUT_REDIRECT_URL = "/fr/manage/login/"
+
+# Messages : tag Bootstrap pour les erreurs
+from django.contrib.messages import constants as message_constants  # noqa: E402
+MESSAGE_TAGS = {message_constants.ERROR: "danger"}
+
 # RGAUTH03 - mot de passe min 10 caracteres
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

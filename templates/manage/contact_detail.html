@@ -1,0 +1,51 @@
+{% extends "manage/base_manage.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }} | {{ SITE.name }}{% endblock %}
+{% block page_title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="mng-panel">
+      <div class="mng-panel-head">
+        <h5 class="mng-panel-title"><i class="bi bi-envelope me-2 text-ireg-primary"></i>{{ message.get_request_type_display }}</h5>
+        <span class="small text-muted">{{ message.created_at|date:"d M Y H:i" }}</span>
+      </div>
+      <div class="mng-panel-body">
+        <div class="row g-3 mb-4">
+          <div class="col-md-6"><label class="small text-muted">{% trans 'Nom' %}</label><div class="fw-semibold">{{ message.full_name }}</div></div>
+          <div class="col-md-6"><label class="small text-muted">{% trans 'Email' %}</label><div class="fw-semibold"><a href="mailto:{{ message.email }}">{{ message.email }}</a></div></div>
+          <div class="col-md-6"><label class="small text-muted">{% trans 'Organisation' %}</label><div class="fw-semibold">{{ message.organisation|default:'-' }}</div></div>
+          <div class="col-md-6"><label class="small text-muted">{% trans 'Adresse IP' %}</label><div class="fw-semibold">{{ message.ip_address|default:'-' }}</div></div>
+        </div>
+        <label class="small text-muted">{% trans 'Message' %}</label>
+        <div class="p-3 rounded-3 bg-light border" style="white-space: pre-wrap;">{{ message.message }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="mng-panel">
+      <div class="mng-panel-head"><h5 class="mng-panel-title">{% trans 'Actions' %}</h5></div>
+      <div class="mng-panel-body d-grid gap-2">
+        <a href="{% url 'manage:contact_toggle_archive' message.id %}" class="btn btn-outline-secondary">
+          <i class="bi bi-archive me-1"></i>
+          {% if message.is_archived %}{% trans 'Désarchiver' %}{% else %}{% trans 'Archiver' %}{% endif %}
+        </a>
+        <a href="{% url 'manage:contact_delete' message.id %}" class="btn btn-outline-danger">
+          <i class="bi bi-trash me-1"></i>{% trans 'Supprimer' %}
+        </a>
+        <a href="{% url 'manage:contact_list' %}" class="btn btn-light"><i class="bi bi-arrow-left me-1"></i>{% trans 'Retour' %}</a>
+      </div>
+    </div>
+    <div class="mng-panel mt-3">
+      <div class="mng-panel-body">
+        <div class="small text-muted">{% trans 'Statut' %}</div>
+        <div class="mt-1">
+          {% if message.is_read %}<span class="mng-status mng-status--gray">{% trans 'Lu' %}</span>{% else %}<span class="mng-status mng-status--amber">{% trans 'Non lu' %}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

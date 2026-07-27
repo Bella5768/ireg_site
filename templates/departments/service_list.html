@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Services" %} | {{ SITE.name }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with ph_icon="bi-briefcase" ph_eyebrow=_("Structure") ph_title=_("Services de l'IREG") ph_subtitle=_("Les services rattachés aux départements et laboratoires.") ph_crumb=_("Services") %}
+
+<section class="py-5 ireg-bg-soft">
+  <div class="container">
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="{{ forloop.counter0 }}00">
+        <article class="ireg-card h-100">
+          <div class="p-4 d-flex flex-column h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="ireg-dept-code-badge">{{ service.code }}</div>
+              <div>
+                <h5 class="fw-bold mb-0"><a href="{{ service.get_absolute_url }}" class="text-decoration-none text-reset stretched-link">{{ service.name }}</a></h5>
+                <div class="text-ireg-primary small fw-semibold">{{ service.department.name }}</div>
+              </div>
+            </div>
+            <p class="text-muted small mb-4 flex-grow-1">{{ service.description|default:_("Description en cours de rédaction.")|truncatewords:24 }}</p>
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+              <a href="{{ service.get_absolute_url }}" class="btn btn-sm btn-ireg-primary">
+                {% trans "Découvrir" %} <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="ireg-empty"><i class="bi bi-briefcase"></i>{% trans "Aucun service enregistré." %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -70,7 +70,7 @@ def create_institution():
         body="direction",
         role="Directeur General",
         defaults={
-            "full_name": "Dr. Alpha Oumar Barry",
+            "full_name": "Dr. Mamadou Bhoye Bah",
             "matricule": "DG-001",
             "order": 1,
         }
@@ -79,8 +79,8 @@ def create_institution():
     User.objects.get_or_create(
         email="dg@ireg.edu.gn",
         defaults={
-            "first_name": "Alpha Oumar",
-            "last_name": "Barry",
+            "first_name": "Mamadou Bhoye",
+            "last_name": "Bah",
             "role": "DG",
             "is_staff": True,
             "is_superuser": True,

@@ -1,0 +1,2439 @@
+# Traductions IREG (en).
+# Genere par tools/i18n_tools.py (sans GNU gettext).
+msgid ""
+msgstr ""
+"Project-Id-Version: IREG 1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: templates/manage/list.html
+msgid "%(total)s enregistrement(s)"
+msgstr "%(total)s record(s)"
+
+#: apps/accounts/models.py
+msgid "2FA active"
+msgstr "2FA enabled"
+
+#: templates/core/home.html
+msgid "5 juillet 2024"
+msgstr "5 July 2024"
+
+#: apps/partners/models.py
+#: apps/projects/models.py
+msgid "A la une (accueil)"
+msgstr "Featured (home page)"
+
+#: templates/partials/footer.html
+#: templates/partials/navbar.html
+msgid "A propos"
+msgstr "About"
+
+#: templates/departments/detail.html
+#: templates/departments/laboratory_detail.html
+#: templates/departments/service_detail.html
+#: templates/events/detail.html
+#: templates/library/detail.html
+#: templates/news/detail.html
+msgid "Accueil"
+msgstr "Home"
+
+#: templates/manage/forbidden.html
+msgid "Accès refusé"
+msgstr "Access denied"
+
+#: templates/manage/list.html
+#: apps/accounts/manage_views.py
+#: apps/departments/models.py
+#: apps/partners/models.py
+msgid "Actif"
+msgstr "Active"
+
+#: apps/audit/models.py
+msgid "Action"
+msgstr "Action"
+
+#: templates/accounts/article_list.html
+#: templates/manage/contact_detail.html
+#: templates/manage/list.html
+msgid "Actions"
+msgstr "Actions"
+
+#: apps/news/models.py
+msgid "Actualites"
+msgstr "News"
+
+#: templates/manage/base_manage.html
+#: templates/news/detail.html
+#: templates/news/index.html
+#: templates/partials/navbar.html
+#: apps/accounts/views.py
+msgid "Actualités"
+msgstr "News"
+
+#: templates/manage/dashboard.html
+msgid "Actualités récentes"
+msgstr "Recent news"
+
+#: templates/accounts/dashboard.html
+#: templates/manage/base_manage.html
+msgid "Admin Django"
+msgstr "Django admin"
+
+#: templates/manage/base_manage.html
+#: apps/accounts/models.py
+msgid "Administration"
+msgstr "Administration"
+
+#: templates/contact/index.html
+msgid "Adresse"
+msgstr "Address"
+
+#: templates/manage/contact_detail.html
+#: apps/audit/models.py
+#: apps/contact/models.py
+msgid "Adresse IP"
+msgstr "IP address"
+
+#: templates/contact/index.html
+#: apps/accounts/models.py
+#: apps/contact/models.py
+msgid "Adresse email"
+msgstr "Email address"
+
+#: templates/core/home.html
+#: templates/events/detail.html
+#: templates/events/index.html
+#: templates/partials/navbar.html
+msgid "Agenda"
+msgstr "Events"
+
+#: templates/events/index.html
+msgid "Agenda scientifique"
+msgstr "Scientific calendar"
+
+#: templates/media_library/index.html
+#: templates/media_library/upload.html
+msgid "Ajouter un media"
+msgstr "Add media"
+
+#: templates/core/home.html
+msgid "Ancrage africain"
+msgstr "African roots"
+
+#: apps/institution/models.py
+#: apps/library/models.py
+#: apps/publications/models.py
+msgid "Annee"
+msgstr "Year"
+
+#: templates/manage/confirm_delete.html
+#: templates/manage/form.html
+msgid "Annuler"
+msgstr "Cancel"
+
+#: templates/library/detail.html
+#: templates/publications/detail.html
+#: templates/publications/index.html
+#: apps/accounts/manage_views.py
+msgid "Année"
+msgstr "Year"
+
+#: apps/contact/models.py
+#: apps/core/models.py
+msgid "Archive"
+msgstr "Archived"
+
+#: templates/manage/contact_detail.html
+msgid "Archiver"
+msgstr "Archive"
+
+#: templates/accounts/article_list.html
+msgid "Archivé"
+msgstr "Archived"
+
+#: templates/manage/list.html
+msgid "Archivés"
+msgstr "Archived"
+
+#: templates/publications/index.html
+#: apps/accounts/views.py
+#: apps/news/models.py
+#: apps/publications/models.py
+msgid "Article"
+msgstr "Article"
+
+#: apps/accounts/views.py
+msgid "Article créé avec succès."
+msgstr "Article created successfully."
+
+#: apps/accounts/views.py
+msgid "Article mis à jour."
+msgstr "Article updated."
+
+#: apps/accounts/views.py
+msgid "Article supprimé."
+msgstr "Article deleted."
+
+#: templates/accounts/article_list.html
+#: templates/accounts/dashboard.html
+#: templates/manage/dashboard.html
+msgid "Articles"
+msgstr "Articles"
+
+#: templates/accounts/dashboard.html
+msgid "Articles en brouillon"
+msgstr "Draft articles"
+
+#: templates/accounts/dashboard.html
+msgid "Articles en revision"
+msgstr "Articles under review"
+
+#: templates/core/home.html
+msgid "Articles publiés en 2025"
+msgstr "Articles published in 2025"
+
+#: templates/accounts/dashboard.html
+msgid "Articles recents"
+msgstr "Recent articles"
+
+#: templates/publications/index.html
+msgid "Articles, rapports, thèses et communications de l'IREG."
+msgstr "IREG articles, reports, theses and conference papers."
+
+#: templates/accounts/article_list.html
+#: templates/accounts/dashboard.html
+#: templates/manage/dashboard.html
+msgid "Aucun article."
+msgstr "No articles."
+
+#: templates/departments/laboratory_detail.html
+msgid "Aucun chercheur rattaché."
+msgstr "No affiliated researcher."
+
+#: templates/library/index.html
+msgid "Aucun document disponible."
+msgstr "No documents available."
+
+#: templates/institution/index.html
+msgid "Aucun document enregistré."
+msgstr "No documents recorded."
+
+#: templates/institution/index.html
+msgid "Aucun décret enregistré."
+msgstr "No decrees recorded."
+
+#: templates/departments/index.html
+msgid "Aucun département enregistré."
+msgstr "No departments recorded."
+
+#: templates/manage/list.html
+msgid "Aucun enregistrement."
+msgstr "No records."
+
+#: templates/departments/detail.html
+msgid "Aucun laboratoire rattaché."
+msgstr "No affiliated laboratory."
+
+#: templates/media_library/index.html
+msgid "Aucun media."
+msgstr "No media."
+
+#: templates/institution/index.html
+msgid "Aucun membre enregistré."
+msgstr "No members recorded."
+
+#: templates/accounts/dashboard.html
+#: templates/manage/dashboard.html
+msgid "Aucun message."
+msgstr "No messages."
+
+#: templates/core/home.html
+#: templates/partners/index.html
+msgid "Aucun partenaire enregistré."
+msgstr "No partners recorded."
+
+#: templates/projects/index.html
+msgid "Aucun projet enregistré."
+msgstr "No projects recorded."
+
+#: templates/core/home.html
+msgid "Aucun projet mis en avant pour le moment."
+msgstr "No featured projects yet."
+
+#: templates/departments/service_list.html
+msgid "Aucun service enregistré."
+msgstr "No services recorded."
+
+#: templates/core/home.html
+#: templates/events/index.html
+msgid "Aucun événement à venir."
+msgstr "No upcoming events."
+
+#: templates/core/home.html
+msgid "Aucune actualité publiée pour le moment."
+msgstr "No news published yet."
+
+#: templates/news/index.html
+msgid "Aucune actualité publiée."
+msgstr "No news published."
+
+#: templates/library/detail.html
+msgid "Aucune description."
+msgstr "No description."
+
+#: templates/institution/index.html
+msgid "Aucune entrée historique enregistrée."
+msgstr "No historical entries recorded."
+
+#: templates/core/home.html
+msgid "Aucune publication indexée pour le moment."
+msgstr "No indexed publications yet."
+
+#: templates/publications/index.html
+msgid "Aucune publication indexée."
+msgstr "No indexed publications."
+
+#: templates/accounts/article_list.html
+#: templates/library/detail.html
+#: apps/news/models.py
+msgid "Auteur"
+msgstr "Author"
+
+#: apps/library/models.py
+msgid "Auteur / source"
+msgstr "Author / source"
+
+#: templates/library/detail.html
+msgid "Auteur inconnu"
+msgstr "Unknown author"
+
+#: apps/publications/models.py
+msgid "Auteurs"
+msgstr "Authors"
+
+#: apps/events/models.py
+#: apps/institution/models.py
+#: apps/library/models.py
+msgid "Autre"
+msgstr "Other"
+
+#: apps/accounts/models.py
+msgid "Avatar"
+msgstr "Avatar"
+
+#: apps/departments/models.py
+msgid "Axes de recherche"
+msgstr "Research areas"
+
+#: templates/manage/base_manage.html
+#: templates/manage/login.html
+msgid "Back-office"
+msgstr "Back office"
+
+#: apps/library/models.py
+msgid "Bibliotheque"
+msgstr "Library"
+
+#: templates/library/detail.html
+#: templates/library/index.html
+#: templates/manage/base_manage.html
+#: templates/partials/footer.html
+#: templates/partials/navbar.html
+#: apps/accounts/manage_views.py
+msgid "Bibliothèque"
+msgstr "Library"
+
+#: templates/library/index.html
+msgid "Bibliothèque numérique"
+msgstr "Digital library"
+
+#: templates/manage/dashboard.html
+msgid "Bienvenue dans le back-office"
+msgstr "Welcome to the back office"
+
+#: templates/accounts/dashboard.html
+msgid "Bienvenue sur le back-office IREG"
+msgstr "Welcome to the IREG back office"
+
+#: apps/accounts/models.py
+msgid "Biographie"
+msgstr "Biography"
+
+#: apps/institution/models.py
+msgid "Biographie courte"
+msgstr "Short biography"
+
+#: templates/accounts/article_list.html
+#: apps/core/models.py
+msgid "Brouillon"
+msgstr "Draft"
+
+#: apps/projects/models.py
+msgid "Budget (GNF)"
+msgstr "Budget (GNF)"
+
+#: templates/institution/index.html
+msgid "Cadre légal"
+msgstr "Legal framework"
+
+#: templates/core/home.html
+msgid "Cadres et chercheurs"
+msgstr "Staff and researchers"
+
+#: templates/core/home.html
+msgid "Calendrier complet"
+msgstr "Full calendar"
+
+#: templates/projects/index.html
+msgid "Carte des projets"
+msgstr "Project map"
+
+#: apps/library/models.py
+#: apps/news/models.py
+#: apps/partners/models.py
+msgid "Categorie"
+msgstr "Category"
+
+#: templates/accounts/article_form.html
+#: templates/accounts/article_list.html
+#: templates/library/detail.html
+#: templates/library/index.html
+#: apps/accounts/manage_views.py
+msgid "Catégorie"
+msgstr "Category"
+
+#: apps/accounts/manage_views.py
+msgid "Cet élément n'existe plus (il a probablement déjà été supprimé)."
+msgstr "This item no longer exists (it has probably already been deleted)."
+
+#: apps/departments/models.py
+msgid "Chef de departement"
+msgstr "Head of department"
+
+#: templates/departments/detail.html
+msgid "Chef de département"
+msgstr "Head of department"
+
+#: templates/departments/laboratory_detail.html
+msgid "Chef de laboratoire"
+msgstr "Head of laboratory"
+
+#: apps/projects/models.py
+msgid "Chef de projet"
+msgstr "Project leader"
+
+#: templates/institution/index.html
+#: apps/accounts/models.py
+msgid "Chercheur"
+msgstr "Researcher"
+
+#: apps/departments/models.py
+msgid "Chercheurs associes"
+msgstr "Associated researchers"
+
+#: templates/departments/index.html
+msgid "Cinq départements scientifiques couvrant les domaines clés de l'environnement."
+msgstr "Five scientific departments covering the key environmental fields."
+
+#: templates/accounts/article_form.html
+msgid "Citation"
+msgstr "Citation"
+
+#: apps/publications/models.py
+msgid "Citation (APA)"
+msgstr "Citation (APA)"
+
+#: templates/partners/index.html
+msgid "Collaboration"
+msgstr "Collaboration"
+
+#: templates/core/home.html
+msgid "Collaborons ensemble"
+msgstr "Let's work together"
+
+#: apps/events/models.py
+msgid "Colloque"
+msgstr "Symposium"
+
+#: templates/publications/index.html
+#: apps/accounts/models.py
+msgid "Communication"
+msgstr "Conference paper"
+
+#: apps/publications/models.py
+msgid "Communication (colloque)"
+msgstr "Conference paper"
+
+#: apps/events/models.py
+msgid "Conference"
+msgstr "Conference"
+
+#: templates/manage/confirm_delete.html
+msgid "Confirmer la suppression"
+msgstr "Confirm deletion"
+
+#: templates/events/index.html
+msgid "Conférences, colloques, formations et soutenances de l'IREG."
+msgstr "IREG conferences, symposia, training sessions and thesis defences."
+
+#: templates/manage/login.html
+#: apps/audit/models.py
+msgid "Connexion"
+msgstr "Log in"
+
+#: templates/institution/index.html
+#: apps/institution/models.py
+msgid "Conseil Scientifique"
+msgstr "Scientific Council"
+
+#: templates/institution/index.html
+#: apps/institution/models.py
+msgid "Conseil d'Administration"
+msgstr "Board of Directors"
+
+#: templates/contact/index.html
+#: templates/partials/footer.html
+#: templates/partials/navbar.html
+msgid "Contact"
+msgstr "Contact"
+
+#: templates/contact/index.html
+msgid "Contactez l'IREG"
+msgstr "Contact IREG"
+
+#: templates/accounts/article_form.html
+#: apps/news/models.py
+msgid "Contenu"
+msgstr "Content"
+
+#: templates/manage/base_manage.html
+msgid "Contenus éditoriaux"
+msgstr "Editorial content"
+
+#: apps/partners/models.py
+msgid "Convention"
+msgstr "Agreement"
+
+#: apps/partners/models.py
+msgid "Conventions"
+msgstr "Agreements"
+
+#: templates/contact/index.html
+msgid "Coordonnées"
+msgstr "Contact details"
+
+#: apps/departments/models.py
+msgid "Couleur (hex)"
+msgstr "Colour (hex)"
+
+#: apps/audit/models.py
+msgid "Creation"
+msgstr "Creation"
+
+#: apps/core/models.py
+msgid "Cree le"
+msgstr "Created on"
+
+#: apps/publications/models.py
+msgid "Cree par"
+msgstr "Created by"
+
+#: templates/manage/form.html
+msgid "Créer"
+msgstr "Create"
+
+#: templates/accounts/article_list.html
+msgid "Créé le"
+msgstr "Created on"
+
+#: templates/core/home.html
+msgid "Créé par le décret D/2024/0134 du 5 juillet 2024, l'IREG est issu de la fusion du CERE, du CREGED, du Programme MAB et de l'Herbier National de Guinée. Il porte cinq départements et dix laboratoires couvrant l'ensemble des enjeux environnementaux du pays."
+msgstr "Created by decree D/2024/0134 of 5 July 2024, IREG results from the merger of CERE, CREGED, the MAB Programme and the National Herbarium of Guinea. It comprises five departments and ten laboratories covering all of the country's environmental challenges."
+
+#: apps/library/models.py
+msgid "DOCX"
+msgstr "DOCX"
+
+#: apps/publications/models.py
+msgid "DOI"
+msgstr "DOI"
+
+#: templates/accounts/dashboard.html
+#: templates/media_library/index.html
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: apps/partners/models.py
+msgid "Date d'echeance"
+msgstr "Expiry date"
+
+#: apps/projects/models.py
+msgid "Date de debut"
+msgstr "Start date"
+
+#: apps/projects/models.py
+msgid "Date de fin"
+msgstr "End date"
+
+#: apps/news/models.py
+msgid "Date de publication"
+msgstr "Publication date"
+
+#: apps/institution/models.py
+#: apps/partners/models.py
+msgid "Date de signature"
+msgstr "Signature date"
+
+#: apps/institution/models.py
+msgid "Date precise"
+msgstr "Exact date"
+
+#: apps/events/models.py
+msgid "Debut"
+msgstr "Start"
+
+#: apps/audit/models.py
+msgid "Deconnexion"
+msgstr "Log out"
+
+#: apps/institution/models.py
+msgid "Decret"
+msgstr "Decree"
+
+#: apps/library/models.py
+msgid "Decret / texte reglementaire"
+msgstr "Decree / regulatory text"
+
+#: apps/institution/models.py
+msgid "Decrets"
+msgstr "Decrees"
+
+#: apps/departments/models.py
+#: apps/projects/models.py
+#: apps/publications/models.py
+msgid "Departement"
+msgstr "Department"
+
+#: apps/departments/models.py
+msgid "Departements"
+msgstr "Departments"
+
+#: apps/accounts/models.py
+msgid "Derniere IP"
+msgstr "Last IP"
+
+#: templates/core/home.html
+msgid "Dernières actualités"
+msgstr "Latest news"
+
+#: templates/news/index.html
+msgid "Dernières nouvelles, événements et annonces de l'IREG."
+msgstr "Latest IREG news, events and announcements."
+
+#: templates/core/home.html
+msgid "Dernières publications"
+msgstr "Latest publications"
+
+#: templates/library/detail.html
+#: templates/media_library/upload.html
+#: apps/audit/models.py
+#: apps/departments/models.py
+#: apps/events/models.py
+#: apps/institution/models.py
+msgid "Description"
+msgstr "Description"
+
+#: apps/partners/models.py
+msgid "Description courte"
+msgstr "Short description"
+
+#: apps/projects/models.py
+msgid "Description de la zone"
+msgstr "Area description"
+
+#: templates/departments/index.html
+#: templates/departments/service_list.html
+msgid "Description en cours de rédaction."
+msgstr "Description being written."
+
+#: apps/partners/models.py
+msgid "Description longue"
+msgstr "Long description"
+
+#: apps/departments/models.py
+#: apps/projects/models.py
+msgid "Description scientifique"
+msgstr "Scientific description"
+
+#: templates/core/home.html
+#: templates/publications/index.html
+msgid "Diffusion scientifique"
+msgstr "Scientific dissemination"
+
+#: templates/institution/index.html
+msgid "Directeur Général"
+msgstr "Director General"
+
+#: templates/institution/index.html
+msgid "Directeur Général de l'IREG"
+msgstr "Director General of IREG"
+
+#: templates/institution/index.html
+msgid "Direction"
+msgstr "Management"
+
+#: apps/institution/models.py
+msgid "Direction Generale"
+msgstr "General Management"
+
+#: templates/institution/index.html
+msgid "Direction Générale"
+msgstr "General Management"
+
+#: apps/accounts/manage_views.py
+#: apps/library/models.py
+#: apps/media_library/models.py
+msgid "Document"
+msgstr "Document"
+
+#: apps/partners/models.py
+msgid "Document PDF"
+msgstr "PDF document"
+
+#: apps/institution/models.py
+msgid "Document institutionnel"
+msgstr "Institutional document"
+
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: templates/media_library/index.html
+#: apps/accounts/manage_views.py
+msgid "Documents"
+msgstr "Documents"
+
+#: templates/institution/index.html
+#: apps/accounts/manage_views.py
+#: apps/institution/models.py
+msgid "Documents institutionnels"
+msgstr "Institutional documents"
+
+#: apps/accounts/manage_views.py
+#: apps/departments/models.py
+msgid "Domaine"
+msgstr "Field"
+
+#: apps/library/models.py
+msgid "Donnees"
+msgstr "Data"
+
+#: templates/library/index.html
+msgid "Données"
+msgstr "Data"
+
+#: templates/institution/index.html
+msgid "Dr. Mamadou Bhoye Bah"
+msgstr "Dr. Mamadou Bhoye Bah"
+
+#: templates/events/detail.html
+#: apps/accounts/manage_views.py
+msgid "Début"
+msgstr "Start"
+
+#: templates/manage/base_manage.html
+msgid "Déconnexion"
+msgstr "Log out"
+
+#: templates/departments/index.html
+#: templates/departments/service_list.html
+msgid "Découvrir"
+msgstr "Discover"
+
+#: templates/core/home.html
+msgid "Découvrir l'IREG"
+msgstr "Discover IREG"
+
+#: templates/library/index.html
+#: apps/accounts/manage_views.py
+msgid "Décret"
+msgstr "Decree"
+
+#: templates/core/home.html
+msgid "Décret D/2024/0134"
+msgstr "Decree D/2024/0134"
+
+#: templates/manage/base_manage.html
+#: apps/accounts/manage_views.py
+msgid "Décrets"
+msgstr "Decrees"
+
+#: templates/institution/index.html
+msgid "Décrets et textes réglementaires"
+msgstr "Decrees and regulatory texts"
+
+#: templates/projects/detail.html
+#: templates/projects/index.html
+#: templates/publications/detail.html
+#: apps/accounts/manage_views.py
+msgid "Département"
+msgstr "Department"
+
+#: templates/departments/detail.html
+#: templates/departments/index.html
+#: templates/departments/laboratory_detail.html
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: templates/partials/footer.html
+msgid "Départements"
+msgstr "Departments"
+
+#: templates/core/home.html
+#: templates/departments/index.html
+msgid "Départements de recherche"
+msgstr "Research departments"
+
+#: templates/manage/contact_detail.html
+msgid "Désarchiver"
+msgstr "Unarchive"
+
+#: templates/projects/detail.html
+#: templates/publications/detail.html
+msgid "Détails"
+msgstr "Details"
+
+#: apps/audit/models.py
+msgid "Echec de connexion"
+msgstr "Login failure"
+
+#: apps/accounts/models.py
+msgid "Editeur"
+msgstr "Editor"
+
+#: templates/accounts/article_list.html
+#: templates/manage/list.html
+msgid "Effacer"
+msgstr "Clear"
+
+#: templates/contact/index.html
+#: templates/manage/contact_detail.html
+#: templates/manage/login.html
+#: apps/accounts/manage_views.py
+#: apps/institution/models.py
+msgid "Email"
+msgstr "Email"
+
+#: apps/accounts/manage_views.py
+msgid "Email ou mot de passe incorrect, ou compte non autorisé."
+msgstr "Incorrect email or password, or unauthorised account."
+
+#: templates/projects/index.html
+#: apps/projects/models.py
+msgid "En cours"
+msgstr "Ongoing"
+
+#: apps/institution/models.py
+msgid "En fonction"
+msgstr "In office"
+
+#: apps/projects/models.py
+msgid "En preparation"
+msgstr "In preparation"
+
+#: templates/projects/index.html
+msgid "En préparation"
+msgstr "In preparation"
+
+#: apps/core/models.py
+msgid "En revision"
+msgstr "Under review"
+
+#: templates/core/home.html
+msgid "En savoir plus"
+msgstr "Learn more"
+
+#: templates/accounts/article_form.html
+#: templates/manage/form.html
+#: templates/media_library/upload.html
+msgid "Enregistrer"
+msgstr "Save"
+
+#: templates/institution/index.html
+msgid "Environnement"
+msgstr "Environment"
+
+#: templates/contact/index.html
+msgid "Envoyer le message"
+msgstr "Send message"
+
+#: templates/contact/index.html
+msgid "Envoyez-nous un message"
+msgstr "Send us a message"
+
+#: apps/departments/models.py
+msgid "Equipements disponibles"
+msgstr "Available equipment"
+
+#: templates/core/500.html
+msgid "Erreur interne du serveur"
+msgstr "Internal server error"
+
+#: templates/core/500.html
+msgid "Erreur serveur"
+msgstr "Server error"
+
+#: apps/institution/models.py
+msgid "Etape historique"
+msgstr "Historical milestone"
+
+#: apps/events/models.py
+#: apps/news/models.py
+msgid "Evenement"
+msgstr "Event"
+
+#: apps/events/models.py
+msgid "Evenements"
+msgstr "Events"
+
+#: templates/institution/index.html
+msgid "Excellence et validation scientifique"
+msgstr "Scientific excellence and validation"
+
+#: templates/core/home.html
+msgid "Excellence, méthode et publications indexées."
+msgstr "Excellence, methodology and indexed publications."
+
+#: apps/accounts/manage_views.py
+msgid "Expéditeur"
+msgstr "Sender"
+
+#: templates/accounts/article_form.html
+#: apps/news/models.py
+msgid "Extrait"
+msgstr "Excerpt"
+
+#: templates/media_library/upload.html
+#: apps/library/models.py
+#: apps/media_library/models.py
+msgid "Fichier"
+msgstr "File"
+
+#: apps/institution/models.py
+#: apps/publications/models.py
+msgid "Fichier PDF"
+msgstr "PDF file"
+
+#: templates/institution/index.html
+msgid "Fichier non disponible"
+msgstr "File unavailable"
+
+#: templates/library/index.html
+#: templates/projects/index.html
+#: templates/publications/index.html
+msgid "Filtrer"
+msgstr "Filter"
+
+#: templates/events/detail.html
+#: apps/events/models.py
+msgid "Fin"
+msgstr "End"
+
+#: apps/partners/models.py
+msgid "Financier"
+msgstr "Financial"
+
+#: apps/accounts/manage_views.py
+#: apps/institution/models.py
+msgid "Fonction"
+msgstr "Position"
+
+#: apps/events/models.py
+#: apps/news/models.py
+msgid "Formation"
+msgstr "Training"
+
+#: templates/manage/base_manage.html
+#: apps/accounts/manage_views.py
+#: apps/institution/models.py
+msgid "Gouvernance"
+msgstr "Governance"
+
+#: templates/projects/detail.html
+msgid "Guinée"
+msgstr "Guinea"
+
+#: templates/manage/dashboard.html
+msgid "Gérez les contenus, les publications, les projets et la structure de l'IREG."
+msgstr "Manage IREG content, publications, projects and structure."
+
+#: apps/media_library/models.py
+msgid "Hauteur"
+msgstr "Height"
+
+#: templates/institution/index.html
+#: templates/manage/base_manage.html
+#: apps/accounts/manage_views.py
+#: apps/institution/models.py
+msgid "Historique"
+msgstr "History"
+
+#: templates/contact/index.html
+msgid "Horaires"
+msgstr "Opening hours"
+
+#: apps/audit/models.py
+msgid "Horodatage"
+msgstr "Timestamp"
+
+#: apps/media_library/models.py
+msgid "ID video"
+msgstr "Video ID"
+
+#: apps/departments/models.py
+#: apps/institution/models.py
+msgid "Icone Bootstrap"
+msgstr "Bootstrap icon"
+
+#: apps/audit/models.py
+msgid "Identifiant"
+msgstr "Identifier"
+
+#: templates/core/home.html
+msgid "Ils nous font confiance"
+msgstr "They trust us"
+
+#: apps/events/models.py
+#: apps/library/models.py
+#: apps/media_library/models.py
+#: apps/projects/models.py
+msgid "Image"
+msgstr "Image"
+
+#: templates/accounts/article_form.html
+msgid "Image à la une"
+msgstr "Featured image"
+
+#: templates/media_library/upload.html
+msgid "Image, document ou video embed"
+msgstr "Image, document or embedded video"
+
+#: templates/media_library/index.html
+msgid "Images"
+msgstr "Images"
+
+#: templates/media_library/index.html
+msgid "Images, documents et videos"
+msgstr "Images, documents and videos"
+
+#: templates/manage/list.html
+msgid "Inactif"
+msgstr "Inactive"
+
+#: templates/contact/index.html
+#: apps/contact/models.py
+msgid "Information"
+msgstr "Information"
+
+#: templates/events/detail.html
+msgid "Informations"
+msgstr "Information"
+
+#: templates/core/home.html
+#: templates/institution/index.html
+msgid "Innovation"
+msgstr "Innovation"
+
+#: templates/events/detail.html
+#: templates/events/index.html
+#: apps/events/models.py
+msgid "Inscriptions ouvertes"
+msgstr "Registration open"
+
+#: apps/accounts/manage_views.py
+#: apps/institution/models.py
+msgid "Instance"
+msgstr "Body"
+
+#: templates/core/home.html
+msgid "Institut de Recherche en Environnement de Guinée"
+msgstr "Guinea Environmental Research Institute"
+
+#: templates/institution/index.html
+msgid "Institut de Recherche en Environnement de Guinée - Excellence scientifique au service de l'environnement."
+msgstr "Guinea Environmental Research Institute - Scientific excellence serving the environment."
+
+#: templates/institution/index.html
+#: templates/manage/base_manage.html
+#: templates/partials/footer.html
+msgid "Institution"
+msgstr "Institution"
+
+#: templates/core/home.html
+msgid "Institution publique de recherche"
+msgstr "Public research institution"
+
+#: templates/partials/footer.html
+msgid "Institution publique de recherche scientifique créée par le décret"
+msgstr "Public scientific research institution created by decree"
+
+#: apps/news/models.py
+#: apps/partners/models.py
+msgid "Institutionnel"
+msgstr "Institutional"
+
+#: templates/partners/index.html
+msgid "Institutions et organisations qui soutiennent la recherche de l'IREG."
+msgstr "Institutions and organisations supporting IREG research."
+
+#: apps/partners/models.py
+msgid "International"
+msgstr "International"
+
+#: templates/core/home.html
+msgid "Intégrité et responsabilité dans chaque projet."
+msgstr "Integrity and accountability in every project."
+
+#: apps/audit/models.py
+msgid "Journal d'audit"
+msgstr "Audit log"
+
+#: apps/audit/models.py
+msgid "Journaux d'audit"
+msgstr "Audit logs"
+
+#: templates/core/home.html
+msgid "L'IREG accompagne les institutions, chercheurs et acteurs de terrain dans la préservation de l'environnement guinéen."
+msgstr "IREG supports institutions, researchers and field stakeholders in preserving Guinea's environment."
+
+#: templates/core/home.html
+msgid "L'IREG contribue à la mise en œuvre de la politique nationale de recherche scientifique dans le domaine de l'environnement : biodiversité, climat, déchets, herbier national et aménagement du territoire."
+msgstr "IREG contributes to implementing the national scientific research policy in the environmental field: biodiversity, climate, waste, the national herbarium and land-use planning."
+
+#: templates/institution/index.html
+msgid "L'IREG place la recherche scientifique au cœur du développement durable en Guinée. Notre ambition est de produire des connaissances d'excellence au service de la préservation de l'environnement et du progrès des communautés."
+msgstr "IREG places scientific research at the heart of sustainable development in Guinea. Our ambition is to produce outstanding knowledge serving environmental preservation and community progress."
+
+#: templates/core/404.html
+msgid "La page demandee n'existe pas ou a ete deplacee."
+msgstr "The requested page does not exist or has been moved."
+
+#: templates/core/home.html
+msgid "La recherche environnementale<br>au service de la <span class=\"text-ireg-secondary\">Guinée</span>."
+msgstr "Environmental research<br>serving <span class=\"text-ireg-secondary\">Guinea</span>."
+
+#: apps/accounts/manage_views.py
+#: apps/departments/models.py
+#: apps/publications/models.py
+msgid "Laboratoire"
+msgstr "Laboratory"
+
+#: templates/departments/service_detail.html
+msgid "Laboratoire rattaché"
+msgstr "Affiliated laboratory"
+
+#: templates/departments/detail.html
+#: templates/departments/index.html
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: apps/accounts/manage_views.py
+#: apps/departments/models.py
+msgid "Laboratoires"
+msgstr "Laboratories"
+
+#: apps/media_library/models.py
+msgid "Largeur"
+msgstr "Width"
+
+#: apps/projects/models.py
+msgid "Latitude"
+msgstr "Latitude"
+
+#: templates/core/home.html
+msgid "Leader régional en recherche environnementale."
+msgstr "Regional leader in environmental research."
+
+#: templates/departments/service_list.html
+msgid "Les services rattachés aux départements et laboratoires."
+msgstr "Services attached to departments and laboratories."
+
+#: templates/accounts/article_form.html
+msgid "Lien"
+msgstr "Link"
+
+#: apps/events/models.py
+msgid "Lien inscription"
+msgstr "Registration link"
+
+#: templates/events/detail.html
+#: templates/projects/detail.html
+#: apps/events/models.py
+msgid "Lieu"
+msgstr "Location"
+
+#: templates/accounts/article_form.html
+msgid "Liste"
+msgstr "List"
+
+#: templates/publications/index.html
+msgid "Livre"
+msgstr "Book"
+
+#: apps/publications/models.py
+msgid "Livre / chapitre"
+msgstr "Book / chapter"
+
+#: apps/partners/models.py
+msgid "Logo"
+msgstr "Logo"
+
+#: apps/projects/models.py
+msgid "Longitude"
+msgstr "Longitude"
+
+#: templates/manage/contact_detail.html
+#: templates/manage/list.html
+#: apps/contact/models.py
+msgid "Lu"
+msgstr "Read"
+
+#: templates/contact/index.html
+#: templates/partials/footer.html
+msgid "Lun - Ven : 08h - 16h"
+msgstr "Mon - Fri: 8 am - 4 pm"
+
+#: apps/accounts/models.py
+#: apps/institution/models.py
+msgid "Matricule"
+msgstr "Staff number"
+
+#: apps/events/models.py
+msgid "Max participants"
+msgstr "Maximum participants"
+
+#: apps/media_library/models.py
+msgid "Media"
+msgstr "Media"
+
+#: apps/media_library/views.py
+msgid "Media ajoute avec succes."
+msgstr "Media added successfully."
+
+#: apps/media_library/views.py
+msgid "Media supprime."
+msgstr "Media deleted."
+
+#: templates/accounts/dashboard.html
+#: templates/media_library/index.html
+#: apps/media_library/models.py
+msgid "Mediatheque"
+msgstr "Media library"
+
+#: apps/accounts/manage_views.py
+msgid "Membre"
+msgstr "Member"
+
+#: apps/institution/models.py
+msgid "Membre de la gouvernance"
+msgstr "Governance member"
+
+#: templates/departments/index.html
+msgid "Membres"
+msgstr "Members"
+
+#: apps/accounts/manage_views.py
+msgid "Membres de la gouvernance"
+msgstr "Governance members"
+
+#: apps/publications/models.py
+msgid "Memoire de Master"
+msgstr "Master's dissertation"
+
+#: templates/contact/index.html
+#: templates/manage/contact_detail.html
+#: apps/accounts/manage_views.py
+#: apps/contact/models.py
+msgid "Message"
+msgstr "Message"
+
+#: apps/accounts/manage_views.py
+msgid "Message archivé."
+msgstr "Message archived."
+
+#: apps/accounts/manage_views.py
+#: apps/contact/models.py
+msgid "Message de contact"
+msgstr "Contact message"
+
+#: apps/accounts/manage_views.py
+msgid "Message désarchivé."
+msgstr "Message unarchived."
+
+#: templates/contact/success.html
+msgid "Message envoyé"
+msgstr "Message sent"
+
+#: templates/contact/success.html
+msgid "Message envoyé !"
+msgstr "Message sent!"
+
+#: templates/manage/base_manage.html
+#: apps/accounts/manage_views.py
+msgid "Messages"
+msgstr "Messages"
+
+#: templates/accounts/dashboard.html
+#: apps/accounts/manage_views.py
+#: apps/contact/models.py
+msgid "Messages de contact"
+msgstr "Contact messages"
+
+#: templates/accounts/dashboard.html
+msgid "Messages non lus"
+msgstr "Unread messages"
+
+#: templates/manage/dashboard.html
+msgid "Messages récents"
+msgstr "Recent messages"
+
+#: templates/accounts/article_form.html
+#: apps/news/models.py
+msgid "Meta description"
+msgstr "Meta description"
+
+#: templates/accounts/article_form.html
+#: apps/news/models.py
+msgid "Meta title"
+msgstr "Meta title"
+
+#: apps/audit/models.py
+msgid "Methode HTTP"
+msgstr "HTTP method"
+
+#: apps/audit/models.py
+msgid "Modification"
+msgstr "Update"
+
+#: apps/core/models.py
+msgid "Modifie le"
+msgstr "Modified on"
+
+#: templates/accounts/article_list.html
+#: templates/manage/list.html
+msgid "Modifier"
+msgstr "Edit"
+
+#: templates/accounts/article_form.html
+#: apps/accounts/views.py
+msgid "Modifier l'article"
+msgstr "Edit article"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier l'utilisateur"
+msgstr "Edit user"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier l'étape"
+msgstr "Edit milestone"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier l'événement"
+msgstr "Edit event"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier la publication"
+msgstr "Edit publication"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le document"
+msgstr "Edit document"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le décret"
+msgstr "Edit decree"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le département"
+msgstr "Edit department"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le laboratoire"
+msgstr "Edit laboratory"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le membre"
+msgstr "Edit member"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le partenaire"
+msgstr "Edit partner"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le projet"
+msgstr "Edit project"
+
+#: apps/accounts/manage_views.py
+msgid "Modifier le service"
+msgstr "Edit service"
+
+#: templates/manage/login.html
+msgid "Mot de passe"
+msgstr "Password"
+
+#: templates/institution/index.html
+msgid "Mot du Directeur"
+msgstr "Message from the Director"
+
+#: apps/library/models.py
+#: apps/publications/models.py
+msgid "Mots-cles"
+msgstr "Keywords"
+
+#: templates/manage/base_manage.html
+msgid "Médiathèque"
+msgstr "Media library"
+
+#: templates/publications/index.html
+msgid "Mémoire"
+msgstr "Dissertation"
+
+#: templates/library/detail.html
+msgid "Métadonnées"
+msgstr "Metadata"
+
+#: templates/manage/contact_detail.html
+#: apps/accounts/manage_views.py
+#: apps/accounts/models.py
+#: apps/partners/models.py
+msgid "Nom"
+msgstr "Name"
+
+#: templates/contact/index.html
+#: apps/contact/models.py
+#: apps/departments/models.py
+#: apps/institution/models.py
+msgid "Nom complet"
+msgstr "Full name"
+
+#: apps/news/models.py
+msgid "Nom de l'auteur (si non compte)"
+msgstr "Author name (if no account)"
+
+#: apps/departments/models.py
+msgid "Nom du chef (si non compte)"
+msgstr "Head's name (if no account)"
+
+#: apps/media_library/models.py
+msgid "Nom original"
+msgstr "Original name"
+
+#: templates/manage/list.html
+msgid "Non"
+msgstr "No"
+
+#: templates/manage/contact_detail.html
+#: templates/manage/list.html
+msgid "Non lu"
+msgstr "Unread"
+
+#: templates/manage/list.html
+msgid "Non lus"
+msgstr "Unread"
+
+#: templates/departments/detail.html
+#: templates/departments/laboratory_detail.html
+#: templates/departments/service_detail.html
+msgid "Non renseigné"
+msgstr "Not specified"
+
+#: templates/core/home.html
+#: templates/partners/index.html
+msgid "Nos partenaires"
+msgstr "Our partners"
+
+#: templates/institution/index.html
+msgid "Notre histoire"
+msgstr "Our history"
+
+#: templates/core/home.html
+msgid "Notre mission"
+msgstr "Our mission"
+
+#: templates/core/home.html
+msgid "Nous contacter"
+msgstr "Contact us"
+
+#: templates/contact/index.html
+#: templates/contact/success.html
+msgid "Nous vous répondrons dans les plus brefs délais."
+msgstr "We will get back to you as soon as possible."
+
+#: templates/manage/list.html
+msgid "Nouveau %(label)s"
+msgstr "New %(label)s"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau document"
+msgstr "New document"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau décret"
+msgstr "New decree"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau département"
+msgstr "New department"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau laboratoire"
+msgstr "New laboratory"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau membre"
+msgstr "New member"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau partenaire"
+msgstr "New partner"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau projet"
+msgstr "New project"
+
+#: apps/accounts/manage_views.py
+msgid "Nouveau service"
+msgstr "New service"
+
+#: templates/accounts/article_form.html
+#: templates/accounts/article_list.html
+#: apps/accounts/views.py
+msgid "Nouvel article"
+msgstr "New article"
+
+#: apps/accounts/manage_views.py
+msgid "Nouvel utilisateur"
+msgstr "New user"
+
+#: apps/accounts/manage_views.py
+msgid "Nouvel événement"
+msgstr "New event"
+
+#: apps/accounts/manage_views.py
+msgid "Nouvelle publication"
+msgstr "New publication"
+
+#: apps/accounts/manage_views.py
+msgid "Nouvelle étape"
+msgstr "New milestone"
+
+#: apps/publications/models.py
+msgid "Numero"
+msgstr "Number"
+
+#: apps/partners/models.py
+msgid "ONG"
+msgstr "NGO"
+
+#: apps/projects/models.py
+msgid "Objectifs"
+msgstr "Objectives"
+
+#: apps/departments/models.py
+#: apps/events/models.py
+#: apps/institution/models.py
+#: apps/partners/models.py
+#: apps/projects/models.py
+msgid "Ordre"
+msgstr "Order"
+
+#: apps/institution/models.py
+msgid "Ordre d'affichage"
+msgstr "Display order"
+
+#: templates/contact/index.html
+#: templates/manage/contact_detail.html
+#: apps/contact/models.py
+msgid "Organisation"
+msgstr "Organisation"
+
+#: templates/institution/index.html
+msgid "Orientation stratégique et supervision"
+msgstr "Strategic guidance and oversight"
+
+#: templates/manage/list.html
+msgid "Oui"
+msgstr "Yes"
+
+#: apps/library/models.py
+msgid "PDF"
+msgstr "PDF"
+
+#: apps/library/models.py
+msgid "PPT / PPTX"
+msgstr "PPT / PPTX"
+
+#: templates/core/404.html
+msgid "Page introuvable"
+msgstr "Page not found"
+
+#: apps/publications/models.py
+msgid "Pages"
+msgstr "Pages"
+
+#: apps/accounts/manage_views.py
+#: apps/partners/models.py
+msgid "Partenaire"
+msgstr "Partner"
+
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: templates/partials/footer.html
+#: templates/partials/navbar.html
+#: templates/partners/detail.html
+#: templates/partners/index.html
+msgid "Partenaires"
+msgstr "Partners"
+
+#: templates/contact/index.html
+#: apps/contact/models.py
+#: apps/news/models.py
+msgid "Partenariat"
+msgstr "Partnership"
+
+#: templates/core/home.html
+msgid "Partenariats actifs"
+msgstr "Active partnerships"
+
+#: apps/accounts/manage_views.py
+#: apps/partners/models.py
+msgid "Pays"
+msgstr "Country"
+
+#: apps/departments/models.py
+#: apps/institution/models.py
+msgid "Photo"
+msgstr "Photo"
+
+#: apps/news/models.py
+msgid "Photo a la une"
+msgstr "Featured photo"
+
+#: apps/departments/models.py
+msgid "Photo de couverture"
+msgstr "Cover photo"
+
+#: apps/institution/models.py
+msgid "Plan strategique"
+msgstr "Strategic plan"
+
+#: apps/news/models.py
+msgid "Planifie pour"
+msgstr "Scheduled for"
+
+#: templates/accounts/article_form.html
+msgid "Planifié pour"
+msgstr "Scheduled for"
+
+#: templates/media_library/upload.html
+msgid "Pour une image ou un document."
+msgstr "For an image or a document."
+
+#: templates/media_library/upload.html
+msgid "Pour une video YouTube/Vimeo."
+msgstr "For a YouTube/Vimeo video."
+
+#: apps/accounts/models.py
+msgid "Prenom"
+msgstr "First name"
+
+#: apps/library/models.py
+msgid "Presentation"
+msgstr "Overview"
+
+#: apps/departments/models.py
+msgid "Presentation scientifique"
+msgstr "Scientific overview"
+
+#: apps/contact/models.py
+msgid "Presse / Media"
+msgstr "Press / Media"
+
+#: templates/contact/index.html
+msgid "Presse / Média"
+msgstr "Press / Media"
+
+#: templates/core/home.html
+msgid "Prochains événements"
+msgstr "Upcoming events"
+
+#: apps/accounts/manage_views.py
+#: apps/projects/models.py
+msgid "Projet"
+msgstr "Project"
+
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: templates/partials/footer.html
+#: templates/partials/navbar.html
+#: templates/projects/detail.html
+#: templates/projects/index.html
+msgid "Projets"
+msgstr "Projects"
+
+#: templates/projects/index.html
+msgid "Projets de recherche"
+msgstr "Research projects"
+
+#: templates/core/home.html
+msgid "Projets en cours"
+msgstr "Ongoing projects"
+
+#: templates/projects/index.html
+msgid "Projets scientifiques en cours dans toute la Guinée."
+msgstr "Ongoing scientific projects across Guinea."
+
+#: templates/departments/detail.html
+#: templates/departments/laboratory_detail.html
+#: templates/departments/service_detail.html
+#: templates/events/detail.html
+#: templates/library/index.html
+#: templates/projects/detail.html
+msgid "Présentation"
+msgstr "Overview"
+
+#: apps/library/models.py
+msgid "Public (acces libre)"
+msgstr "Public (open access)"
+
+#: templates/accounts/article_form.html
+#: templates/library/index.html
+#: apps/accounts/manage_views.py
+#: apps/audit/models.py
+#: apps/library/models.py
+#: apps/publications/models.py
+msgid "Publication"
+msgstr "Publication"
+
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: templates/partials/footer.html
+#: templates/partials/navbar.html
+#: templates/publications/detail.html
+#: templates/publications/index.html
+msgid "Publications"
+msgstr "Publications"
+
+#: templates/publications/index.html
+msgid "Publications scientifiques"
+msgstr "Scientific publications"
+
+#: apps/core/models.py
+#: apps/events/models.py
+msgid "Publie"
+msgstr "Published"
+
+#: templates/accounts/article_list.html
+#: apps/accounts/manage_views.py
+msgid "Publié"
+msgstr "Published"
+
+#: templates/library/index.html
+#: templates/publications/index.html
+#: apps/library/models.py
+#: apps/publications/models.py
+msgid "Rapport"
+msgstr "Report"
+
+#: apps/institution/models.py
+msgid "Rapport d'activite"
+msgstr "Activity report"
+
+#: templates/library/index.html
+msgid "Rapports, publications et documents institutionnels en libre accès."
+msgstr "Open-access reports, publications and institutional documents."
+
+#: templates/partials/navbar.html
+#: apps/news/models.py
+msgid "Recherche"
+msgstr "Research"
+
+#: templates/core/home.html
+msgid "Recherche environnementale sur le terrain"
+msgstr "Environmental field research"
+
+#: templates/manage/base_manage.html
+msgid "Recherche scientifique"
+msgstr "Scientific research"
+
+#: templates/core/home.html
+#: templates/projects/index.html
+msgid "Recherche terrain"
+msgstr "Field research"
+
+#: templates/accounts/article_list.html
+msgid "Rechercher un article..."
+msgstr "Search for an article..."
+
+#: templates/manage/list.html
+msgid "Rechercher..."
+msgstr "Search..."
+
+#: apps/contact/models.py
+msgid "Recu le"
+msgstr "Received on"
+
+#: apps/institution/models.py
+#: apps/partners/models.py
+msgid "Reference"
+msgstr "Reference"
+
+#: apps/institution/models.py
+msgid "Reglement interieur"
+msgstr "Internal regulations"
+
+#: templates/departments/service_detail.html
+#: apps/departments/models.py
+msgid "Responsable"
+msgstr "Manager"
+
+#: templates/library/index.html
+msgid "Ressources"
+msgstr "Resources"
+
+#: apps/projects/models.py
+msgid "Resultats"
+msgstr "Results"
+
+#: apps/institution/models.py
+#: apps/partners/models.py
+#: apps/publications/models.py
+msgid "Resume"
+msgstr "Abstract"
+
+#: templates/manage/contact_detail.html
+#: templates/media_library/upload.html
+msgid "Retour"
+msgstr "Back"
+
+#: templates/core/404.html
+#: templates/core/500.html
+msgid "Retour a l'accueil"
+msgstr "Back to home"
+
+#: templates/news/detail.html
+msgid "Retour aux actualités"
+msgstr "Back to news"
+
+#: templates/partners/detail.html
+msgid "Retour aux partenaires"
+msgstr "Back to partners"
+
+#: templates/projects/detail.html
+msgid "Retour aux projets"
+msgstr "Back to projects"
+
+#: templates/publications/detail.html
+msgid "Retour aux publications"
+msgstr "Back to publications"
+
+#: templates/base.html
+msgid "Retour en haut"
+msgstr "Back to top"
+
+#: templates/contact/success.html
+msgid "Retour à l'accueil"
+msgstr "Back to home"
+
+#: templates/events/detail.html
+msgid "Retour à l'agenda"
+msgstr "Back to the calendar"
+
+#: templates/library/detail.html
+msgid "Retour à la bibliothèque"
+msgstr "Back to the library"
+
+#: apps/publications/models.py
+msgid "Revue / editeur"
+msgstr "Journal / publisher"
+
+#: apps/accounts/manage_views.py
+msgid "Reçu le"
+msgstr "Received on"
+
+#: templates/core/home.html
+msgid "Rigueur scientifique"
+msgstr "Scientific rigour"
+
+#: apps/accounts/models.py
+msgid "Role"
+msgstr "Role"
+
+#: apps/accounts/manage_views.py
+msgid "Référence"
+msgstr "Reference"
+
+#: templates/contact/index.html
+msgid "Réponse rapide"
+msgstr "Fast reply"
+
+#: templates/contact/index.html
+#: templates/partials/footer.html
+msgid "République de Guinée"
+msgstr "Republic of Guinea"
+
+#: templates/publications/detail.html
+msgid "Résumé"
+msgstr "Abstract"
+
+#: templates/publications/detail.html
+msgid "Résumé non disponible."
+msgstr "Abstract unavailable."
+
+#: templates/accounts/article_list.html
+msgid "Révision"
+msgstr "Review"
+
+#: apps/accounts/manage_views.py
+msgid "Rôle"
+msgstr "Role"
+
+#: templates/accounts/article_form.html
+msgid "SEO"
+msgstr "SEO"
+
+#: templates/partials/footer.html
+msgid "Science"
+msgstr "Science"
+
+#: apps/contact/models.py
+msgid "Score hCaptcha"
+msgstr "hCaptcha score"
+
+#: templates/manage/forbidden.html
+#: templates/manage/login.html
+msgid "Se connecter"
+msgstr "Sign in"
+
+#: apps/events/models.py
+msgid "Seminaire"
+msgstr "Seminar"
+
+#: apps/accounts/manage_views.py
+#: apps/departments/models.py
+msgid "Service"
+msgstr "Service"
+
+#: apps/institution/models.py
+msgid "Service d'appui"
+msgstr "Support service"
+
+#: templates/departments/service_detail.html
+#: templates/departments/service_list.html
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: templates/partials/navbar.html
+#: apps/accounts/manage_views.py
+msgid "Services"
+msgstr "Services"
+
+#: templates/departments/service_list.html
+msgid "Services de l'IREG"
+msgstr "IREG services"
+
+#: apps/accounts/manage_views.py
+#: apps/departments/models.py
+msgid "Sigle"
+msgstr "Acronym"
+
+#: apps/accounts/manage_views.py
+msgid "Signé le"
+msgstr "Signed on"
+
+#: apps/partners/models.py
+msgid "Site web"
+msgstr "Website"
+
+#: apps/departments/models.py
+#: apps/events/models.py
+#: apps/library/models.py
+#: apps/news/models.py
+#: apps/partners/models.py
+#: apps/projects/models.py
+msgid "Slug"
+msgstr "Slug"
+
+#: apps/events/models.py
+msgid "Soutenance"
+msgstr "Thesis defence"
+
+#: templates/contact/index.html
+#: apps/contact/models.py
+msgid "Stage"
+msgstr "Internship"
+
+#: templates/accounts/article_form.html
+#: templates/accounts/article_list.html
+#: templates/manage/contact_detail.html
+#: templates/projects/detail.html
+#: templates/projects/index.html
+#: apps/accounts/manage_views.py
+msgid "Statut"
+msgstr "Status"
+
+#: templates/departments/index.html
+#: templates/departments/service_list.html
+#: templates/manage/base_manage.html
+msgid "Structure"
+msgstr "Structure"
+
+#: apps/accounts/models.py
+msgid "Super Admin"
+msgstr "Super admin"
+
+#: apps/audit/models.py
+msgid "Suppression"
+msgstr "Deletion"
+
+#: templates/accounts/article_list.html
+#: templates/manage/confirm_delete.html
+#: templates/manage/contact_detail.html
+#: templates/manage/list.html
+msgid "Supprimer"
+msgstr "Delete"
+
+#: templates/media_library/index.html
+msgid "Supprimer ce media ?"
+msgstr "Delete this media?"
+
+#: apps/accounts/views.py
+msgid "Supprimer l'article"
+msgstr "Delete article"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer l'utilisateur"
+msgstr "Delete user"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer l'étape"
+msgstr "Delete milestone"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer l'événement"
+msgstr "Delete event"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer la publication"
+msgstr "Delete publication"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le document"
+msgstr "Delete document"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le décret"
+msgstr "Delete decree"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le département"
+msgstr "Delete department"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le laboratoire"
+msgstr "Delete laboratory"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le membre"
+msgstr "Delete member"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le message"
+msgstr "Delete message"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le partenaire"
+msgstr "Delete partner"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le projet"
+msgstr "Delete project"
+
+#: apps/accounts/manage_views.py
+msgid "Supprimer le service"
+msgstr "Delete service"
+
+#: apps/projects/models.py
+msgid "Suspendu"
+msgstr "Suspended"
+
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: apps/accounts/manage_views.py
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+#: apps/library/models.py
+#: apps/media_library/models.py
+msgid "Taille (octets)"
+msgstr "Size (bytes)"
+
+#: apps/partners/models.py
+msgid "Technique"
+msgstr "Technical"
+
+#: apps/audit/models.py
+msgid "Telechargement"
+msgstr "Download"
+
+#: apps/library/models.py
+msgid "Telechargements"
+msgstr "Downloads"
+
+#: apps/accounts/models.py
+msgid "Telephone"
+msgstr "Phone"
+
+#: apps/projects/models.py
+msgid "Termine"
+msgstr "Completed"
+
+#: templates/projects/index.html
+msgid "Terminé"
+msgstr "Completed"
+
+#: templates/media_library/upload.html
+#: apps/media_library/models.py
+msgid "Texte alternatif (accessibilite)"
+msgstr "Alternative text (accessibility)"
+
+#: templates/institution/index.html
+msgid "Textes et documents"
+msgstr "Texts and documents"
+
+#: apps/departments/models.py
+msgid "Themes de recherche"
+msgstr "Research topics"
+
+#: apps/publications/models.py
+msgid "These de Doctorat"
+msgstr "PhD thesis"
+
+#: apps/media_library/models.py
+msgid "Thumbnail"
+msgstr "Thumbnail"
+
+#: templates/publications/index.html
+msgid "Thèse"
+msgstr "Thesis"
+
+#: templates/accounts/article_form.html
+#: templates/accounts/article_list.html
+#: templates/media_library/upload.html
+#: apps/accounts/manage_views.py
+#: apps/events/models.py
+#: apps/institution/models.py
+msgid "Titre"
+msgstr "Title"
+
+#: apps/accounts/models.py
+msgid "Titre / Grade"
+msgstr "Title / grade"
+
+#: apps/institution/models.py
+msgid "Titre / grade"
+msgstr "Title / grade"
+
+#: apps/partners/models.py
+msgid "Titre / objet"
+msgstr "Title / subject"
+
+#: apps/contact/models.py
+msgid "Token hCaptcha"
+msgstr "hCaptcha token"
+
+#: templates/accounts/article_list.html
+#: templates/library/index.html
+#: templates/manage/list.html
+#: templates/media_library/index.html
+#: templates/projects/index.html
+#: templates/publications/index.html
+msgid "Tous"
+msgstr "All"
+
+#: templates/partials/footer.html
+msgid "Tous droits réservés."
+msgstr "All rights reserved."
+
+#: templates/core/home.html
+msgid "Tous les projets"
+msgstr "All projects"
+
+#: apps/events/models.py
+msgid "Toute la journee"
+msgstr "All day"
+
+#: templates/library/index.html
+#: templates/publications/index.html
+msgid "Toutes"
+msgstr "All"
+
+#: templates/core/home.html
+msgid "Toutes les actualités"
+msgstr "All news"
+
+#: templates/core/home.html
+msgid "Toutes les publications"
+msgstr "All publications"
+
+#: templates/core/home.html
+msgid "Transfert de technologie et solutions durables."
+msgstr "Technology transfer and sustainable solutions."
+
+#: templates/events/detail.html
+#: templates/library/detail.html
+#: templates/library/index.html
+#: templates/media_library/index.html
+#: templates/publications/detail.html
+#: templates/publications/index.html
+msgid "Type"
+msgstr "Type"
+
+#: apps/audit/models.py
+msgid "Type d'entite"
+msgstr "Entity type"
+
+#: templates/contact/index.html
+#: apps/contact/models.py
+msgid "Type de demande"
+msgstr "Request type"
+
+#: templates/media_library/upload.html
+msgid "Type de media"
+msgstr "Media type"
+
+#: templates/library/detail.html
+#: apps/accounts/manage_views.py
+msgid "Téléchargements"
+msgstr "Downloads"
+
+#: templates/institution/index.html
+#: templates/library/detail.html
+msgid "Télécharger"
+msgstr "Download"
+
+#: templates/publications/detail.html
+msgid "Télécharger le PDF"
+msgstr "Download PDF"
+
+#: apps/audit/models.py
+msgid "URL"
+msgstr "URL"
+
+#: apps/media_library/models.py
+msgid "URL embed"
+msgstr "Embed URL"
+
+#: templates/media_library/upload.html
+msgid "URL video (embed)"
+msgstr "Video URL (embed)"
+
+#: templates/core/home.html
+msgid "Un projet de recherche ou un partenariat ?"
+msgstr "A research project or a partnership?"
+
+#: templates/core/500.html
+msgid "Une erreur inattendue s'est produite. L'equipe technique a ete notifiee."
+msgstr "An unexpected error occurred. The technical team has been notified."
+
+#: templates/core/home.html
+msgid "Une infrastructure scientifique nationale au service de l'environnement"
+msgstr "A national scientific infrastructure serving the environment"
+
+#: templates/contact/index.html
+msgid "Une question, un partenariat ou un projet ? Remplissez le formulaire ci-dessous."
+msgstr "A question, a partnership or a project? Fill in the form below."
+
+#: apps/partners/models.py
+msgid "Universitaire"
+msgstr "Academic"
+
+#: apps/audit/models.py
+msgid "Upload"
+msgstr "Upload"
+
+#: apps/audit/models.py
+#: apps/contact/models.py
+msgid "User agent"
+msgstr "User agent"
+
+#: apps/accounts/manage_views.py
+#: apps/accounts/models.py
+#: apps/audit/models.py
+msgid "Utilisateur"
+msgstr "User"
+
+#: apps/accounts/manage_views.py
+msgid "Utilisateur créé. Mot de passe temporaire : Ireg@2025 (à changer)."
+msgstr "User created. Temporary password: Ireg@2025 (must be changed)."
+
+#: apps/accounts/manage_views.py
+msgid "Utilisateur mis à jour."
+msgstr "User updated."
+
+#: apps/accounts/manage_views.py
+msgid "Utilisateur supprimé."
+msgstr "User deleted."
+
+#: templates/manage/base_manage.html
+#: apps/accounts/manage_views.py
+#: apps/accounts/models.py
+msgid "Utilisateurs"
+msgstr "Users"
+
+#: apps/contact/views.py
+msgid "Verification anti-robot echouee. Merci de reessayer."
+msgstr "Anti-robot verification failed. Please try again."
+
+#: apps/media_library/models.py
+msgid "Video (embed)"
+msgstr "Video (embed)"
+
+#: templates/media_library/index.html
+msgid "Videos"
+msgstr "Videos"
+
+#: templates/core/home.html
+#: templates/news/index.html
+msgid "Vie de l'institut"
+msgstr "Institute life"
+
+#: templates/partners/detail.html
+#: templates/partners/index.html
+msgid "Visiter le site"
+msgstr "Visit website"
+
+#: apps/accounts/models.py
+msgid "Visiteur interne"
+msgstr "Internal visitor"
+
+#: templates/manage/list.html
+msgid "Voir"
+msgstr "View"
+
+#: templates/manage/base_manage.html
+msgid "Voir le site"
+msgstr "View site"
+
+#: templates/core/home.html
+msgid "Voir les publications"
+msgstr "View publications"
+
+#: templates/manage/dashboard.html
+msgid "Voir tout"
+msgstr "View all"
+
+#: apps/publications/models.py
+msgid "Volume"
+msgstr "Volume"
+
+#: templates/manage/confirm_delete.html
+msgid "Voulez-vous vraiment supprimer « %(object)s » (%(object_label)s) ? Cette action est irréversible."
+msgstr "Do you really want to delete \"%(object)s\" (%(object_label)s)? This action cannot be undone."
+
+#: templates/manage/forbidden.html
+msgid "Vous devez être connecté et avoir les permissions nécessaires pour accéder au back-office."
+msgstr "You must be logged in with the required permissions to access the back office."
+
+#: templates/manage/dashboard.html
+msgid "Vue d'ensemble"
+msgstr "Overview"
+
+#: apps/library/models.py
+msgid "XLSX"
+msgstr "XLSX"
+
+#: apps/library/models.py
+msgid "ZIP"
+msgstr "ZIP"
+
+#: templates/accounts/article_list.html
+msgid "article(s)"
+msgstr "article(s)"
+
+#: templates/library/index.html
+msgid "document(s)"
+msgstr "document(s)"
+
+#: templates/departments/index.html
+msgid "labo"
+msgstr "lab"
+
+#: templates/departments/index.html
+msgid "membre"
+msgstr "member"
+
+#: templates/projects/index.html
+msgid "projet(s)"
+msgstr "project(s)"
+
+#: templates/publications/index.html
+msgid "publication(s)"
+msgstr "publication(s)"
+
+#: apps/accounts/manage_views.py
+msgid "« %(label)s » créé avec succès."
+msgstr "\"%(label)s\" created successfully."
+
+#: apps/accounts/manage_views.py
+msgid "« %(label)s » mis à jour."
+msgstr "\"%(label)s\" updated."
+
+#: apps/accounts/manage_views.py
+msgid "« %(label)s » supprimé."
+msgstr "\"%(label)s\" deleted."
+
+#: templates/institution/index.html
+msgid "À la tête de l'Institut de Recherche en Environnement de Guinée, le Directeur Général supervise la mise en œuvre de la politique scientifique et le développement des partenariats stratégiques."
+msgstr "Heading the Guinea Environmental Research Institute, the Director General oversees the implementation of the scientific policy and the development of strategic partnerships."
+
+#: apps/accounts/manage_views.py
+msgid "À la une"
+msgstr "Featured"
+
+#: templates/institution/index.html
+msgid "À propos"
+msgstr "About"
+
+#: templates/institution/index.html
+msgid "À propos de l'IREG"
+msgstr "About IREG"
+
+#: templates/events/detail.html
+#: templates/events/index.html
+msgid "À préciser"
+msgstr "To be specified"
+
+#: templates/departments/laboratory_detail.html
+msgid "Équipe"
+msgstr "Team"
+
+#: apps/accounts/manage_views.py
+msgid "Étape"
+msgstr "Milestone"
+
+#: apps/accounts/manage_views.py
+msgid "Étapes historiques"
+msgstr "Historical milestones"
+
+#: templates/core/home.html
+msgid "Éthique"
+msgstr "Ethics"
+
+#: apps/accounts/manage_views.py
+msgid "Événement"
+msgstr "Event"
+
+#: templates/manage/base_manage.html
+#: templates/manage/dashboard.html
+#: apps/accounts/manage_views.py
+msgid "Événements"
+msgstr "Events"

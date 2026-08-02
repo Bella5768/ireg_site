@@ -1,4 +1,4 @@
-{% load static i18n %}<!DOCTYPE html>
+{% load static i18n ireg_i18n %}<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="UTF-8">
@@ -15,7 +15,7 @@
 
   {# --- hreflang FR/EN (§7.1) --- #}
   {% for code, name in LANGUAGES %}
-    <link rel="alternate" hreflang="{{ code }}" href="/{{ code }}{{ request.path|slice:'3:' }}">
+    <link rel="alternate" hreflang="{{ code }}" href="{% language_url code %}">
   {% endfor %}
 
   {# --- Polices institutionnelles --- #}

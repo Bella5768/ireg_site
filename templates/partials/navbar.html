@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static ireg_i18n %}
 <nav class="navbar navbar-expand-xl ireg-navbar sticky-top" aria-label="Navigation principale">
   <div class="container">
 
@@ -55,7 +55,7 @@
               <li>
                 <form action="{% url 'set_language' %}" method="post" class="px-2 py-1">
                   {% csrf_token %}
-                  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <input type="hidden" name="next" value="{% language_url code %}">
                   <input type="hidden" name="language" value="{{ code }}">
                   <button type="submit" class="dropdown-item px-2 {% if code == CUR %}fw-bold text-ireg-primary{% endif %}">
                     {{ name }}
